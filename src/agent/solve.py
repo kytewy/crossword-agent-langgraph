@@ -8,12 +8,13 @@ regex territory.
 from __future__ import annotations
 
 import os
-from typing import Dict, List, Literal
+from typing import Dict, List, Literal, Mapping, Sequence, Tuple
 
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from agent.puzzle import Puzzle, render_prompt
+from agent.validate import Invalid, pattern_for
 
 DEFAULT_MODEL = os.environ.get("SOLVER_MODEL", "gpt-5.4-mini")
 
@@ -60,6 +61,55 @@ def build_messages(puzzle: Puzzle) -> List[Dict[str, str]]:
     ]
 
 
+REPAIR_PROMPT = """Some of your answers broke a rule of the grid.
+
+Fix only the answers listed below. Keep the same rules: UPPERCASE A-Z only, no
+spaces or punctuation, and exactly the stated length. Where known letters from
+crossing answers are shown, your answer must match them in those positions.
+
+Critical: do NOT force your previous answer to fit. Truncating or padding a word
+is always wrong -- JALAPEN is not a word, and PICKLE is not the answer merely
+because PICKLES was one letter too long. Think again about what the clue means
+and name a different word that is naturally the required length. If your first
+answer was a synonym of the right idea but the wrong size, the correct answer is
+usually a different word for that same idea, not a mangled version of yours.
+"""
+
+
+def build_repair_messages(
+    puzzle: Puzzle,
+    invalid: Sequence[Invalid],
+    confirmed: Mapping[Tuple[int, int], str],
+) -> List[Dict[str, str]]:
+    """Build a focused retry message naming each violation.
+
+    Only the failing slots are sent. Restating the constraint concretely -- the
+    length it needed against the length it got -- is the whole point: the
+    baseline errors were near-misses like MARTEN for a 5-letter STOAT.
+    """
+    blocks = []
+    for item in invalid:
+        entry = puzzle.entry(item.key)
+        if entry is None:
+            continue
+        lines = [f"{item.key} (len {entry.length}): {item.reason}."]
+        pattern = pattern_for(entry, confirmed)
+        if any(ch != "_" for ch in pattern.split()):
+            lines.append(f"    known letters from crossings: {pattern}")
+        lines += [f"    clue: {clue}" for clue in entry.clues]
+        blocks.append("\n".join(lines))
+
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": render_prompt(puzzle)},
+        {
+            "role": "user",
+            "content": f"{REPAIR_PROMPT}\nFix these {len(blocks)} answers.\n\n"
+            + "\n\n".join(blocks),
+        },
+    ]
+
+
 def _to_predictions(solution: Solution) -> Dict[str, str]:
     """Convert structured answers into `A1`/`D2` keyed predictions."""
     predictions: Dict[str, str] = {}
@@ -74,3 +124,21 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
     llm = ChatOpenAI(model=model).with_structured_output(Solution)
     solution = await llm.ainvoke(build_messages(puzzle))
     return _to_predictions(solution)  # type: ignore[arg-type]
+
+
+async def repair_puzzle(
+    puzzle: Puzzle,
+    invalid: Sequence[Invalid],
+    confirmed: Mapping[Tuple[int, int], str],
+    model: str = DEFAULT_MODEL,
+) -> Dict[str, str]:
+    """Re-ask the model for the failing answers only.
+
+    Returns just the revised entries; the caller merges them so answers the
+    model was not asked about are never disturbed.
+    """
+    llm = ChatOpenAI(model=model).with_structured_output(Solution)
+    solution = await llm.ainvoke(build_repair_messages(puzzle, invalid, confirmed))
+    revised = _to_predictions(solution)  # type: ignore[arg-type]
+    asked = {i.key for i in invalid}
+    return {k: v for k, v in revised.items() if k in asked}

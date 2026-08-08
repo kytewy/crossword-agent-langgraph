@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Tuple
@@ -42,13 +42,22 @@ class Entry:
     row: int
     col: int
     length: int
-    clue: str
+    clues: Tuple[str, ...]
     answer: str
 
     @property
     def key(self) -> str:
         """Return a JSON-safe identifier such as `A1` or `D2`."""
         return f"{'A' if self.direction == 'across' else 'D'}{self.number}"
+
+    @property
+    def clue(self) -> str:
+        """Return the primary clue text.
+
+        23 slots in the corpus are listed twice with different wording, so an
+        entry can carry several clues. Callers wanting just one get the first.
+        """
+        return self.clues[0]
 
 
 @dataclass(frozen=True)
@@ -140,34 +149,41 @@ def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
     across_runs, down_runs = _derive_runs(grid)
     derived = {"across": across_runs, "down": down_runs}
 
-    entries: List[Entry] = []
+    # Keyed by (direction, number): 23 puzzles list the same slot twice under
+    # different wording. Merging keeps one entry per grid position and hands the
+    # solver both clues, instead of emitting two contradictory-looking lines.
+    merged: Dict[Tuple[str, int], Entry] = {}
     for direction in ("across", "down"):
         for declared in data.get(direction, []):
             number = declared["number"]
             found = derived[direction].get(number)
             if found is None:
-                raise ValueError(
-                    f"{raw['id']}: {direction} {number} has no run in the grid"
-                )
+                raise ValueError(f"{raw['id']}: {direction} {number} has no run in the grid")
             word, row, col = found
             if word != declared["answer"]:
                 raise ValueError(
                     f"{raw['id']}: {direction} {number} grid spells {word!r} "
                     f"but the answer is {declared['answer']!r}"
                 )
-            entries.append(
-                Entry(
-                    number=number,
-                    direction=direction,  # type: ignore[arg-type]
-                    row=row,
-                    col=col,
-                    length=declared["length"],
-                    clue=declared["clue"],
-                    answer=declared["answer"],
-                )
+
+            slot = (direction, number)
+            existing = merged.get(slot)
+            if existing is not None:
+                if declared["clue"] not in existing.clues:
+                    merged[slot] = replace(existing, clues=(*existing.clues, declared["clue"]))
+                continue
+
+            merged[slot] = Entry(
+                number=number,
+                direction=direction,  # type: ignore[arg-type]
+                row=row,
+                col=col,
+                length=declared["length"],
+                clues=(declared["clue"],),
+                answer=declared["answer"],
             )
 
-    entries.sort(key=lambda e: (e.direction, e.number))
+    entries = sorted(merged.values(), key=lambda e: (e.direction, e.number))
     return Puzzle(
         id=raw["id"],
         theme=data.get("theme", "unknown"),
@@ -206,6 +222,18 @@ def render_masked_grid(puzzle: Puzzle) -> str:
     )
 
 
+def render_entry(entry: Entry) -> List[str]:
+    """Render one slot as one or more aligned lines.
+
+    A slot with several clues keeps them under a single number, indented to line
+    up, so the extra wording reads as another hint for the same answer.
+    """
+    head = f"  {entry.number} (r{entry.row},c{entry.col}, len {entry.length}): "
+    lines = [head + entry.clues[0]]
+    lines += [" " * len(head) + clue for clue in entry.clues[1:]]
+    return lines
+
+
 def render_prompt(puzzle: Puzzle) -> str:
     """Render the solver-facing description of the puzzle."""
     lines = [
@@ -214,11 +242,9 @@ def render_prompt(puzzle: Puzzle) -> str:
         "",
         "ACROSS",
     ]
-    lines += [
-        f"  {e.number} (r{e.row},c{e.col}, len {e.length}): {e.clue}" for e in puzzle.across
-    ]
+    for entry in puzzle.across:
+        lines += render_entry(entry)
     lines += ["", "DOWN"]
-    lines += [
-        f"  {e.number} (r{e.row},c{e.col}, len {e.length}): {e.clue}" for e in puzzle.down
-    ]
+    for entry in puzzle.down:
+        lines += render_entry(entry)
     return "\n".join(lines)

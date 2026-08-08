@@ -27,8 +27,10 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 # bare script run -- so do it here, before anything reads OPENAI_API_KEY.
 load_dotenv(REPO_ROOT / ".env")
 
+from agent.failures import classify_failures, cross_tab, render_table  # noqa: E402
 from agent.graph import graph  # noqa: E402
 from agent.puzzle import list_puzzle_ids, load_puzzle  # noqa: E402
+from agent.reflect import reflect  # noqa: E402
 from agent.solve import DEFAULT_MODEL  # noqa: E402
 from agent.tracing import trace_config  # noqa: E402
 
@@ -42,6 +44,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model", default=DEFAULT_MODEL, help=f"model id (default {DEFAULT_MODEL})")
     p.add_argument("--concurrency", type=int, default=5, help="parallel puzzles (default 5)")
     p.add_argument("--out", type=Path, default=REPO_ROOT / "eval_results")
+    p.add_argument(
+        "--no-reflect", action="store_true", help="skip the post-sweep analyst LLM call"
+    )
     return p.parse_args()
 
 
@@ -66,9 +71,16 @@ async def run_one(puzzle: Any, model: str, sem: asyncio.Semaphore) -> Dict[str, 
                 config=trace_config(puzzle, model),
             )
             score = result.get("score") or {}
+            pre = result.get("score_pre_repair") or {}
+            score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
+            score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
+            score["pre_repair_solved"] = pre.get("solved", score.get("solved", False))
+            score["repair_rounds"] = result.get("repair_rounds", 0)
+            delta = score["exact_match"] - score["pre_repair_exact_match"]
             print(
                 f"  {puzzle.id:<32} em={score.get('exact_match', 0):.2f} "
-                f"{'SOLVED' if score.get('solved') else ''}"
+                f"(pre {score['pre_repair_exact_match']:.2f}, {delta:+.2f}) "
+                f"r{score['repair_rounds']} {'SOLVED' if score.get('solved') else ''}"
             )
             return score
         except Exception as exc:  # noqa: BLE001 - one bad puzzle must not kill the sweep
@@ -81,6 +93,10 @@ async def run_one(puzzle: Any, model: str, sem: asyncio.Semaphore) -> Dict[str, 
                 "correct": 0,
                 "exact_match": 0.0,
                 "solved": False,
+                "pre_repair_exact_match": 0.0,
+                "pre_repair_correct": 0,
+                "pre_repair_solved": False,
+                "repair_rounds": 0,
                 "error": f"{type(exc).__name__}: {exc}",
                 "per_entry": {},
             }
@@ -92,14 +108,19 @@ def _aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
     def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         entries = sum(r["total"] for r in rows)
         correct = sum(r["correct"] for r in rows)
+        pre_correct = sum(r.get("pre_repair_correct", r["correct"]) for r in rows)
         solved = sum(1 for r in rows if r["solved"])
         return {
             "puzzles": len(rows),
             "entries": entries,
             "correct": correct,
             "exact_match": (correct / entries) if entries else 0.0,
+            "pre_repair_correct": pre_correct,
+            "pre_repair_exact_match": (pre_correct / entries) if entries else 0.0,
             "solved": solved,
+            "pre_repair_solved": sum(1 for r in rows if r.get("pre_repair_solved")),
             "solve_rate": (solved / len(rows)) if rows else 0.0,
+            "repair_calls": sum(r.get("repair_rounds", 0) for r in rows),
         }
 
     by: Dict[str, Dict[str, Any]] = {}
@@ -112,14 +133,22 @@ def _aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
     return {"overall": summarize(scores), "by": by}
 
 
-def render_report(agg: Dict[str, Any], model: str, errors: int) -> str:
+def render_report(
+    agg: Dict[str, Any],
+    model: str,
+    errors: int,
+    failures: List[Dict[str, Any]],
+    findings: str = "",
+) -> str:
     """Render the markdown summary."""
     o = agg["overall"]
+    gain = o["exact_match"] - o["pre_repair_exact_match"]
     lines = [
         "# Crossword eval",
         "",
         f"- model: `{model}`",
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
+        f"- repair calls: {o['repair_calls']} (on top of {o['puzzles']} solve calls)",
         "",
         f"**overall exact-match: {o['exact_match']:.3f}** "
         f"({o['correct']}/{o['entries']} entries)",
@@ -127,7 +156,27 @@ def render_report(agg: Dict[str, Any], model: str, errors: int) -> str:
         f"**full-puzzle solved: {o['solve_rate']:.3f}** "
         f"({o['solved']}/{o['puzzles']} puzzles)",
         "",
+        "## repair gain",
+        "",
+        "```",
+        f"exact-match  pre-repair : {o['pre_repair_exact_match']:.3f}",
+        f"exact-match  post-repair: {o['exact_match']:.3f}",
+        f"             gain       : {gain:+.3f}",
+        f"solved       pre-repair : {o['pre_repair_solved']}/{o['puzzles']}",
+        f"solved       post-repair: {o['solved']}/{o['puzzles']}",
+        "```",
+        "",
+        "## failure modes (post-repair)",
+        "",
+        render_table(failures),
+        "",
+        "### by difficulty",
+        "",
+        cross_tab(failures, "difficulty"),
+        "",
     ]
+    if findings:
+        lines += ["## findings", "", findings, ""]
     if errors:
         lines += [f"> {errors} puzzle(s) errored and are counted as 0.", ""]
 
@@ -161,6 +210,22 @@ async def main() -> None:
 
     agg = _aggregate(list(scores))
     errors = sum(1 for s in scores if s.get("error"))
+
+    by_id = {p.id: p for p in puzzles}
+    failures: List[Dict[str, Any]] = []
+    for s in scores:
+        puzzle = by_id.get(s["puzzle_id"])
+        if puzzle is not None and s.get("per_entry"):
+            failures += classify_failures(puzzle, s["per_entry"])
+
+    findings = ""
+    if not args.no_reflect and failures:
+        print("\nreflecting on failures...")
+        try:
+            findings = await reflect(failures, agg, model=args.model)
+        except Exception as exc:  # noqa: BLE001 - analysis must not sink the run
+            print(f"  reflection failed: {type(exc).__name__}: {exc}")
+
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out: Path = args.out / stamp
     out.mkdir(parents=True, exist_ok=True)
@@ -169,7 +234,8 @@ async def main() -> None:
         json.dumps({"model": args.model, "aggregate": agg, "puzzles": list(scores)}, indent=2),
         encoding="utf-8",
     )
-    report = render_report(agg, args.model, errors)
+    (out / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
+    report = render_report(agg, args.model, errors, failures, findings)
     (out / "report.md").write_text(report, encoding="utf-8")
 
     print("\n" + report)
