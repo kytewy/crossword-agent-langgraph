@@ -9,6 +9,7 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
+    "langchain-openai>=1.4.2",
     "langgraph>=1.0.0",
     "python-dotenv>=1.0.1",
 ]
@@ -52,6 +53,8 @@ lint.ignore = [
 ]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D", "UP"]
+# The eval runner is a CLI: printing progress is the point.
+"scripts/*" = ["T201"]
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
