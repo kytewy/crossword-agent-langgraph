@@ -1,0 +1,405 @@
+{
+  "id": "medium__music__003",
+  "requested": {
+    "size": "medium",
+    "theme": "music",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:05:47Z",
+  "interlock_density": 0.2295,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "music",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "F",
+        null,
+        null,
+        "P",
+        null,
+        "I",
+        null,
+        "A",
+        "C",
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "R",
+        "E",
+        "B",
+        "O",
+        "U",
+        "N",
+        "D",
+        null,
+        "A",
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "E",
+        null,
+        null,
+        "L",
+        null,
+        "T",
+        null,
+        "P",
+        "R",
+        "U",
+        "N",
+        "E",
+        "S",
+        null,
+        "E"
+      ],
+      [
+        "E",
+        null,
+        "R",
+        "A",
+        "C",
+        "E",
+        "R",
+        null,
+        "B",
+        null,
+        "T",
+        null,
+        "P",
+        "I",
+        "G"
+      ],
+      [
+        "B",
+        null,
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        null,
+        "O",
+        null,
+        "A",
+        null,
+        "E",
+        null,
+        "G"
+      ],
+      [
+        "I",
+        null,
+        "B",
+        "I",
+        "O",
+        "M",
+        "E",
+        "C",
+        "H",
+        "A",
+        "N",
+        "I",
+        "C",
+        "S",
+        null
+      ],
+      [
+        "E",
+        null,
+        null,
+        "Z",
+        null,
+        "O",
+        null,
+        null,
+        "Y",
+        null,
+        "G",
+        null,
+        "T",
+        null,
+        "D"
+      ],
+      [
+        null,
+        "C",
+        null,
+        "A",
+        null,
+        "N",
+        null,
+        null,
+        "D",
+        "A",
+        "L",
+        null,
+        "R",
+        null,
+        "O"
+      ],
+      [
+        "S",
+        "A",
+        "L",
+        "T",
+        null,
+        "T",
+        null,
+        null,
+        "R",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "W"
+      ],
+      [
+        null,
+        "T",
+        null,
+        "I",
+        null,
+        "A",
+        null,
+        "P",
+        "A",
+        "R",
+        "M",
+        "E",
+        "S",
+        "A",
+        "N"
+      ],
+      [
+        null,
+        "C",
+        null,
+        "O",
+        null,
+        "N",
+        null,
+        null,
+        "T",
+        null,
+        "E",
+        null,
+        "C",
+        null,
+        "H"
+      ],
+      [
+        "C",
+        "H",
+        "A",
+        "N",
+        "N",
+        "E",
+        "L",
+        null,
+        "E",
+        null,
+        "N",
+        null,
+        "O",
+        null,
+        "I"
+      ],
+      [
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        "P",
+        null,
+        "L"
+      ],
+      [
+        null,
+        "R",
+        "I",
+        "C",
+        "O",
+        "T",
+        "T",
+        "A",
+        null,
+        null,
+        null,
+        null,
+        "Y",
+        null,
+        "L"
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "A winning serve that the opponent cannot touch",
+        "answer": "ACE",
+        "length": 3
+      },
+      {
+        "number": 6,
+        "clue": "Gaining possession of the ball after a missed shot",
+        "answer": "REBOUND",
+        "length": 7
+      },
+      {
+        "number": 8,
+        "clue": "Dried plums",
+        "answer": "PRUNES",
+        "length": 6
+      },
+      {
+        "number": 11,
+        "clue": "Someone who competes in a speed event",
+        "answer": "RACER",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Omnivorous domesticated mammal with a short snout",
+        "answer": "PIG",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "Study of the mechanics of living body",
+        "answer": "BIOMECHANICS",
+        "length": 12
+      },
+      {
+        "number": 16,
+        "clue": "Indian dish made of spiced pulses",
+        "answer": "DAL",
+        "length": 3
+      },
+      {
+        "number": 17,
+        "clue": "Mineral used to season food",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "A compound formed from the reaction of an acid with a base",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 18,
+        "clue": "Hard, granular Italian cheese",
+        "answer": "PARMESAN",
+        "length": 8
+      },
+      {
+        "number": 19,
+        "clue": "Strait or narrow sea between two landmasses",
+        "answer": "CHANNEL",
+        "length": 7
+      },
+      {
+        "number": 20,
+        "clue": "Italian whey cheese, used in lasagna",
+        "answer": "RICOTTA",
+        "length": 7
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "An unearned point or advantage, usually not intended",
+        "answer": "FREEBIE",
+        "length": 7
+      },
+      {
+        "number": 2,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Between mountains",
+        "answer": "INTERMONTANE",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Quantum phenomenon where particles are linked",
+        "answer": "ENTANGLEMENT",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Study of the interaction between matter and electromagnetic radiation",
+        "answer": "SPECTROSCOPY",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "An oval reproductive body laid by birds",
+        "answer": "EGG",
+        "length": 3
+      },
+      {
+        "number": 14,
+        "clue": "A type of ski race that emphasizes speed",
+        "answer": "DOWNHILL",
+        "length": 8
+      },
+      {
+        "number": 15,
+        "clue": "The player behind home plate in baseball",
+        "answer": "CATCHER",
+        "length": 7
+      }
+    ],
+    "wordCount": 21,
+    "html": null
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "id": "easy__history__006",
+  "requested": {
+    "size": "medium",
+    "theme": "history",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:03:37Z",
+  "interlock_density": 0.2296,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "history",
+    "grid": [
+      [
+        "G",
+        null,
+        "C",
+        "A",
+        "R",
+        "B",
+        "O",
+        "H",
+        "Y",
+        "D",
+        "R",
+        "A",
+        "T",
+        "E",
+        null
+      ],
+      [
+        "U",
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        "M"
+      ],
+      [
+        "L",
+        "A",
+        "M",
+        "B",
+        null,
+        null,
+        "C",
+        "H",
+        "O",
+        "C",
+        "O",
+        "L",
+        "A",
+        "T",
+        "E"
+      ],
+      [
+        "F",
+        null,
+        "M",
+        null,
+        "M",
+        null,
+        null,
+        "I",
+        null,
+        "H",
+        null,
+        null,
+        null,
+        null,
+        "D"
+      ],
+      [
+        null,
+        "H",
+        "E",
+        "L",
+        "I",
+        "X",
+        null,
+        "P",
+        "O",
+        "L",
+        "E",
+        null,
+        "W",
+        null,
+        "A"
+      ],
+      [
+        null,
+        null,
+        "N",
+        null,
+        "T",
+        null,
+        null,
+        "P",
+        null,
+        "O",
+        null,
+        null,
+        "I",
+        null,
+        "L"
+      ],
+      [
+        null,
+        null,
+        "S",
+        "N",
+        "O",
+        "W",
+        "B",
+        "O",
+        "A",
+        "R",
+        "D",
+        "I",
+        "N",
+        "G",
+        null
+      ],
+      [
+        null,
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        null,
+        "P",
+        null,
+        "O",
+        null,
+        null,
+        "D",
+        null,
+        null
+      ],
+      [
+        "G",
+        null,
+        "L",
+        null,
+        "H",
+        null,
+        "C",
+        "O",
+        "M",
+        "P",
+        "A",
+        "S",
+        "S",
+        null,
+        "C"
+      ],
+      [
+        "L",
+        null,
+        "I",
+        null,
+        "O",
+        null,
+        null,
+        "T",
+        null,
+        "L",
+        null,
+        null,
+        "U",
+        null,
+        "H"
+      ],
+      [
+        "U",
+        null,
+        "S",
+        null,
+        "N",
+        null,
+        "S",
+        "A",
+        "L",
+        "A",
+        "D",
+        null,
+        "R",
+        null,
+        "I"
+      ],
+      [
+        "C",
+        null,
+        "M",
+        null,
+        "D",
+        null,
+        null,
+        "M",
+        null,
+        "S",
+        null,
+        null,
+        "F",
+        null,
+        "C"
+      ],
+      [
+        "O",
+        null,
+        null,
+        null,
+        "R",
+        "E",
+        "S",
+        "U",
+        "L",
+        "T",
+        null,
+        "D",
+        "I",
+        "S",
+        "K"
+      ],
+      [
+        "S",
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "E"
+      ],
+      [
+        "E",
+        "S",
+        "T",
+        "U",
+        "A",
+        "R",
+        "Y",
+        null,
+        "A",
+        "N",
+        "T",
+        "I",
+        "G",
+        "E",
+        "N"
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Young sheep eaten as meat",
+        "answer": "LAMB",
+        "length": 4
+      },
+      {
+        "number": 6,
+        "clue": "Sweet treat made from cacao beans",
+        "answer": "CHOCOLATE",
+        "length": 9
+      },
+      {
+        "number": 10,
+        "clue": "A structure like a spiral staircase",
+        "answer": "HELIX",
+        "length": 5
+      },
+      {
+        "number": 11,
+        "clue": "A long slender rod used in various sports",
+        "answer": "POLE",
+        "length": 4
+      },
+      {
+        "number": 13,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "Instrument showing direction",
+        "answer": "COMPASS",
+        "length": 7
+      },
+      {
+        "number": 17,
+        "clue": "Dish of raw vegetables, often with dressing",
+        "answer": "SALAD",
+        "length": 5
+      },
+      {
+        "number": 18,
+        "clue": "Outcome or consequence of an experiment",
+        "answer": "RESULT",
+        "length": 6
+      },
+      {
+        "number": 19,
+        "clue": "A flat round object, like a discus",
+        "answer": "DISK",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "Tidal mouth of a large river, where the tide meets the stream",
+        "answer": "ESTUARY",
+        "length": 7
+      },
+      {
+        "number": 21,
+        "clue": "Toxin or other foreign substance that induces an immune response",
+        "answer": "ANTIGEN",
+        "length": 7
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Deep inlet of the sea almost surrounded by land",
+        "answer": "GULF",
+        "length": 4
+      },
+      {
+        "number": 2,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      },
+      {
+        "number": 4,
+        "clue": "An award given for excellence in competition",
+        "answer": "MEDAL",
+        "length": 5
+      },
+      {
+        "number": 7,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Organelle in plant cells where photosynthesis occurs",
+        "answer": "CHLOROPLAST",
+        "length": 11
+      },
+      {
+        "number": 9,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Sport combining elements of surfing and sailing",
+        "answer": "WINDSURFING",
+        "length": 11
+      },
+      {
+        "number": 14,
+        "clue": "Simple sugar that is an important energy source",
+        "answer": "GLUCOSE",
+        "length": 7
+      },
+      {
+        "number": 16,
+        "clue": "Common poultry bird eaten as meat",
+        "answer": "CHICKEN",
+        "length": 7
+      },
+      {
+        "number": 16,
+        "clue": "Domestic fowl kept for eggs or meat",
+        "answer": "CHICKEN",
+        "length": 7
+      }
+    ],
+    "wordCount": 23,
+    "html": null
+  }
+}

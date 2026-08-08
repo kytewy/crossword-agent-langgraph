@@ -1,0 +1,411 @@
+{
+  "id": "medium__music__013",
+  "requested": {
+    "size": "medium",
+    "theme": "music",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:06:53Z",
+  "interlock_density": 0.2331,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "music",
+    "grid": [
+      [
+        null,
+        "S",
+        "N",
+        "O",
+        "W",
+        "B",
+        "O",
+        "A",
+        "R",
+        "D",
+        "I",
+        "N",
+        "G",
+        null,
+        "S"
+      ],
+      [
+        null,
+        "E",
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "U"
+      ],
+      [
+        null,
+        "A",
+        null,
+        "J",
+        "U",
+        "D",
+        "O",
+        null,
+        "T",
+        null,
+        "S",
+        null,
+        "C",
+        null,
+        "D"
+      ],
+      [
+        null,
+        null,
+        "P",
+        null,
+        null,
+        "Y",
+        null,
+        "I",
+        null,
+        "U",
+        "P",
+        "L",
+        "A",
+        "N",
+        "D"
+      ],
+      [
+        null,
+        "B",
+        "O",
+        "U",
+        "R",
+        "B",
+        "O",
+        "N",
+        null,
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "E"
+      ],
+      [
+        "S",
+        null,
+        "L",
+        null,
+        null,
+        "U",
+        null,
+        "T",
+        null,
+        null,
+        "C",
+        null,
+        "B",
+        null,
+        "N"
+      ],
+      [
+        "Y",
+        null,
+        "A",
+        "L",
+        "L",
+        "I",
+        "T",
+        "E",
+        "R",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N",
+        null
+      ],
+      [
+        "M",
+        null,
+        "R",
+        null,
+        null,
+        "L",
+        null,
+        "R",
+        null,
+        null,
+        "R",
+        null,
+        "H",
+        null,
+        "B"
+      ],
+      [
+        "B",
+        null,
+        "I",
+        null,
+        null,
+        "D",
+        "A",
+        "M",
+        null,
+        null,
+        "O",
+        null,
+        "Y",
+        null,
+        "A"
+      ],
+      [
+        "I",
+        null,
+        "Z",
+        "I",
+        "T",
+        "I",
+        null,
+        "O",
+        "F",
+        "F",
+        "S",
+        "I",
+        "D",
+        "E",
+        "S"
+      ],
+      [
+        "O",
+        null,
+        "A",
+        null,
+        null,
+        "N",
+        null,
+        "N",
+        null,
+        null,
+        "C",
+        null,
+        "R",
+        null,
+        "E"
+      ],
+      [
+        "S",
+        null,
+        "T",
+        null,
+        null,
+        "G",
+        null,
+        "T",
+        "A",
+        "C",
+        "O",
+        null,
+        "A",
+        null,
+        "B"
+      ],
+      [
+        "I",
+        null,
+        "I",
+        null,
+        "N",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "P",
+        null,
+        "T",
+        "E",
+        "A"
+      ],
+      [
+        "S",
+        "H",
+        "O",
+        "R",
+        "E",
+        "L",
+        "I",
+        "N",
+        "E",
+        null,
+        "Y",
+        null,
+        "E",
+        null,
+        "L"
+      ],
+      [
+        null,
+        null,
+        "N",
+        null,
+        "T",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "L"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "A martial art focused on throws and grappling",
+        "answer": "JUDO",
+        "length": 4
+      },
+      {
+        "number": 10,
+        "clue": "Elevated ground",
+        "answer": "UPLAND",
+        "length": 6
+      },
+      {
+        "number": 11,
+        "clue": "American whiskey made primarily from corn",
+        "answer": "BOURBON",
+        "length": 7
+      },
+      {
+        "number": 13,
+        "clue": "Repetition of initial consonant sounds",
+        "answer": "ALLITERATION",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "Barrier constructed to hold back water and raise its level",
+        "answer": "DAM",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Medium-sized tubular pasta",
+        "answer": "ZITI",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "A penalty for a player being in an illegal position",
+        "answer": "OFFSIDES",
+        "length": 8
+      },
+      {
+        "number": 18,
+        "clue": "Mexican dish in a folded tortilla",
+        "answer": "TACO",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      },
+      {
+        "number": 21,
+        "clue": "The line where land meets sea or ocean",
+        "answer": "SHORELINE",
+        "length": 9
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "The expanse of salt water that covers most of the earth's surface",
+        "answer": "SEA",
+        "length": 3
+      },
+      {
+        "number": 2,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Rodent larger than a mouse",
+        "answer": "RAT",
+        "length": 3
+      },
+      {
+        "number": 4,
+        "clue": "A decisive point that ends a contest immediately",
+        "answer": "SUDDEN",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "Study of the interaction between matter and electromagnetic radiation",
+        "answer": "SPECTROSCOPY",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Between mountains",
+        "answer": "INTERMONTANE",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Interaction between two different organisms living in close physical association",
+        "answer": "SYMBIOSIS",
+        "length": 9
+      },
+      {
+        "number": 14,
+        "clue": "America's favorite pastime often involves hitting a ball with a bat",
+        "answer": "BASEBALL",
+        "length": 8
+      },
+      {
+        "number": 19,
+        "clue": "A mesh barrier in various games",
+        "answer": "NET",
+        "length": 3
+      }
+    ],
+    "wordCount": 22,
+    "html": null
+  }
+}

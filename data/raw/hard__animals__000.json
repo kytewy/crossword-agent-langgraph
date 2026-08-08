@@ -1,0 +1,399 @@
+{
+  "id": "hard__animals__000",
+  "requested": {
+    "size": "medium",
+    "theme": "animals",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:02:38Z",
+  "interlock_density": 0.2049,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "animals",
+    "grid": [
+      [
+        "C",
+        "H",
+        "I",
+        "R",
+        "U",
+        null,
+        "K",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "F",
+        null
+      ],
+      [
+        null,
+        "U",
+        null,
+        null,
+        null,
+        "B",
+        "U",
+        "M",
+        "B",
+        "L",
+        "E",
+        "B",
+        "E",
+        "E",
+        null
+      ],
+      [
+        null,
+        "M",
+        "I",
+        "N",
+        "K",
+        null,
+        "D",
+        null,
+        "U",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null
+      ],
+      [
+        null,
+        "P",
+        null,
+        "I",
+        null,
+        "B",
+        "U",
+        "F",
+        "F",
+        "A",
+        "L",
+        "O",
+        null,
+        "N",
+        null
+      ],
+      [
+        null,
+        "B",
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "F",
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null
+      ],
+      [
+        null,
+        "A",
+        null,
+        "H",
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null,
+        null,
+        "C",
+        null
+      ],
+      [
+        null,
+        "C",
+        "A",
+        "T",
+        "E",
+        "R",
+        "P",
+        "I",
+        "L",
+        "L",
+        "A",
+        "R",
+        null,
+        "F",
+        null
+      ],
+      [
+        null,
+        "K",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        "B",
+        "O",
+        "A"
+      ],
+      [
+        "C",
+        null,
+        "A",
+        "N",
+        "G",
+        "L",
+        "E",
+        "R",
+        "F",
+        "I",
+        "S",
+        "H",
+        null,
+        "X",
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        "P",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "R",
+        null,
+        "R",
+        "A",
+        "T",
+        "T",
+        "L",
+        "E",
+        "S",
+        "N",
+        "A",
+        "K",
+        "E",
+        null,
+        null
+      ],
+      [
+        "I",
+        null,
+        null,
+        "L",
+        null,
+        null,
+        "O",
+        null,
+        "H",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "B",
+        "L",
+        "U",
+        "E",
+        "B",
+        "I",
+        "R",
+        "D",
+        null,
+        "U",
+        "R",
+        "C",
+        "H",
+        "I",
+        "N"
+      ],
+      [
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "U",
+        null,
+        null,
+        "I",
+        "B",
+        "I",
+        "S",
+        null,
+        "C",
+        "O",
+        "W",
+        "B",
+        "I",
+        "R",
+        "D"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Tibetan antelope, prized for its shahtoosh wool",
+        "answer": "CHIRU",
+        "length": 5
+      },
+      {
+        "number": 5,
+        "clue": "Large, hairy social insect",
+        "answer": "BUMBLEBEE",
+        "length": 9
+      },
+      {
+        "number": 7,
+        "clue": "Semi-aquatic mammal, valued for its fur",
+        "answer": "MINK",
+        "length": 4
+      },
+      {
+        "number": 9,
+        "clue": "Large bovine often found in North America or Asia",
+        "answer": "BUFFALO",
+        "length": 7
+      },
+      {
+        "number": 10,
+        "clue": "Larval stage of a butterfly or moth",
+        "answer": "CATERPILLAR",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "Constricting snake, non-venomous",
+        "answer": "BOA",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "Deep-sea fish with a bioluminescent lure",
+        "answer": "ANGLERFISH",
+        "length": 10
+      },
+      {
+        "number": 15,
+        "clue": "Venomous snake with a warning tail",
+        "answer": "RATTLESNAKE",
+        "length": 11
+      },
+      {
+        "number": 17,
+        "clue": "Small North American bird with vibrant blue plumage",
+        "answer": "BLUEBIRD",
+        "length": 8
+      },
+      {
+        "number": 18,
+        "clue": "Spiny marine echinoderm",
+        "answer": "URCHIN",
+        "length": 6
+      },
+      {
+        "number": 19,
+        "clue": "Wading bird with a long, downcurved bill",
+        "answer": "IBIS",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "Bird that lays its eggs in the nests of other birds",
+        "answer": "COWBIRD",
+        "length": 7
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Baleen whale known for its acrobatic breaches",
+        "answer": "HUMPBACK",
+        "length": 8
+      },
+      {
+        "number": 3,
+        "clue": "African antelope with magnificent spiral horns",
+        "answer": "KUDU",
+        "length": 4
+      },
+      {
+        "number": 4,
+        "clue": "Smallest canid with unusually large ears",
+        "answer": "FENNECFOX",
+        "length": 9
+      },
+      {
+        "number": 6,
+        "clue": "Large North American freshwater fish",
+        "answer": "BUFFALOFISH",
+        "length": 11
+      },
+      {
+        "number": 8,
+        "clue": "Songbird famous for its beautiful evening song",
+        "answer": "NIGHTINGALE",
+        "length": 11
+      },
+      {
+        "number": 12,
+        "clue": "North American reindeer",
+        "answer": "CARIBOU",
+        "length": 7
+      },
+      {
+        "number": 14,
+        "clue": "Small brown bird, common in urban areas",
+        "answer": "SPARROW",
+        "length": 7
+      },
+      {
+        "number": 16,
+        "clue": "Slow-moving nocturnal primate of Asia",
+        "answer": "LORIS",
+        "length": 5
+      }
+    ],
+    "wordCount": 20,
+    "html": null
+  }
+}

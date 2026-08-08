@@ -1,0 +1,363 @@
+{
+  "id": "hard__animals__010",
+  "requested": {
+    "size": "medium",
+    "theme": "animals",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:09:06Z",
+  "interlock_density": 0.18,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "animals",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "W",
+        "I",
+        "L",
+        "D",
+        "E",
+        "B",
+        "E",
+        "E",
+        "S",
+        "T",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "B",
+        null,
+        "O",
+        null,
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "R",
+        null,
+        "B",
+        null,
+        null,
+        "D"
+      ],
+      [
+        "I",
+        "N",
+        "D",
+        "R",
+        "I",
+        null,
+        "S",
+        "I",
+        "T",
+        "A",
+        "T",
+        "U",
+        "N",
+        "G",
+        "A"
+      ],
+      [
+        "S",
+        null,
+        "P",
+        null,
+        "G",
+        null,
+        "P",
+        null,
+        null,
+        "T",
+        null,
+        "F",
+        null,
+        null,
+        "M"
+      ],
+      [
+        "O",
+        null,
+        "E",
+        null,
+        "H",
+        null,
+        "E",
+        null,
+        null,
+        "T",
+        null,
+        "F",
+        null,
+        null,
+        "S"
+      ],
+      [
+        "N",
+        null,
+        "C",
+        "A",
+        "T",
+        "E",
+        "R",
+        "P",
+        "I",
+        "L",
+        "L",
+        "A",
+        "R",
+        null,
+        "E"
+      ],
+      [
+        null,
+        null,
+        "K",
+        null,
+        "I",
+        null,
+        "M",
+        null,
+        null,
+        "E",
+        null,
+        "L",
+        null,
+        null,
+        "L"
+      ],
+      [
+        "S",
+        null,
+        "E",
+        null,
+        "N",
+        null,
+        "W",
+        null,
+        null,
+        "S",
+        null,
+        "O",
+        null,
+        null,
+        "F"
+      ],
+      [
+        "A",
+        null,
+        "R",
+        null,
+        "G",
+        null,
+        "H",
+        null,
+        null,
+        "N",
+        null,
+        "F",
+        null,
+        null,
+        "L"
+      ],
+      [
+        "I",
+        null,
+        null,
+        null,
+        "A",
+        null,
+        "A",
+        "R",
+        "G",
+        "A",
+        "L",
+        "I",
+        null,
+        null,
+        "Y"
+      ],
+      [
+        "G",
+        "O",
+        "R",
+        "A",
+        "L",
+        null,
+        "L",
+        null,
+        null,
+        "K",
+        null,
+        "S",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        null,
+        "E",
+        null,
+        "H",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Large African antelope, also called a gnu",
+        "answer": "WILDEBEEST",
+        "length": 10
+      },
+      {
+        "number": 7,
+        "clue": "Largest living lemur, known for its loud song",
+        "answer": "INDRI",
+        "length": 5
+      },
+      {
+        "number": 8,
+        "clue": "Marsh-dwelling antelope with splayed hooves",
+        "answer": "SITATUNGA",
+        "length": 9
+      },
+      {
+        "number": 9,
+        "clue": "Larval stage of a butterfly or moth",
+        "answer": "CATERPILLAR",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "Wild sheep found in Central Asia",
+        "answer": "ARGALI",
+        "length": 6
+      },
+      {
+        "number": 12,
+        "clue": "Goat-antelope found in the Himalayas",
+        "answer": "GORAL",
+        "length": 5
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Bird that drums on trees to find food",
+        "answer": "WOODPECKER",
+        "length": 10
+      },
+      {
+        "number": 2,
+        "clue": "North American bovine, also known as a buffalo",
+        "answer": "BISON",
+        "length": 5
+      },
+      {
+        "number": 3,
+        "clue": "Songbird famous for its beautiful evening song",
+        "answer": "NIGHTINGALE",
+        "length": 11
+      },
+      {
+        "number": 4,
+        "clue": "Venomous snake with a warning tail",
+        "answer": "RATTLESNAKE",
+        "length": 11
+      },
+      {
+        "number": 5,
+        "clue": "Large North American freshwater fish",
+        "answer": "BUFFALOFISH",
+        "length": 11
+      },
+      {
+        "number": 6,
+        "clue": "Delicate insect resembling a dragonfly",
+        "answer": "DAMSELFLY",
+        "length": 9
+      },
+      {
+        "number": 8,
+        "clue": "Toothed whale, known for its large head",
+        "answer": "SPERMWHALE",
+        "length": 10
+      },
+      {
+        "number": 10,
+        "clue": "Critically endangered antelope known for its proboscis-like nose",
+        "answer": "SAIGA",
+        "length": 5
+      }
+    ],
+    "wordCount": 14,
+    "html": null
+  }
+}

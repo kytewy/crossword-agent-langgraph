@@ -1,0 +1,417 @@
+{
+  "id": "medium__nature__008",
+  "requested": {
+    "size": "medium",
+    "theme": "nature",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:06:16Z",
+  "interlock_density": 0.2326,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "nature",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        "P",
+        null,
+        "C",
+        null,
+        null,
+        "B",
+        null,
+        "P",
+        "I",
+        "E",
+        null,
+        null
+      ],
+      [
+        "H",
+        "E",
+        "T",
+        "E",
+        "R",
+        "O",
+        "T",
+        "R",
+        "O",
+        "P",
+        "H",
+        null,
+        null,
+        "P",
+        null
+      ],
+      [
+        "Y",
+        null,
+        null,
+        "N",
+        null,
+        "M",
+        null,
+        null,
+        "D",
+        null,
+        "O",
+        null,
+        "J",
+        "A",
+        "Y"
+      ],
+      [
+        "D",
+        null,
+        "C",
+        null,
+        null,
+        "M",
+        null,
+        null,
+        "Y",
+        null,
+        null,
+        "P",
+        null,
+        "L",
+        null
+      ],
+      [
+        "R",
+        "O",
+        "O",
+        "S",
+        "T",
+        "E",
+        "R",
+        null,
+        "B",
+        "E",
+        "R",
+        "R",
+        "I",
+        "E",
+        "S"
+      ],
+      [
+        "O",
+        null,
+        "N",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        "U",
+        null,
+        null,
+        "O",
+        null,
+        "O",
+        null
+      ],
+      [
+        "S",
+        null,
+        "S",
+        null,
+        null,
+        "S",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "F",
+        null,
+        "N",
+        null
+      ],
+      [
+        "P",
+        null,
+        "E",
+        "N",
+        "T",
+        "A",
+        "N",
+        "G",
+        "L",
+        "E",
+        "M",
+        "E",
+        "N",
+        "T",
+        null
+      ],
+      [
+        "H",
+        null,
+        "R",
+        null,
+        null,
+        "L",
+        null,
+        null,
+        "D",
+        null,
+        null,
+        "S",
+        null,
+        "O",
+        null
+      ],
+      [
+        "E",
+        null,
+        "V",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "S",
+        "A",
+        "L",
+        "T"
+      ],
+      [
+        "R",
+        "N",
+        "A",
+        null,
+        "I",
+        "S",
+        "L",
+        "A",
+        "N",
+        "D",
+        null,
+        "I",
+        null,
+        "O",
+        null
+      ],
+      [
+        "E",
+        null,
+        "T",
+        null,
+        null,
+        "M",
+        null,
+        null,
+        "G",
+        null,
+        "D",
+        "O",
+        "D",
+        "G",
+        "E"
+      ],
+      [
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "M",
+        null,
+        "N",
+        null,
+        "Y",
+        null
+      ],
+      [
+        "T",
+        "R",
+        "O",
+        "T",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "A",
+        null,
+        "A",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "N",
+        null,
+        "I",
+        "N",
+        "T",
+        "E",
+        "R",
+        "P",
+        "O",
+        "L",
+        "A",
+        "T",
+        "E"
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "Baked dish with a pastry crust",
+        "answer": "PIE",
+        "length": 3
+      },
+      {
+        "number": 5,
+        "clue": "Organism that cannot produce its own food",
+        "answer": "HETEROTROPH",
+        "length": 11
+      },
+      {
+        "number": 7,
+        "clue": "Noisy, colorful bird of the crow family",
+        "answer": "JAY",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "Male fowl that crows",
+        "answer": "ROOSTER",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "Small, pulpy, and often edible fruits",
+        "answer": "BERRIES",
+        "length": 7
+      },
+      {
+        "number": 12,
+        "clue": "Quantum phenomenon where particles are linked",
+        "answer": "ENTANGLEMENT",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "Mineral used to season food",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 13,
+        "clue": "A compound formed from the reaction of an acid with a base",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 14,
+        "clue": "Single-stranded nucleic acid",
+        "answer": "RNA",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "Piece of land surrounded by water",
+        "answer": "ISLAND",
+        "length": 6
+      },
+      {
+        "number": 16,
+        "clue": "To move quickly to avoid something",
+        "answer": "DODGE",
+        "length": 5
+      },
+      {
+        "number": 19,
+        "clue": "A moderate pace for a horse",
+        "answer": "TROT",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "To estimate a value within a known range",
+        "answer": "INTERPOLATE",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "A piece of land almost surrounded by water",
+        "answer": "PEN",
+        "length": 3
+      },
+      {
+        "number": 2,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 5,
+        "clue": "All the waters on the earth's surface",
+        "answer": "HYDROSPHERE",
+        "length": 11
+      },
+      {
+        "number": 6,
+        "clue": "Study of ancient life forms through their remains",
+        "answer": "PALEONTOLOGY",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Protection of animals, plants, and natural resources",
+        "answer": "CONSERVATION",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "Rodent larger than a mouse",
+        "answer": "RAT",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Diagrammatic representation of an area of land or sea",
+        "answer": "MAP",
+        "length": 3
+      }
+    ],
+    "wordCount": 23,
+    "html": null
+  }
+}

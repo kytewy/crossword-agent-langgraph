@@ -1,0 +1,435 @@
+{
+  "id": "medium__technology__007",
+  "requested": {
+    "size": "medium",
+    "theme": "technology",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:06:13Z",
+  "interlock_density": 0.25,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "technology",
+    "grid": [
+      [
+        "A",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "M",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "C"
+      ],
+      [
+        "E",
+        null,
+        "P",
+        null,
+        "S",
+        null,
+        "C",
+        "A",
+        "R",
+        "P",
+        "A",
+        "C",
+        "C",
+        "I",
+        "O"
+      ],
+      [
+        "R",
+        null,
+        "A",
+        null,
+        "P",
+        null,
+        null,
+        "T",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        null,
+        "D"
+      ],
+      [
+        "O",
+        "W",
+        "L",
+        null,
+        "E",
+        null,
+        "B",
+        null,
+        "S",
+        "W",
+        "I",
+        "M",
+        null,
+        "P",
+        null
+      ],
+      [
+        "D",
+        null,
+        "E",
+        null,
+        "C",
+        null,
+        "I",
+        null,
+        null,
+        "E",
+        null,
+        "M",
+        "O",
+        "O",
+        "R"
+      ],
+      [
+        "Y",
+        null,
+        "O",
+        null,
+        "T",
+        "R",
+        "O",
+        "T",
+        null,
+        "R",
+        "Y",
+        "E",
+        null,
+        "L",
+        null
+      ],
+      [
+        "N",
+        null,
+        "N",
+        null,
+        "R",
+        null,
+        "C",
+        null,
+        null,
+        "L",
+        null,
+        "N",
+        "E",
+        "A",
+        "P"
+      ],
+      [
+        "A",
+        "S",
+        "T",
+        "R",
+        "O",
+        "P",
+        "H",
+        "Y",
+        "S",
+        "I",
+        "C",
+        "S",
+        null,
+        "R",
+        null
+      ],
+      [
+        "M",
+        null,
+        "O",
+        null,
+        "S",
+        null,
+        "E",
+        null,
+        null,
+        "F",
+        null,
+        "A",
+        "X",
+        "I",
+        "S"
+      ],
+      [
+        "I",
+        null,
+        "L",
+        null,
+        "C",
+        null,
+        "M",
+        null,
+        null,
+        "T",
+        null,
+        "L",
+        null,
+        "Z",
+        null
+      ],
+      [
+        "C",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "I",
+        null,
+        "K",
+        "I",
+        "W",
+        "I",
+        null,
+        "A",
+        null
+      ],
+      [
+        "S",
+        null,
+        "G",
+        null,
+        "P",
+        "A",
+        "S",
+        "S",
+        null,
+        "N",
+        null,
+        "S",
+        null,
+        "T",
+        null
+      ],
+      [
+        null,
+        null,
+        "Y",
+        null,
+        "Y",
+        null,
+        "T",
+        null,
+        null,
+        "G",
+        "Y",
+        "M",
+        null,
+        "I",
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        "B",
+        "O",
+        "D",
+        "Y",
+        "B",
+        "U",
+        "I",
+        "L",
+        "D",
+        "I",
+        "N",
+        "G"
+      ]
+    ],
+    "across": [
+      {
+        "number": 6,
+        "clue": "Dish of thinly sliced raw meat or fish",
+        "answer": "CARPACCIO",
+        "length": 9
+      },
+      {
+        "number": 9,
+        "clue": "Nocturnal bird of prey with large eyes",
+        "answer": "OWL",
+        "length": 3
+      },
+      {
+        "number": 11,
+        "clue": "To move through water",
+        "answer": "SWIM",
+        "length": 4
+      },
+      {
+        "number": 13,
+        "clue": "Tract of open uncultivated upland",
+        "answer": "MOOR",
+        "length": 4
+      },
+      {
+        "number": 14,
+        "clue": "A moderate pace for a horse",
+        "answer": "TROT",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "Grain used to make dark bread",
+        "answer": "RYE",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Referring to tides occurring near the quarter moons",
+        "answer": "NEAP",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "Branch of astronomy dealing with physics",
+        "answer": "ASTROPHYSICS",
+        "length": 12
+      },
+      {
+        "number": 18,
+        "clue": "An imaginary line about which a body rotates",
+        "answer": "AXIS",
+        "length": 4
+      },
+      {
+        "number": 18,
+        "clue": "An imaginary line about which a body rotates",
+        "answer": "AXIS",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "Small brown fruit with green flesh",
+        "answer": "KIWI",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "Flightless bird of New Zealand",
+        "answer": "KIWI",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "To throw or kick a ball to another player",
+        "answer": "PASS",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "Route through mountains or over a ridge",
+        "answer": "PASS",
+        "length": 4
+      },
+      {
+        "number": 21,
+        "clue": "A building equipped for exercise",
+        "answer": "GYM",
+        "length": 3
+      },
+      {
+        "number": 22,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      },
+      {
+        "number": 2,
+        "clue": "A padded surface used for gymnastics or wrestling",
+        "answer": "MAT",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "Bottom-dwelling marine fish",
+        "answer": "COD",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "white fish common in fish and chips",
+        "answer": "COD",
+        "length": 3
+      },
+      {
+        "number": 4,
+        "clue": "Study of ancient life forms through their remains",
+        "answer": "PALEONTOLOGY",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Study of the interaction between matter and electromagnetic radiation",
+        "answer": "SPECTROSCOPY",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Strength sport involving squat, bench press, and deadlift",
+        "answer": "POWERLIFTING",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "The study of chemical processes within living organisms",
+        "answer": "BIOCHEMISTRY",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      }
+    ],
+    "wordCount": 26,
+    "html": null
+  }
+}

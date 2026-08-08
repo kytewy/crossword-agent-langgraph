@@ -1,0 +1,429 @@
+{
+  "id": "medium__nature__018",
+  "requested": {
+    "size": "medium",
+    "theme": "nature",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:07:22Z",
+  "interlock_density": 0.2574,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "nature",
+    "grid": [
+      [
+        null,
+        null,
+        "E",
+        null,
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "A",
+        "S",
+        "S",
+        "I",
+        "S",
+        "T"
+      ],
+      [
+        "F",
+        "R",
+        "E",
+        "Q",
+        "U",
+        "E",
+        "N",
+        "C",
+        "Y",
+        null,
+        "H",
+        null,
+        "O",
+        null,
+        "E"
+      ],
+      [
+        null,
+        null,
+        "L",
+        null,
+        "T",
+        null,
+        null,
+        "O",
+        null,
+        "H",
+        "U",
+        "D",
+        "D",
+        "L",
+        "E"
+      ],
+      [
+        null,
+        "O",
+        null,
+        "P",
+        null,
+        "S",
+        null,
+        "M",
+        null,
+        null,
+        "F",
+        null,
+        "I",
+        null,
+        "S"
+      ],
+      [
+        null,
+        "C",
+        "U",
+        "R",
+        "R",
+        "Y",
+        null,
+        "M",
+        "U",
+        "F",
+        "F",
+        "I",
+        "N",
+        null,
+        null
+      ],
+      [
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "N",
+        null,
+        "E",
+        null,
+        null,
+        "L",
+        null,
+        "E",
+        null,
+        "S"
+      ],
+      [
+        null,
+        "A",
+        null,
+        "F",
+        null,
+        "C",
+        "A",
+        "N",
+        "D",
+        "I",
+        "E",
+        "D",
+        null,
+        null,
+        "H"
+      ],
+      [
+        null,
+        "N",
+        null,
+        "E",
+        null,
+        "H",
+        null,
+        "S",
+        null,
+        null,
+        "B",
+        null,
+        "P",
+        "H",
+        "O"
+      ],
+      [
+        "C",
+        "O",
+        "N",
+        "S",
+        "E",
+        "R",
+        "V",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N",
+        null,
+        null,
+        "T"
+      ],
+      [
+        null,
+        "G",
+        null,
+        "S",
+        null,
+        "O",
+        null,
+        "L",
+        null,
+        null,
+        "A",
+        null,
+        "F",
+        null,
+        "P"
+      ],
+      [
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        "R",
+        null,
+        "U",
+        null,
+        "U"
+      ],
+      [
+        null,
+        "A",
+        "I",
+        "O",
+        "L",
+        "I",
+        null,
+        "S",
+        "U",
+        "D",
+        "D",
+        "E",
+        "N",
+        null,
+        "T"
+      ],
+      [
+        null,
+        "P",
+        null,
+        "N",
+        null,
+        "Z",
+        null,
+        "M",
+        null,
+        null,
+        null,
+        null,
+        "G",
+        null,
+        "T"
+      ],
+      [
+        "R",
+        "H",
+        "E",
+        "A",
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "U",
+        null,
+        "E"
+      ],
+      [
+        null,
+        "Y",
+        null,
+        "L",
+        null,
+        "D",
+        "E",
+        "C",
+        "O",
+        "M",
+        "P",
+        "O",
+        "S",
+        "E",
+        "R"
+      ]
+    ],
+    "across": [
+      {
+        "number": 3,
+        "clue": "A pass that leads directly to a score",
+        "answer": "ASSIST",
+        "length": 6
+      },
+      {
+        "number": 7,
+        "clue": "Number of waves that pass a fixed point in unit time",
+        "answer": "FREQUENCY",
+        "length": 9
+      },
+      {
+        "number": 9,
+        "clue": "A close group of players consulting together",
+        "answer": "HUDDLE",
+        "length": 6
+      },
+      {
+        "number": 13,
+        "clue": "Spicy Indian stew with meat or vegetables",
+        "answer": "CURRY",
+        "length": 5
+      },
+      {
+        "number": 14,
+        "clue": "Small individual baked cake, often sweet",
+        "answer": "MUFFIN",
+        "length": 6
+      },
+      {
+        "number": 16,
+        "clue": "Coated with hardened sugar",
+        "answer": "CANDIED",
+        "length": 7
+      },
+      {
+        "number": 17,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Protection of animals, plants, and natural resources",
+        "answer": "CONSERVATION",
+        "length": 12
+      },
+      {
+        "number": 20,
+        "clue": "Garlic-flavored mayonnaise",
+        "answer": "AIOLI",
+        "length": 5
+      },
+      {
+        "number": 21,
+        "clue": "A decisive point that ends a contest immediately",
+        "answer": "SUDDEN",
+        "length": 6
+      },
+      {
+        "number": 22,
+        "clue": "Large flightless bird of South America",
+        "answer": "RHEA",
+        "length": 4
+      },
+      {
+        "number": 23,
+        "clue": "Organism that breaks down dead organic material",
+        "answer": "DECOMPOSER",
+        "length": 10
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Snake-like fish",
+        "answer": "EEL",
+        "length": 3
+      },
+      {
+        "number": 1,
+        "clue": "snake-like fish, often grilled",
+        "answer": "EEL",
+        "length": 3
+      },
+      {
+        "number": 2,
+        "clue": "Dry fruit with a hard shell",
+        "answer": "NUT",
+        "length": 3
+      },
+      {
+        "number": 4,
+        "clue": "Game played by pushing discs down a long court",
+        "answer": "SHUFFLEBOARD",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "A chemical element, symbol I",
+        "answer": "IODINE",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "Small pegs for resting golf balls",
+        "answer": "TEES",
+        "length": 4
+      },
+      {
+        "number": 8,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Study of oceans",
+        "answer": "OCEANOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "The study of the ocean, its physical and biological aspects",
+        "answer": "OCEANOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Swimming discipline performed in unison",
+        "answer": "SYNCHRONIZED",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "An athlete who competes in the shot put",
+        "answer": "SHOTPUTTER",
+        "length": 10
+      },
+      {
+        "number": 19,
+        "clue": "Any of a group of eukaryotic organisms that include molds and mushrooms",
+        "answer": "FUNGUS",
+        "length": 6
+      }
+    ],
+    "wordCount": 25,
+    "html": null
+  }
+}

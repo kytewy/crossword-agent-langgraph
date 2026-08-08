@@ -1,0 +1,387 @@
+{
+  "id": "hard__nature__018",
+  "requested": {
+    "size": "medium",
+    "theme": "nature",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:10:06Z",
+  "interlock_density": 0.1951,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "nature",
+    "grid": [
+      [
+        "S",
+        "H",
+        "I",
+        "S",
+        "O",
+        null,
+        "D",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "C",
+        null
+      ],
+      [
+        "P",
+        null,
+        null,
+        null,
+        null,
+        "B",
+        "A",
+        "S",
+        "E",
+        "B",
+        "A",
+        "L",
+        "L",
+        "E",
+        "R"
+      ],
+      [
+        "E",
+        null,
+        null,
+        null,
+        "H",
+        null,
+        "L",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null,
+        "N",
+        null
+      ],
+      [
+        "C",
+        null,
+        "P",
+        null,
+        "Y",
+        null,
+        null,
+        "B",
+        null,
+        "C",
+        null,
+        "A",
+        null,
+        "T",
+        null
+      ],
+      [
+        "T",
+        null,
+        "O",
+        null,
+        "D",
+        null,
+        null,
+        "I",
+        null,
+        "T",
+        "E",
+        "E",
+        null,
+        "R",
+        null
+      ],
+      [
+        "R",
+        null,
+        "L",
+        null,
+        "R",
+        "E",
+        "M",
+        "O",
+        "T",
+        "E",
+        null,
+        "R",
+        null,
+        "I",
+        null
+      ],
+      [
+        "O",
+        "C",
+        "A",
+        null,
+        "O",
+        null,
+        null,
+        "G",
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "F",
+        null
+      ],
+      [
+        "M",
+        null,
+        "R",
+        null,
+        "G",
+        null,
+        null,
+        "E",
+        null,
+        "I",
+        null,
+        "D",
+        null,
+        "U",
+        null
+      ],
+      [
+        "E",
+        "P",
+        "I",
+        "D",
+        "E",
+        "M",
+        "I",
+        "O",
+        "L",
+        "O",
+        "G",
+        "Y",
+        null,
+        "G",
+        null
+      ],
+      [
+        "T",
+        null,
+        "Z",
+        null,
+        "O",
+        null,
+        null,
+        "G",
+        null,
+        "L",
+        null,
+        "N",
+        null,
+        "E",
+        null
+      ],
+      [
+        "E",
+        null,
+        "A",
+        null,
+        "L",
+        null,
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "A",
+        null,
+        null,
+        null
+      ],
+      [
+        "R",
+        null,
+        "T",
+        null,
+        "O",
+        null,
+        null,
+        "A",
+        null,
+        "G",
+        null,
+        "M",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "I",
+        null,
+        "G",
+        "E",
+        "O",
+        "P",
+        "H",
+        "Y",
+        "S",
+        "I",
+        "C",
+        "S",
+        null
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        "Y",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        null,
+        "C",
+        null,
+        null,
+        null
+      ],
+      [
+        "M",
+        "I",
+        "N",
+        "T",
+        null,
+        null,
+        "G",
+        "Y",
+        "M",
+        "N",
+        "A",
+        "S",
+        "I",
+        "U",
+        "M"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Japanese herb with a unique minty-basil flavor",
+        "answer": "SHISO",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "A player in the game of baseball",
+        "answer": "BASEBALLER",
+        "length": 10
+      },
+      {
+        "number": 10,
+        "clue": "A letter, or a golf ball stand",
+        "answer": "TEE",
+        "length": 3
+      },
+      {
+        "number": 11,
+        "clue": "Far away from inhabited regions",
+        "answer": "REMOTE",
+        "length": 6
+      },
+      {
+        "number": 12,
+        "clue": "A South American tuber, related to the potato",
+        "answer": "OCA",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "The study of the causes and distribution of disease",
+        "answer": "EPIDEMIOLOGY",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "The physics of the Earth",
+        "answer": "GEOPHYSICS",
+        "length": 10
+      },
+      {
+        "number": 15,
+        "clue": "refreshing herb often in desserts or teas",
+        "answer": "MINT",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "A large room or building equipped for gymnastics and other physical exercise",
+        "answer": "GYMNASIUM",
+        "length": 9
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Instrument measuring spectral distribution",
+        "answer": "SPECTROMETER",
+        "length": 12
+      },
+      {
+        "number": 2,
+        "clue": "Indian dish made of spiced pulses",
+        "answer": "DAL",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "A device that uses centrifugal force to separate substances",
+        "answer": "CENTRIFUGE",
+        "length": 10
+      },
+      {
+        "number": 5,
+        "clue": "Study of bacteria",
+        "answer": "BACTERIOLOGY",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "The study of groundwater",
+        "answer": "HYDROGEOLOGY",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Study of the distribution of species geographically",
+        "answer": "BIOGEOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "The study of the distribution of species and ecosystems in space and time",
+        "answer": "BIOGEOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      }
+    ],
+    "wordCount": 18,
+    "html": null
+  }
+}

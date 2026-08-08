@@ -1,0 +1,393 @@
+{
+  "id": "medium__sports__004",
+  "requested": {
+    "size": "medium",
+    "theme": "sports",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:05:49Z",
+  "interlock_density": 0.2203,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "sports",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "L"
+      ],
+      [
+        null,
+        null,
+        "D",
+        "O",
+        "U",
+        "B",
+        "L",
+        "E",
+        null,
+        null,
+        "B",
+        "R",
+        "A",
+        "C",
+        "E"
+      ],
+      [
+        null,
+        null,
+        null,
+        "S",
+        null,
+        "R",
+        null,
+        null,
+        "B",
+        null,
+        "A",
+        null,
+        "G",
+        null,
+        "A"
+      ],
+      [
+        "P",
+        null,
+        null,
+        "S",
+        "N",
+        "O",
+        "W",
+        "B",
+        "O",
+        "A",
+        "R",
+        "D",
+        "I",
+        "N",
+        "G"
+      ],
+      [
+        "R",
+        "E",
+        "F",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        "D",
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        "U"
+      ],
+      [
+        "O",
+        null,
+        null,
+        null,
+        null,
+        "Z",
+        null,
+        null,
+        "Y",
+        null,
+        "E",
+        null,
+        "I",
+        null,
+        "E"
+      ],
+      [
+        "F",
+        null,
+        null,
+        "F",
+        "L",
+        "E",
+        "X",
+        "I",
+        "B",
+        "I",
+        "L",
+        "I",
+        "T",
+        "Y",
+        null
+      ],
+      [
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "U",
+        null,
+        null,
+        null,
+        "Y",
+        null,
+        null
+      ],
+      [
+        "S",
+        "Y",
+        "N",
+        "C",
+        "H",
+        "R",
+        "O",
+        "N",
+        "I",
+        "Z",
+        "E",
+        "D",
+        null,
+        null,
+        null
+      ],
+      [
+        "S",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        "T",
+        "I",
+        "E"
+      ],
+      [
+        "I",
+        null,
+        "S",
+        null,
+        null,
+        "M",
+        null,
+        null,
+        "D",
+        null,
+        null,
+        null,
+        "E",
+        null,
+        null
+      ],
+      [
+        "O",
+        null,
+        "P",
+        "O",
+        "W",
+        "E",
+        "R",
+        "L",
+        "I",
+        "F",
+        "T",
+        "I",
+        "N",
+        "G",
+        null
+      ],
+      [
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        "D",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        "K",
+        null,
+        "P",
+        "A",
+        "R",
+        "A",
+        "G",
+        "L",
+        "I",
+        "D",
+        "I",
+        "N",
+        "G"
+      ],
+      [
+        "L",
+        null,
+        "E",
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "S",
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 3,
+        "clue": "A hit in baseball that allows the batter to reach second base",
+        "answer": "DOUBLE",
+        "length": 6
+      },
+      {
+        "number": 5,
+        "clue": "To support or stabilize, perhaps a weak joint",
+        "answer": "BRACE",
+        "length": 5
+      },
+      {
+        "number": 9,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Short for game official",
+        "answer": "REF",
+        "length": 3
+      },
+      {
+        "number": 11,
+        "clue": "The ability to bend easily without breaking",
+        "answer": "FLEXIBILITY",
+        "length": 11
+      },
+      {
+        "number": 12,
+        "clue": "Swimming discipline performed in unison",
+        "answer": "SYNCHRONIZED",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "A game that ends with equal scores",
+        "answer": "TIE",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Strength sport involving squat, bench press, and deadlift",
+        "answer": "POWERLIFTING",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "A recreational sport where a pilot flies a paraglider",
+        "answer": "PARAGLIDING",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "To not win",
+        "answer": "LOSS",
+        "length": 4
+      },
+      {
+        "number": 2,
+        "clue": "A group of sports teams that compete against each other",
+        "answer": "LEAGUE",
+        "length": 6
+      },
+      {
+        "number": 4,
+        "clue": "A medal for third place",
+        "answer": "BRONZE",
+        "length": 6
+      },
+      {
+        "number": 5,
+        "clue": "An obstacle course in rodeo racing",
+        "answer": "BARREL",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "The ability to move quickly and easily",
+        "answer": "AGILITY",
+        "length": 7
+      },
+      {
+        "number": 7,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "A racket game played on a court",
+        "answer": "TENNIS",
+        "length": 6
+      },
+      {
+        "number": 14,
+        "clue": "A hard-hit shot in volleyball or badminton",
+        "answer": "SPIKE",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "An award given for excellence in competition",
+        "answer": "MEDAL",
+        "length": 5
+      }
+    ],
+    "wordCount": 19,
+    "html": null
+  }
+}

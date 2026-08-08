@@ -1,0 +1,399 @@
+{
+  "id": "hard__nature__008",
+  "requested": {
+    "size": "medium",
+    "theme": "nature",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:09:01Z",
+  "interlock_density": 0.2314,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "nature",
+    "grid": [
+      [
+        null,
+        "W",
+        null,
+        "P",
+        null,
+        "S",
+        null,
+        null,
+        "S",
+        "A",
+        "B",
+        "R",
+        "E",
+        null,
+        null
+      ],
+      [
+        null,
+        "A",
+        "R",
+        "U",
+        "G",
+        "U",
+        "L",
+        "A",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "A",
+        null
+      ],
+      [
+        null,
+        "H",
+        null,
+        "M",
+        null,
+        "P",
+        null,
+        null,
+        "P",
+        "H",
+        "O",
+        null,
+        "E",
+        "E",
+        "L"
+      ],
+      [
+        "D",
+        "O",
+        "P",
+        "P",
+        "L",
+        "E",
+        "R",
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        null,
+        "R",
+        null
+      ],
+      [
+        null,
+        "O",
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        null,
+        "L",
+        null,
+        "H",
+        "E",
+        "R",
+        "O",
+        "N"
+      ],
+      [
+        null,
+        null,
+        null,
+        "R",
+        null,
+        "C",
+        null,
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        null,
+        "D",
+        null
+      ],
+      [
+        null,
+        null,
+        "U",
+        "N",
+        "C",
+        "O",
+        "N",
+        "F",
+        "O",
+        "R",
+        "M",
+        "I",
+        "T",
+        "Y",
+        null
+      ],
+      [
+        null,
+        "O",
+        null,
+        "I",
+        null,
+        "N",
+        null,
+        null,
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        "N",
+        null
+      ],
+      [
+        null,
+        "B",
+        null,
+        "C",
+        null,
+        "D",
+        null,
+        null,
+        "T",
+        null,
+        "S",
+        null,
+        null,
+        "A",
+        null
+      ],
+      [
+        null,
+        "S",
+        null,
+        "K",
+        null,
+        "U",
+        null,
+        "P",
+        "O",
+        "S",
+        "T",
+        "G",
+        "A",
+        "M",
+        "E"
+      ],
+      [
+        "T",
+        "I",
+        "D",
+        "E",
+        null,
+        "C",
+        null,
+        null,
+        "L",
+        null,
+        "R",
+        null,
+        null,
+        "I",
+        null
+      ],
+      [
+        null,
+        "D",
+        null,
+        "L",
+        null,
+        "T",
+        "O",
+        "P",
+        "O",
+        "N",
+        "Y",
+        "M",
+        null,
+        "C",
+        null
+      ],
+      [
+        null,
+        "I",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "S",
+        null
+      ],
+      [
+        null,
+        "A",
+        "S",
+        "T",
+        "R",
+        "O",
+        "P",
+        "H",
+        "Y",
+        "S",
+        "I",
+        "C",
+        "S",
+        null,
+        null
+      ],
+      [
+        null,
+        "N",
+        null,
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "A curved sword used in fencing",
+        "answer": "SABRE",
+        "length": 5
+      },
+      {
+        "number": 6,
+        "clue": "peppery green salad leaf",
+        "answer": "ARUGULA",
+        "length": 7
+      },
+      {
+        "number": 8,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 9,
+        "clue": "snake-like fish, often grilled",
+        "answer": "EEL",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "Effect causing a change in frequency of a wave",
+        "answer": "DOPPLER",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "Long-legged wading bird",
+        "answer": "HERON",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "A surface of erosion or non-deposition representing a gap in the geologic record",
+        "answer": "UNCONFORMITY",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "Referring to events after the contest",
+        "answer": "POSTGAME",
+        "length": 8
+      },
+      {
+        "number": 15,
+        "clue": "Rise and fall of sea levels due to gravity of moon and sun",
+        "answer": "TIDE",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "The alternate rising and falling of the sea, usually twice in each lunar day",
+        "answer": "TIDE",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "A name of a place, especially one derived from a topographical feature",
+        "answer": "TOPONYM",
+        "length": 7
+      },
+      {
+        "number": 18,
+        "clue": "Branch of astronomy dealing with physics",
+        "answer": "ASTROPHYSICS",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "fast-swimming pelagic fish",
+        "answer": "WAHOO",
+        "length": 5
+      },
+      {
+        "number": 2,
+        "clue": "A dark, dense rye bread",
+        "answer": "PUMPERNICKEL",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Ability of certain materials to conduct electric current with no resistance",
+        "answer": "SUPERCONDUCT",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "The study of chemical processes within living organisms",
+        "answer": "BIOCHEMISTRY",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Study of ancient life forms through their remains",
+        "answer": "PALEONTOLOGY",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "A hard, dark, glasslike volcanic rock formed by the rapid solidification of lava",
+        "answer": "OBSIDIAN",
+        "length": 8
+      },
+      {
+        "number": 17,
+        "clue": "A vast, flat, sandy region in a desert",
+        "answer": "ERG",
+        "length": 3
+      }
+    ],
+    "wordCount": 20,
+    "html": null
+  }
+}

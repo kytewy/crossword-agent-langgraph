@@ -1,0 +1,381 @@
+{
+  "id": "hard__sports__024",
+  "requested": {
+    "size": "medium",
+    "theme": "sports",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:10:36Z",
+  "interlock_density": 0.1709,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "sports",
+    "grid": [
+      [
+        "D",
+        "R",
+        "E",
+        "S",
+        "S",
+        "A",
+        "G",
+        "E",
+        null,
+        "M",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "U",
+        null,
+        null,
+        null,
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null,
+        "D",
+        null,
+        "S",
+        null
+      ],
+      [
+        "A",
+        null,
+        "C",
+        null,
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "U",
+        null,
+        "R",
+        null,
+        "H",
+        null
+      ],
+      [
+        "T",
+        null,
+        "H",
+        null,
+        "C",
+        "A",
+        "S",
+        "E",
+        null,
+        "N",
+        "B",
+        "A",
+        null,
+        "U",
+        null
+      ],
+      [
+        "H",
+        null,
+        "A",
+        null,
+        "H",
+        null,
+        "P",
+        null,
+        null,
+        "T",
+        null,
+        "G",
+        null,
+        "F",
+        null
+      ],
+      [
+        "L",
+        null,
+        "M",
+        null,
+        "R",
+        null,
+        "E",
+        null,
+        null,
+        "A",
+        null,
+        "O",
+        null,
+        "F",
+        null
+      ],
+      [
+        "O",
+        null,
+        "P",
+        "R",
+        "O",
+        "F",
+        "E",
+        "S",
+        "S",
+        "I",
+        "O",
+        "N",
+        "A",
+        "L",
+        null
+      ],
+      [
+        "N",
+        null,
+        "I",
+        null,
+        "N",
+        null,
+        "D",
+        null,
+        null,
+        "N",
+        null,
+        "F",
+        null,
+        "E",
+        null
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        "I",
+        null,
+        "S",
+        null,
+        null,
+        "B",
+        null,
+        "L",
+        null,
+        "B",
+        null
+      ],
+      [
+        "F",
+        null,
+        "N",
+        null,
+        "S",
+        null,
+        "K",
+        null,
+        "A",
+        "I",
+        "K",
+        "I",
+        "D",
+        "O",
+        null
+      ],
+      [
+        "L",
+        null,
+        "S",
+        null,
+        "E",
+        null,
+        "A",
+        null,
+        null,
+        "K",
+        null,
+        "C",
+        null,
+        "A",
+        null
+      ],
+      [
+        "A",
+        null,
+        "H",
+        null,
+        "D",
+        null,
+        "T",
+        null,
+        null,
+        "E",
+        null,
+        "K",
+        null,
+        "R",
+        null
+      ],
+      [
+        "G",
+        "A",
+        "I",
+        "T",
+        null,
+        "B",
+        "I",
+        "B",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "D",
+        null
+      ],
+      [
+        null,
+        null,
+        "P",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        null,
+        null,
+        "C",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "F",
+        "I",
+        "G",
+        "U",
+        "R",
+        "E",
+        "E",
+        "I",
+        "G",
+        "H",
+        "T"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "An equestrian event judged on the horse's obedience and grace",
+        "answer": "DRESSAGE",
+        "length": 8
+      },
+      {
+        "number": 7,
+        "clue": "A container for sports gear, or a legal matter",
+        "answer": "CASE",
+        "length": 4
+      },
+      {
+        "number": 9,
+        "clue": "Professional basketball association, for short",
+        "answer": "NBA",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Japanese martial art focusing on blending with an opponent's movement",
+        "answer": "AIKIDO",
+        "length": 6
+      },
+      {
+        "number": 13,
+        "clue": "The way a horse moves",
+        "answer": "GAIT",
+        "length": 4
+      },
+      {
+        "number": 14,
+        "clue": "A garment worn over the chest, often with a number",
+        "answer": "BIB",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "A common pattern in skating routines",
+        "answer": "FIGUREEIGHT",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Race combining running and cycling",
+        "answer": "DUATHLON",
+        "length": 8
+      },
+      {
+        "number": 2,
+        "clue": "Swimming performed in perfect unison",
+        "answer": "SYNCHRONISED",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Bicycle designed for off-road cycling",
+        "answer": "MOUNTAINBIKE",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "A drag-flick in field hockey",
+        "answer": "DRAGONFLICK",
+        "length": 11
+      },
+      {
+        "number": 5,
+        "clue": "Game played by pushing discs down a long court",
+        "answer": "SHUFFLEBOARD",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Ultimate goal for many competitive endeavors",
+        "answer": "CHAMPIONSHIP",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "A competitive form of ice skating",
+        "answer": "SPEEDSKATING",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "National symbol, or a marker on a golf green",
+        "answer": "FLAG",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "A winning serve that the opponent cannot touch",
+        "answer": "ACE",
+        "length": 3
+      }
+    ],
+    "wordCount": 17,
+    "html": null
+  }
+}

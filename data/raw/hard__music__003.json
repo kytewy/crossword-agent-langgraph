@@ -1,0 +1,405 @@
+{
+  "id": "hard__music__003",
+  "requested": {
+    "size": "medium",
+    "theme": "music",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:08:24Z",
+  "interlock_density": 0.2222,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "music",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        "C",
+        null,
+        null,
+        "R",
+        "A",
+        "S",
+        "P",
+        "B",
+        "E",
+        "R",
+        "R",
+        "Y"
+      ],
+      [
+        "M",
+        "U",
+        "L",
+        "A",
+        "T",
+        "O",
+        null,
+        null,
+        "P",
+        null,
+        "A",
+        null,
+        null,
+        null,
+        "A"
+      ],
+      [
+        null,
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "N",
+        null,
+        "E",
+        null,
+        "C",
+        null,
+        "S",
+        null,
+        "R"
+      ],
+      [
+        "I",
+        "S",
+        "O",
+        "T",
+        "O",
+        "P",
+        "E",
+        null,
+        "C",
+        null,
+        "T",
+        null,
+        "T",
+        null,
+        "D"
+      ],
+      [
+        null,
+        "Y",
+        null,
+        "O",
+        null,
+        null,
+        "U",
+        null,
+        "T",
+        "E",
+        "E",
+        null,
+        "R",
+        "I",
+        "A"
+      ],
+      [
+        null,
+        "N",
+        null,
+        "G",
+        null,
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        "A",
+        null,
+        "N"
+      ],
+      [
+        null,
+        "C",
+        "A",
+        "R",
+        "D",
+        "I",
+        "O",
+        "L",
+        "O",
+        "G",
+        "I",
+        "S",
+        "T",
+        null,
+        "G"
+      ],
+      [
+        null,
+        "H",
+        null,
+        "A",
+        null,
+        null,
+        "S",
+        null,
+        "M",
+        null,
+        "O",
+        null,
+        "I",
+        null,
+        null
+      ],
+      [
+        null,
+        "R",
+        null,
+        "P",
+        null,
+        "L",
+        "U",
+        "G",
+        "E",
+        null,
+        "L",
+        null,
+        "G",
+        null,
+        null
+      ],
+      [
+        "R",
+        "O",
+        "C",
+        "H",
+        "E",
+        null,
+        "R",
+        null,
+        "T",
+        null,
+        "O",
+        null,
+        "R",
+        null,
+        "G"
+      ],
+      [
+        null,
+        "N",
+        null,
+        "E",
+        null,
+        null,
+        "G",
+        null,
+        "E",
+        null,
+        "G",
+        "L",
+        "A",
+        "Z",
+        "E"
+      ],
+      [
+        null,
+        "I",
+        null,
+        "R",
+        null,
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "Y",
+        null,
+        "P",
+        null,
+        "N"
+      ],
+      [
+        "T",
+        "S",
+        "P",
+        null,
+        "J",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "H",
+        null,
+        "E"
+      ],
+      [
+        null,
+        "E",
+        null,
+        "P",
+        "A",
+        "L",
+        "Y",
+        "N",
+        "O",
+        "L",
+        "O",
+        "G",
+        "Y",
+        null,
+        "T"
+      ],
+      [
+        null,
+        "D",
+        null,
+        null,
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "A small, aggregate fruit, often red",
+        "answer": "RASPBERRY",
+        "length": 9
+      },
+      {
+        "number": 6,
+        "clue": "A type of chili pepper, a hybrid of poblano",
+        "answer": "MULATO",
+        "length": 6
+      },
+      {
+        "number": 9,
+        "clue": "Variant of a chemical substance with a different number of neutrons",
+        "answer": "ISOTOPE",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "A letter, or a golf ball stand",
+        "answer": "TEE",
+        "length": 3
+      },
+      {
+        "number": 12,
+        "clue": "A long, narrow inlet of the sea, formed by the partial submergence of a river valley",
+        "answer": "RIA",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "Doctor specializing in the heart",
+        "answer": "CARDIOLOGIST",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "A similar sport to bobsled but with a single sled",
+        "answer": "LUGE",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "A rounded hill shaped by glacial erosion",
+        "answer": "ROCHE",
+        "length": 5
+      },
+      {
+        "number": 17,
+        "clue": "A smooth, glossy coating",
+        "answer": "GLAZE",
+        "length": 5
+      },
+      {
+        "number": 18,
+        "clue": "Abbreviation for teaspoon",
+        "answer": "TSP",
+        "length": 3
+      },
+      {
+        "number": 20,
+        "clue": "The study of pollen and spores",
+        "answer": "PALYNOLOGY",
+        "length": 10
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "One who charts the world, often with a compass and ruler",
+        "answer": "CARTOGRAPHER",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Instrument measuring spectral distribution",
+        "answer": "SPECTROMETER",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "Study of bacteria",
+        "answer": "BACTERIOLOGY",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "A streamlined rock ridge sculpted by wind erosion in arid environments",
+        "answer": "YARDANG",
+        "length": 7
+      },
+      {
+        "number": 7,
+        "clue": "Surgical treatment of the nervous system",
+        "answer": "NEUROSURGERY",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "The study of rock layers",
+        "answer": "STRATIGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Study of rock layers and layering",
+        "answer": "STRATIGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Swimming performed in perfect unison",
+        "answer": "SYNCHRONISED",
+        "length": 12
+      },
+      {
+        "number": 16,
+        "clue": "Slender, cat-like African carnivore",
+        "answer": "GENET",
+        "length": 5
+      },
+      {
+        "number": 19,
+        "clue": "Noisy, colorful bird of the crow family",
+        "answer": "JAY",
+        "length": 3
+      }
+    ],
+    "wordCount": 21,
+    "html": null
+  }
+}

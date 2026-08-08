@@ -1,0 +1,429 @@
+{
+  "id": "easy__nature__018",
+  "requested": {
+    "size": "medium",
+    "theme": "nature",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:04:45Z",
+  "interlock_density": 0.2774,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "nature",
+    "grid": [
+      [
+        "C",
+        "A",
+        "R",
+        "B",
+        "O",
+        "H",
+        "Y",
+        "D",
+        "R",
+        "A",
+        "T",
+        "E",
+        null,
+        null,
+        "P"
+      ],
+      [
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        "A"
+      ],
+      [
+        "M",
+        null,
+        "H",
+        "I",
+        "T",
+        null,
+        null,
+        "C",
+        null,
+        "R",
+        "A",
+        "P",
+        "I",
+        "D",
+        "S"
+      ],
+      [
+        "M",
+        null,
+        "I",
+        null,
+        null,
+        "M",
+        null,
+        "H",
+        null,
+        "E",
+        null,
+        "A",
+        null,
+        null,
+        "T"
+      ],
+      [
+        "E",
+        null,
+        "P",
+        null,
+        "T",
+        "I",
+        "L",
+        "L",
+        null,
+        "S",
+        "T",
+        "R",
+        "A",
+        "T",
+        "A"
+      ],
+      [
+        "N",
+        null,
+        "P",
+        null,
+        null,
+        "T",
+        null,
+        "O",
+        null,
+        "P",
+        null,
+        "A",
+        null,
+        "E",
+        null
+      ],
+      [
+        "S",
+        "N",
+        "O",
+        "W",
+        "B",
+        "O",
+        "A",
+        "R",
+        "D",
+        "I",
+        "N",
+        "G",
+        null,
+        "M",
+        null
+      ],
+      [
+        "A",
+        null,
+        "P",
+        null,
+        null,
+        "C",
+        null,
+        "O",
+        null,
+        "R",
+        null,
+        "L",
+        "A",
+        "P",
+        null
+      ],
+      [
+        "L",
+        "I",
+        "O",
+        "N",
+        null,
+        "H",
+        null,
+        "P",
+        null,
+        "A",
+        "T",
+        "I",
+        null,
+        "E",
+        null
+      ],
+      [
+        "I",
+        null,
+        "T",
+        null,
+        null,
+        "O",
+        "W",
+        "L",
+        null,
+        "T",
+        null,
+        "D",
+        null,
+        "R",
+        null
+      ],
+      [
+        "S",
+        "E",
+        "A",
+        "S",
+        "O",
+        "N",
+        null,
+        "A",
+        null,
+        "I",
+        null,
+        "I",
+        null,
+        "A",
+        null
+      ],
+      [
+        "M",
+        null,
+        "M",
+        null,
+        null,
+        "D",
+        null,
+        "S",
+        null,
+        "O",
+        null,
+        "N",
+        "U",
+        "T",
+        "S"
+      ],
+      [
+        null,
+        null,
+        "U",
+        null,
+        "P",
+        "R",
+        "O",
+        "T",
+        "O",
+        "N",
+        null,
+        "G",
+        null,
+        "U",
+        null
+      ],
+      [
+        "M",
+        "I",
+        "S",
+        "O",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "R",
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "R",
+        "A",
+        "S",
+        "P",
+        "B",
+        "E",
+        "R",
+        "R",
+        "I",
+        "E",
+        "S"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "To strike a ball or opponent",
+        "answer": "HIT",
+        "length": 3
+      },
+      {
+        "number": 6,
+        "clue": "Part of a river where the current is very fast",
+        "answer": "RAPIDS",
+        "length": 6
+      },
+      {
+        "number": 9,
+        "clue": "Unstratified glacial deposit",
+        "answer": "TILL",
+        "length": 4
+      },
+      {
+        "number": 10,
+        "clue": "Layers of rock",
+        "answer": "STRATA",
+        "length": 6
+      },
+      {
+        "number": 12,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "One complete circuit of a track",
+        "answer": "LAP",
+        "length": 3
+      },
+      {
+        "number": 14,
+        "clue": "King of the jungle",
+        "answer": "LION",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "Place of origin",
+        "answer": "ATI",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Nocturnal bird of prey with large eyes",
+        "answer": "OWL",
+        "length": 3
+      },
+      {
+        "number": 17,
+        "clue": "A period of the year for a particular sport",
+        "answer": "SEASON",
+        "length": 6
+      },
+      {
+        "number": 18,
+        "clue": "Edible seeds enclosed in a shell",
+        "answer": "NUTS",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "Positively charged subatomic particle",
+        "answer": "PROTON",
+        "length": 6
+      },
+      {
+        "number": 20,
+        "clue": "Fermented soybean paste, a Japanese seasoning",
+        "answer": "MISO",
+        "length": 4
+      },
+      {
+        "number": 21,
+        "clue": "Small, red, sweet-tart berries",
+        "answer": "RASPBERRIES",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 2,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "Italian food made from dough, like spaghetti",
+        "answer": "PASTA",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Organelle in plant cells where photosynthesis occurs",
+        "answer": "CHLOROPLAST",
+        "length": 11
+      },
+      {
+        "number": 6,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      },
+      {
+        "number": 7,
+        "clue": "A recreational sport where a pilot flies a paraglider",
+        "answer": "PARAGLIDING",
+        "length": 11
+      },
+      {
+        "number": 8,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Degree or intensity of heat present",
+        "answer": "TEMPERATURE",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "The degree of hotness or coldness",
+        "answer": "TEMPERATURE",
+        "length": 11
+      }
+    ],
+    "wordCount": 25,
+    "html": null
+  }
+}

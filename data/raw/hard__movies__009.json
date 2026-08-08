@@ -1,0 +1,411 @@
+{
+  "id": "hard__movies__009",
+  "requested": {
+    "size": "medium",
+    "theme": "movies",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:09:03Z",
+  "interlock_density": 0.229,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "movies",
+    "grid": [
+      [
+        null,
+        null,
+        "D",
+        "I",
+        "S",
+        "T",
+        "R",
+        "I",
+        "B",
+        "U",
+        "T",
+        "A",
+        "R",
+        "Y",
+        null
+      ],
+      [
+        null,
+        "C",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "B",
+        "U",
+        "N",
+        "T",
+        null,
+        null,
+        "P",
+        "H",
+        "O",
+        null,
+        "A",
+        null,
+        "A",
+        null,
+        null
+      ],
+      [
+        null,
+        "M",
+        null,
+        "H",
+        null,
+        "H",
+        null,
+        null,
+        "G",
+        null,
+        "C",
+        null,
+        "E",
+        null,
+        "T"
+      ],
+      [
+        "G",
+        "U",
+        "L",
+        "O",
+        null,
+        "Y",
+        null,
+        "F",
+        "E",
+        "N",
+        "C",
+        "E",
+        "R",
+        null,
+        "E"
+      ],
+      [
+        null,
+        "L",
+        null,
+        "R",
+        null,
+        "D",
+        null,
+        null,
+        "O",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "C"
+      ],
+      [
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "R",
+        null,
+        null,
+        "G",
+        null,
+        "L",
+        null,
+        "D",
+        null,
+        "T"
+      ],
+      [
+        null,
+        "N",
+        "E",
+        "U",
+        "R",
+        "O",
+        "S",
+        "U",
+        "R",
+        "G",
+        "E",
+        "R",
+        "Y",
+        null,
+        "O"
+      ],
+      [
+        null,
+        "I",
+        null,
+        "G",
+        null,
+        "G",
+        null,
+        null,
+        "A",
+        null,
+        "R",
+        null,
+        "N",
+        null,
+        "N"
+      ],
+      [
+        null,
+        "M",
+        null,
+        "H",
+        null,
+        "E",
+        null,
+        null,
+        "P",
+        null,
+        "A",
+        null,
+        "A",
+        null,
+        "I"
+      ],
+      [
+        null,
+        "B",
+        "I",
+        "B",
+        null,
+        "O",
+        null,
+        "R",
+        "H",
+        "Y",
+        "T",
+        "H",
+        "M",
+        "I",
+        "C"
+      ],
+      [
+        null,
+        "U",
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        null,
+        "Y",
+        null,
+        "I",
+        null,
+        "I",
+        null,
+        null
+      ],
+      [
+        "A",
+        "S",
+        "T",
+        "E",
+        "R",
+        "O",
+        "I",
+        "D",
+        null,
+        "B",
+        "O",
+        "B",
+        "C",
+        "A",
+        "T"
+      ],
+      [
+        "C",
+        null,
+        null,
+        "D",
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "S",
+        null,
+        "S"
+      ],
+      [
+        "E",
+        "R",
+        "G",
+        null,
+        "H",
+        "Y",
+        "B",
+        "R",
+        "I",
+        "D",
+        null,
+        null,
+        null,
+        null,
+        "P"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Branch of a river flowing away from the main stream",
+        "answer": "DISTRIBUTARY",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "A softly hit ball in baseball that stays in the infield",
+        "answer": "BUNT",
+        "length": 4
+      },
+      {
+        "number": 6,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 11,
+        "clue": "Scientific genus for a gluttonous mammal",
+        "answer": "GULO",
+        "length": 4
+      },
+      {
+        "number": 12,
+        "clue": "One who competes in fencing",
+        "answer": "FENCER",
+        "length": 6
+      },
+      {
+        "number": 13,
+        "clue": "Surgical treatment of the nervous system",
+        "answer": "NEUROSURGERY",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "A garment worn over the chest, often with a number",
+        "answer": "BIB",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "Gymnastics discipline involving apparatus like ribbons and hoops",
+        "answer": "RHYTHMIC",
+        "length": 8
+      },
+      {
+        "number": 16,
+        "clue": "Small rocky body orbiting the sun",
+        "answer": "ASTEROID",
+        "length": 8
+      },
+      {
+        "number": 17,
+        "clue": "North American wild cat with a short tail",
+        "answer": "BOBCAT",
+        "length": 6
+      },
+      {
+        "number": 19,
+        "clue": "A vast, flat, sandy region in a desert",
+        "answer": "ERG",
+        "length": 3
+      },
+      {
+        "number": 20,
+        "clue": "The offspring of two different species or varieties",
+        "answer": "HYBRID",
+        "length": 6
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Study of the distribution of species geographically",
+        "answer": "BIOGEOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 2,
+        "clue": "The study of the distribution of species and ecosystems in space and time",
+        "answer": "BIOGEOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Thunderstorm cloud",
+        "answer": "CUMULONIMBUS",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "A breed of horse typically used for racing",
+        "answer": "THOROUGHBRED",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Rate of change of velocity",
+        "answer": "ACCELERATION",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "The study of groundwater",
+        "answer": "HYDROGEOLOGY",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Referring to processes within the earth's crust causing large-scale structural deformation",
+        "answer": "TECTONIC",
+        "length": 8
+      },
+      {
+        "number": 16,
+        "clue": "A winning serve that the opponent cannot touch",
+        "answer": "ACE",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Abbreviation for teaspoon",
+        "answer": "TSP",
+        "length": 3
+      }
+    ],
+    "wordCount": 22,
+    "html": null
+  }
+}

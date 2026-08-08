@@ -1,0 +1,411 @@
+{
+  "id": "easy__technology__007",
+  "requested": {
+    "size": "medium",
+    "theme": "technology",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:03:39Z",
+  "interlock_density": 0.2308,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "technology",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "B",
+        "E",
+        "N",
+        "C",
+        "H"
+      ],
+      [
+        null,
+        "T",
+        "H",
+        "E",
+        "R",
+        "A",
+        "P",
+        "Y",
+        null,
+        "S",
+        null,
+        null,
+        null,
+        "H",
+        null
+      ],
+      [
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "I",
+        "N",
+        "E",
+        "R",
+        "T",
+        "I",
+        "A"
+      ],
+      [
+        "W",
+        null,
+        "P",
+        null,
+        null,
+        "C",
+        null,
+        "C",
+        null,
+        "O",
+        null,
+        "E",
+        null,
+        "C",
+        null
+      ],
+      [
+        "A",
+        null,
+        "P",
+        "O",
+        "T",
+        "A",
+        "T",
+        "O",
+        null,
+        "W",
+        null,
+        "S",
+        null,
+        "K",
+        null
+      ],
+      [
+        "T",
+        null,
+        "O",
+        null,
+        null,
+        "R",
+        null,
+        "M",
+        null,
+        "B",
+        null,
+        "P",
+        null,
+        "E",
+        null
+      ],
+      [
+        "E",
+        null,
+        "P",
+        null,
+        null,
+        "B",
+        null,
+        "M",
+        null,
+        "O",
+        "N",
+        "I",
+        "O",
+        "N",
+        null
+      ],
+      [
+        "R",
+        null,
+        "O",
+        null,
+        null,
+        "O",
+        null,
+        "E",
+        null,
+        "A",
+        null,
+        "R",
+        null,
+        null,
+        "M"
+      ],
+      [
+        "M",
+        "I",
+        "T",
+        "O",
+        "C",
+        "H",
+        "O",
+        "N",
+        "D",
+        "R",
+        "I",
+        "A",
+        null,
+        null,
+        "A"
+      ],
+      [
+        "E",
+        null,
+        "A",
+        null,
+        null,
+        "Y",
+        null,
+        "S",
+        null,
+        "D",
+        null,
+        "T",
+        null,
+        null,
+        "R"
+      ],
+      [
+        "L",
+        null,
+        "M",
+        "O",
+        "L",
+        "D",
+        null,
+        "A",
+        "C",
+        "I",
+        "D",
+        "I",
+        "C",
+        null,
+        "Z"
+      ],
+      [
+        "O",
+        null,
+        "U",
+        null,
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        "N",
+        null,
+        "O",
+        null,
+        null,
+        "I"
+      ],
+      [
+        "N",
+        null,
+        "S",
+        "A",
+        "L",
+        "A",
+        "M",
+        "I",
+        null,
+        "G",
+        "E",
+        "N",
+        "E",
+        null,
+        "P"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        "S",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A"
+      ],
+      [
+        "B",
+        "R",
+        "E",
+        "E",
+        "Z",
+        "E",
+        null,
+        "M",
+        "U",
+        "T",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "A place where substitute players sit during a game",
+        "answer": "BENCH",
+        "length": 5
+      },
+      {
+        "number": 1,
+        "clue": "Narrow natural terrace",
+        "answer": "BENCH",
+        "length": 5
+      },
+      {
+        "number": 3,
+        "clue": "Treatment intended to relieve or heal a disorder",
+        "answer": "THERAPY",
+        "length": 7
+      },
+      {
+        "number": 6,
+        "clue": "Resistance to change in motion",
+        "answer": "INERTIA",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "Starchy root vegetable",
+        "answer": "POTATO",
+        "length": 6
+      },
+      {
+        "number": 12,
+        "clue": "Pungent bulb vegetable",
+        "answer": "ONION",
+        "length": 5
+      },
+      {
+        "number": 14,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "A hollow container used to give shape to molten material",
+        "answer": "MOLD",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "Sour taste, like lemon juice",
+        "answer": "ACIDIC",
+        "length": 6
+      },
+      {
+        "number": 17,
+        "clue": "Spicy Italian cured sausage",
+        "answer": "SALAMI",
+        "length": 6
+      },
+      {
+        "number": 18,
+        "clue": "Unit of heredity transferred from parent to offspring",
+        "answer": "GENE",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "Light wind",
+        "answer": "BREEZE",
+        "length": 6
+      },
+      {
+        "number": 20,
+        "clue": "Action or process of mutating",
+        "answer": "MUTATION",
+        "length": 8
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Common poultry bird eaten as meat",
+        "answer": "CHICKEN",
+        "length": 7
+      },
+      {
+        "number": 2,
+        "clue": "Domestic fowl kept for eggs or meat",
+        "answer": "CHICKEN",
+        "length": 7
+      },
+      {
+        "number": 4,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      },
+      {
+        "number": 8,
+        "clue": "Large, sweet fruit with a green rind",
+        "answer": "WATERMELON",
+        "length": 10
+      },
+      {
+        "number": 9,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "Sweet almond paste confection",
+        "answer": "MARZIPAN",
+        "length": 8
+      }
+    ],
+    "wordCount": 22,
+    "html": null
+  }
+}

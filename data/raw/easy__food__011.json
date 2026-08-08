@@ -1,0 +1,405 @@
+{
+  "id": "easy__food__011",
+  "requested": {
+    "size": "medium",
+    "theme": "food",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:04:04Z",
+  "interlock_density": 0.2054,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "food",
+    "grid": [
+      [
+        "M",
+        "A",
+        "I",
+        "Z",
+        "E",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        "U",
+        "T",
+        "M",
+        "E",
+        "G"
+      ],
+      [
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        "I"
+      ],
+      [
+        "N",
+        null,
+        null,
+        "W",
+        null,
+        null,
+        null,
+        "C",
+        "I",
+        "N",
+        "N",
+        "A",
+        "M",
+        "O",
+        "N"
+      ],
+      [
+        "C",
+        "R",
+        "E",
+        "A",
+        "M",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        null,
+        "S",
+        null,
+        null,
+        "G"
+      ],
+      [
+        "E",
+        null,
+        null,
+        "T",
+        null,
+        "M",
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        "T",
+        null,
+        null,
+        "E"
+      ],
+      [
+        null,
+        null,
+        null,
+        "E",
+        null,
+        "U",
+        null,
+        "N",
+        null,
+        "O",
+        null,
+        null,
+        "P",
+        null,
+        "R"
+      ],
+      [
+        null,
+        "D",
+        null,
+        "R",
+        "A",
+        "S",
+        "P",
+        "B",
+        "E",
+        "R",
+        "R",
+        "I",
+        "E",
+        "S",
+        null
+      ],
+      [
+        null,
+        "A",
+        null,
+        "M",
+        null,
+        "H",
+        null,
+        "E",
+        null,
+        "N",
+        null,
+        null,
+        "P",
+        null,
+        null
+      ],
+      [
+        null,
+        "T",
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        "B",
+        null,
+        null,
+        "P",
+        null,
+        "T"
+      ],
+      [
+        "V",
+        "E",
+        "A",
+        "L",
+        null,
+        "O",
+        null,
+        "R",
+        null,
+        "R",
+        "I",
+        "C",
+        "E",
+        null,
+        "A"
+      ],
+      [
+        null,
+        null,
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "Y",
+        null,
+        "E",
+        null,
+        null,
+        "R",
+        null,
+        "B"
+      ],
+      [
+        "U",
+        "D",
+        "O",
+        "N",
+        null,
+        "M",
+        null,
+        null,
+        "T",
+        "A",
+        "P",
+        "I",
+        "O",
+        "C",
+        "A"
+      ],
+      [
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null,
+        "D",
+        null,
+        null,
+        "N",
+        null,
+        "S"
+      ],
+      [
+        null,
+        "L",
+        "A",
+        "R",
+        "D",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        "C"
+      ],
+      [
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "O"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Another name for corn",
+        "answer": "MAIZE",
+        "length": 5
+      },
+      {
+        "number": 2,
+        "clue": "Fragrant spice made from a seed",
+        "answer": "NUTMEG",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "warmly spiced bark used in baking",
+        "answer": "CINNAMON",
+        "length": 8
+      },
+      {
+        "number": 7,
+        "clue": "Rich dairy product from milk",
+        "answer": "CREAM",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Small, red, sweet-tart berries",
+        "answer": "RASPBERRIES",
+        "length": 11
+      },
+      {
+        "number": 14,
+        "clue": "Meat from a young calf",
+        "answer": "VEAL",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "Staple grain, often served with Asian dishes",
+        "answer": "RICE",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "Thick Japanese noodle",
+        "answer": "UDON",
+        "length": 4
+      },
+      {
+        "number": 18,
+        "clue": "Starch extracted from cassava root",
+        "answer": "TAPIOCA",
+        "length": 7
+      },
+      {
+        "number": 19,
+        "clue": "Rendered pig fat used in cooking",
+        "answer": "LARD",
+        "length": 4
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "To chop food into very small pieces",
+        "answer": "MINCE",
+        "length": 5
+      },
+      {
+        "number": 3,
+        "clue": "Bread that has been browned by heat",
+        "answer": "TOAST",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "Pungent root used as a spice",
+        "answer": "GINGER",
+        "length": 6
+      },
+      {
+        "number": 5,
+        "clue": "Large, sweet fruit with a green rind",
+        "answer": "WATERMELON",
+        "length": 10
+      },
+      {
+        "number": 6,
+        "clue": "Tart red berry often served with turkey",
+        "answer": "CRANBERRY",
+        "length": 9
+      },
+      {
+        "number": 8,
+        "clue": "Fungi often used in cooking",
+        "answer": "MUSHROOMS",
+        "length": 9
+      },
+      {
+        "number": 9,
+        "clue": "Yellow quick bread made with cornmeal",
+        "answer": "CORNBREAD",
+        "length": 9
+      },
+      {
+        "number": 10,
+        "clue": "Spicy salami often found on pizza",
+        "answer": "PEPPERONI",
+        "length": 9
+      },
+      {
+        "number": 11,
+        "clue": "Sweet, sticky fruit",
+        "answer": "DATE",
+        "length": 4
+      },
+      {
+        "number": 13,
+        "clue": "Brand of spicy pepper sauce",
+        "answer": "TABASCO",
+        "length": 7
+      },
+      {
+        "number": 17,
+        "clue": "Herb with delicate feathery leaves",
+        "answer": "DILL",
+        "length": 4
+      }
+    ],
+    "wordCount": 21,
+    "html": null
+  }
+}

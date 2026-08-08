@@ -1,0 +1,399 @@
+{
+  "id": "easy__science__012",
+  "requested": {
+    "size": "medium",
+    "theme": "science",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:04:07Z",
+  "interlock_density": 0.2101,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "science",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        "C",
+        "O",
+        "S",
+        "Y",
+        "S",
+        "T",
+        "E",
+        "M",
+        null
+      ],
+      [
+        "E",
+        "C",
+        "H",
+        "O",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null
+      ],
+      [
+        null,
+        "O",
+        null,
+        null,
+        "M",
+        null,
+        "E",
+        null,
+        null,
+        "E",
+        "N",
+        "E",
+        "R",
+        "G",
+        "Y"
+      ],
+      [
+        null,
+        "M",
+        null,
+        null,
+        "I",
+        null,
+        "M",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null
+      ],
+      [
+        null,
+        "M",
+        null,
+        null,
+        "T",
+        null,
+        "I",
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        null,
+        "E",
+        null
+      ],
+      [
+        null,
+        "E",
+        null,
+        null,
+        "O",
+        null,
+        "S",
+        null,
+        "S",
+        "A",
+        "L",
+        "T",
+        null,
+        "T",
+        null
+      ],
+      [
+        "D",
+        "N",
+        "A",
+        null,
+        "C",
+        null,
+        "T",
+        null,
+        "P",
+        null,
+        "E",
+        null,
+        null,
+        "I",
+        null
+      ],
+      [
+        null,
+        "S",
+        null,
+        null,
+        "H",
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        "C",
+        null,
+        null,
+        "S",
+        null
+      ],
+      [
+        "C",
+        "A",
+        "R",
+        "B",
+        "O",
+        "H",
+        "Y",
+        "D",
+        "R",
+        "A",
+        "T",
+        "E",
+        null,
+        "M",
+        null
+      ],
+      [
+        null,
+        "L",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        null,
+        "A",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "Y",
+        "I",
+        "E",
+        "L",
+        "D",
+        null,
+        "M",
+        "A",
+        "T",
+        "R",
+        "I",
+        "X",
+        null,
+        null,
+        "A"
+      ],
+      [
+        null,
+        "S",
+        null,
+        null,
+        "R",
+        null,
+        "A",
+        null,
+        "I",
+        null,
+        "C",
+        null,
+        "L",
+        "U",
+        "X"
+      ],
+      [
+        null,
+        "M",
+        null,
+        "D",
+        "I",
+        "A",
+        "G",
+        "N",
+        "O",
+        "S",
+        "I",
+        "S",
+        null,
+        null,
+        "I"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null,
+        "M",
+        null,
+        "N",
+        null,
+        "T",
+        null,
+        null,
+        null,
+        "O"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "G",
+        "A",
+        "S",
+        null,
+        "S",
+        "Y",
+        "S",
+        "T",
+        "E",
+        "M"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Biological community of interacting organisms and their physical environment",
+        "answer": "ECOSYSTEM",
+        "length": 9
+      },
+      {
+        "number": 4,
+        "clue": "A sound or series of sounds caused by the reflection of sound waves",
+        "answer": "ECHO",
+        "length": 4
+      },
+      {
+        "number": 7,
+        "clue": "Power derived from physical or chemical resources",
+        "answer": "ENERGY",
+        "length": 6
+      },
+      {
+        "number": 10,
+        "clue": "A compound formed from the reaction of an acid with a base",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 11,
+        "clue": "Genetic material in living organisms",
+        "answer": "DNA",
+        "length": 3
+      },
+      {
+        "number": 12,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "The amount of product obtained in a chemical reaction",
+        "answer": "YIELD",
+        "length": 5
+      },
+      {
+        "number": 14,
+        "clue": "A surrounding substance within which something else exists",
+        "answer": "MATRIX",
+        "length": 6
+      },
+      {
+        "number": 16,
+        "clue": "A unit of illuminance",
+        "answer": "LUX",
+        "length": 3
+      },
+      {
+        "number": 17,
+        "clue": "Identification of the nature of an illness or other problem",
+        "answer": "DIAGNOSIS",
+        "length": 9
+      },
+      {
+        "number": 18,
+        "clue": "A state of matter with no fixed shape or volume",
+        "answer": "GAS",
+        "length": 3
+      },
+      {
+        "number": 19,
+        "clue": "Set of connected things or parts forming a complex whole",
+        "answer": "SYSTEM",
+        "length": 6
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Study of matter and its interactions",
+        "answer": "CHEMISTRY",
+        "length": 9
+      },
+      {
+        "number": 3,
+        "clue": "Phenomenon of attraction or repulsion due to magnetic fields",
+        "answer": "MAGNETISM",
+        "length": 9
+      },
+      {
+        "number": 5,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      },
+      {
+        "number": 9,
+        "clue": "Flow of electric charge",
+        "answer": "ELECTRICITY",
+        "length": 11
+      },
+      {
+        "number": 14,
+        "clue": "Molten rock beneath the Earth's surface",
+        "answer": "MAGMA",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "A statement accepted as true as the basis for argument",
+        "answer": "AXIOM",
+        "length": 5
+      }
+    ],
+    "wordCount": 20,
+    "html": null
+  }
+}

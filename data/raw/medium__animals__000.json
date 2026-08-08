@@ -1,0 +1,387 @@
+{
+  "id": "medium__animals__000",
+  "requested": {
+    "size": "medium",
+    "theme": "animals",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:02:36Z",
+  "interlock_density": 0.1864,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "animals",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        "B",
+        "U",
+        "M",
+        "B",
+        "L",
+        "E",
+        "B",
+        "E",
+        "E",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "C",
+        null,
+        "U",
+        null,
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        null,
+        "M",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "A",
+        null,
+        "F",
+        "I",
+        "R",
+        "E",
+        "F",
+        "L",
+        "Y",
+        null,
+        "U",
+        null,
+        null
+      ],
+      [
+        "N",
+        null,
+        "T",
+        null,
+        "F",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "G",
+        null,
+        "B",
+        null
+      ],
+      [
+        "I",
+        null,
+        "E",
+        null,
+        "A",
+        null,
+        null,
+        "R",
+        null,
+        "H",
+        "O",
+        "R",
+        "N",
+        "E",
+        "T"
+      ],
+      [
+        "G",
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        null,
+        "A",
+        null,
+        "U",
+        null,
+        "A",
+        null,
+        "A",
+        null
+      ],
+      [
+        "H",
+        "I",
+        "P",
+        "P",
+        "O",
+        "P",
+        "O",
+        "T",
+        "A",
+        "M",
+        "U",
+        "S",
+        null,
+        "G",
+        null
+      ],
+      [
+        "T",
+        null,
+        "I",
+        null,
+        "F",
+        null,
+        null,
+        "T",
+        null,
+        "M",
+        null,
+        "S",
+        null,
+        "L",
+        null
+      ],
+      [
+        "I",
+        null,
+        "L",
+        null,
+        "I",
+        null,
+        null,
+        "L",
+        null,
+        "I",
+        null,
+        "H",
+        null,
+        "E",
+        null
+      ],
+      [
+        "N",
+        null,
+        "L",
+        null,
+        "S",
+        null,
+        null,
+        "E",
+        null,
+        "N",
+        null,
+        "O",
+        null,
+        null,
+        "E"
+      ],
+      [
+        "G",
+        null,
+        "A",
+        null,
+        "H",
+        null,
+        null,
+        "S",
+        null,
+        "G",
+        "O",
+        "P",
+        "H",
+        "E",
+        "R"
+      ],
+      [
+        "A",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "B",
+        null,
+        "P",
+        null,
+        null,
+        "M"
+      ],
+      [
+        "L",
+        null,
+        null,
+        null,
+        "U",
+        "A",
+        "K",
+        "A",
+        "R",
+        "I",
+        null,
+        "E",
+        null,
+        null,
+        "I"
+      ],
+      [
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "K",
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        null,
+        "N"
+      ],
+      [
+        null,
+        "A",
+        "N",
+        "E",
+        "M",
+        "O",
+        "N",
+        "E",
+        null,
+        "D",
+        null,
+        null,
+        null,
+        null,
+        "E"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Large, hairy social insect",
+        "answer": "BUMBLEBEE",
+        "length": 9
+      },
+      {
+        "number": 6,
+        "clue": "Nocturnal beetle that produces light",
+        "answer": "FIREFLY",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "Large social wasp",
+        "answer": "HORNET",
+        "length": 6
+      },
+      {
+        "number": 12,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "North American burrowing rodent",
+        "answer": "GOPHER",
+        "length": 6
+      },
+      {
+        "number": 15,
+        "clue": "Monkey with a striking red face",
+        "answer": "UAKARI",
+        "length": 6
+      },
+      {
+        "number": 16,
+        "clue": "Sessile marine invertebrate with stinging tentacles",
+        "answer": "ANEMONE",
+        "length": 7
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Large North American freshwater fish",
+        "answer": "BUFFALOFISH",
+        "length": 11
+      },
+      {
+        "number": 2,
+        "clue": "Flying insect known for producing honey",
+        "answer": "BEE",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "Snake-like fish",
+        "answer": "EEL",
+        "length": 3
+      },
+      {
+        "number": 4,
+        "clue": "Large flightless bird native to Australia",
+        "answer": "EMU",
+        "length": 3
+      },
+      {
+        "number": 5,
+        "clue": "Larval stage of a butterfly or moth",
+        "answer": "CATERPILLAR",
+        "length": 11
+      },
+      {
+        "number": 7,
+        "clue": "Songbird famous for its beautiful evening song",
+        "answer": "NIGHTINGALE",
+        "length": 11
+      },
+      {
+        "number": 8,
+        "clue": "Jumping insect with long hind legs",
+        "answer": "GRASSHOPPER",
+        "length": 11
+      },
+      {
+        "number": 9,
+        "clue": "Small to medium-sized hound dog",
+        "answer": "BEAGLE",
+        "length": 6
+      },
+      {
+        "number": 10,
+        "clue": "Venomous snake with a warning tail",
+        "answer": "RATTLESNAKE",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "Tiny bird that hovers and drinks nectar",
+        "answer": "HUMMINGBIRD",
+        "length": 11
+      },
+      {
+        "number": 13,
+        "clue": "Stoat in its white winter coat",
+        "answer": "ERMINE",
+        "length": 6
+      }
+    ],
+    "wordCount": 18,
+    "html": null
+  }
+}

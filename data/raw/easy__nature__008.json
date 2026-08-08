@@ -1,0 +1,417 @@
+{
+  "id": "easy__nature__008",
+  "requested": {
+    "size": "medium",
+    "theme": "nature",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:03:41Z",
+  "interlock_density": 0.2256,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "nature",
+    "grid": [
+      [
+        "E",
+        "L",
+        "E",
+        "C",
+        "T",
+        "R",
+        "I",
+        "C",
+        "I",
+        "T",
+        "Y",
+        null,
+        "H",
+        null,
+        "V"
+      ],
+      [
+        "S",
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "I",
+        null,
+        "I"
+      ],
+      [
+        "C",
+        "L",
+        "A",
+        "M",
+        "S",
+        null,
+        null,
+        "M",
+        null,
+        "A",
+        null,
+        null,
+        "P",
+        null,
+        "P"
+      ],
+      [
+        "A",
+        null,
+        null,
+        "M",
+        null,
+        "S",
+        null,
+        "I",
+        null,
+        null,
+        "C",
+        "O",
+        "P",
+        "S",
+        "E"
+      ],
+      [
+        "R",
+        null,
+        "P",
+        "E",
+        "A",
+        "N",
+        "U",
+        "T",
+        "S",
+        null,
+        "H",
+        null,
+        "O",
+        null,
+        "R"
+      ],
+      [
+        "P",
+        null,
+        null,
+        "N",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "S",
+        "L",
+        "O",
+        "P",
+        "E",
+        null
+      ],
+      [
+        "M",
+        null,
+        null,
+        "S",
+        null,
+        "W",
+        null,
+        "C",
+        null,
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        null
+      ],
+      [
+        "E",
+        null,
+        "C",
+        "A",
+        "R",
+        "B",
+        "O",
+        "H",
+        "Y",
+        "D",
+        "R",
+        "A",
+        "T",
+        "E",
+        null
+      ],
+      [
+        "N",
+        null,
+        null,
+        "L",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        null,
+        "O",
+        null,
+        "A",
+        null,
+        "S"
+      ],
+      [
+        "T",
+        null,
+        "P",
+        "I",
+        "T",
+        "A",
+        null,
+        "N",
+        null,
+        null,
+        "P",
+        null,
+        "M",
+        null,
+        "K"
+      ],
+      [
+        null,
+        "S",
+        null,
+        "S",
+        null,
+        "R",
+        null,
+        "D",
+        null,
+        null,
+        "L",
+        null,
+        "U",
+        null,
+        "U"
+      ],
+      [
+        null,
+        "N",
+        null,
+        "M",
+        null,
+        "D",
+        null,
+        "R",
+        null,
+        "R",
+        "A",
+        "I",
+        "S",
+        "I",
+        "N"
+      ],
+      [
+        "B",
+        "A",
+        "T",
+        null,
+        "K",
+        "I",
+        "W",
+        "I",
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null,
+        "K"
+      ],
+      [
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "A",
+        "N",
+        "A",
+        "T",
+        "O",
+        "M",
+        "Y",
+        null
+      ],
+      [
+        "A",
+        "L",
+        "L",
+        "E",
+        "R",
+        "G",
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Flow of electric charge",
+        "answer": "ELECTRICITY",
+        "length": 11
+      },
+      {
+        "number": 6,
+        "clue": "bivalve mollusks, often steamed or baked",
+        "answer": "CLAMS",
+        "length": 5
+      },
+      {
+        "number": 9,
+        "clue": "A small group of trees",
+        "answer": "COPSE",
+        "length": 5
+      },
+      {
+        "number": 10,
+        "clue": "Legume often roasted and salted",
+        "answer": "PEANUTS",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "A surface tilted at an angle",
+        "answer": "SLOPE",
+        "length": 5
+      },
+      {
+        "number": 11,
+        "clue": "The steepness of a line",
+        "answer": "SLOPE",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "Flatbread, often used for sandwiches",
+        "answer": "PITA",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "Dried grape",
+        "answer": "RAISIN",
+        "length": 6
+      },
+      {
+        "number": 17,
+        "clue": "Flying mammal, often nocturnal",
+        "answer": "BAT",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Small brown fruit with green flesh",
+        "answer": "KIWI",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "Study of the bodily structure of humans, animals, or other living organisms",
+        "answer": "ANATOMY",
+        "length": 7
+      },
+      {
+        "number": 20,
+        "clue": "Hypersensitivity of the immune system",
+        "answer": "ALLERGY",
+        "length": 7
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Long, steep slope, especially one at the edge of a plateau",
+        "answer": "ESCARPMENT",
+        "length": 10
+      },
+      {
+        "number": 2,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      },
+      {
+        "number": 4,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Venomous snake with hinged fangs",
+        "answer": "VIPER",
+        "length": 5
+      },
+      {
+        "number": 7,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Organelle in plant cells where photosynthesis occurs",
+        "answer": "CHLOROPLAST",
+        "length": 11
+      },
+      {
+        "number": 13,
+        "clue": "Mammal known for its pungent spray",
+        "answer": "SKUNK",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "Gastropod mollusk with a coiled shell",
+        "answer": "SNAIL",
+        "length": 5
+      }
+    ],
+    "wordCount": 23,
+    "html": null
+  }
+}

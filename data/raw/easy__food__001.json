@@ -1,0 +1,423 @@
+{
+  "id": "easy__food__001",
+  "requested": {
+    "size": "medium",
+    "theme": "food",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:03:00Z",
+  "interlock_density": 0.2542,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "food",
+    "grid": [
+      [
+        null,
+        null,
+        "T",
+        "H",
+        "Y",
+        "M",
+        "E",
+        null,
+        "C",
+        "R",
+        "A",
+        "C",
+        "K",
+        "E",
+        "R"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "E"
+      ],
+      [
+        null,
+        null,
+        "W",
+        "A",
+        "L",
+        "N",
+        "U",
+        "T",
+        "S",
+        null,
+        null,
+        "Y",
+        null,
+        null,
+        "L"
+      ],
+      [
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "C",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "I"
+      ],
+      [
+        "N",
+        "U",
+        "T",
+        null,
+        "P",
+        "E",
+        "P",
+        "P",
+        "E",
+        "R",
+        "O",
+        "N",
+        "I",
+        null,
+        "S"
+      ],
+      [
+        null,
+        null,
+        "E",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        "H"
+      ],
+      [
+        null,
+        null,
+        "R",
+        "A",
+        "S",
+        "P",
+        "B",
+        "E",
+        "R",
+        "R",
+        "I",
+        "E",
+        "S",
+        null,
+        null
+      ],
+      [
+        "J",
+        "A",
+        "M",
+        null,
+        "T",
+        null,
+        "A",
+        null,
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "E",
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        null,
+        null,
+        "S",
+        null,
+        "H",
+        "A",
+        "M"
+      ],
+      [
+        null,
+        null,
+        "L",
+        null,
+        "C",
+        "H",
+        "O",
+        "C",
+        "O",
+        "L",
+        "A",
+        "T",
+        "E",
+        null,
+        null
+      ],
+      [
+        "B",
+        "R",
+        "O",
+        "T",
+        "H",
+        null,
+        "N",
+        null,
+        null,
+        null,
+        "U",
+        null,
+        "R",
+        "U",
+        "M"
+      ],
+      [
+        "A",
+        null,
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "S",
+        null,
+        "B",
+        null,
+        null
+      ],
+      [
+        "G",
+        null,
+        null,
+        "C",
+        "O",
+        "R",
+        "N",
+        "B",
+        "R",
+        "E",
+        "A",
+        "D",
+        null,
+        null,
+        null
+      ],
+      [
+        "E",
+        "G",
+        "G",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "L",
+        null,
+        null,
+        null,
+        "L",
+        "E",
+        "T",
+        "T",
+        "U",
+        "C",
+        "E",
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "A fragrant herb used in cooking",
+        "answer": "THYME",
+        "length": 5
+      },
+      {
+        "number": 3,
+        "clue": "Thin, crisp biscuit",
+        "answer": "CRACKER",
+        "length": 7
+      },
+      {
+        "number": 6,
+        "clue": "Brain-shaped nuts with a bitter taste",
+        "answer": "WALNUTS",
+        "length": 7
+      },
+      {
+        "number": 8,
+        "clue": "Dry fruit with a hard shell",
+        "answer": "NUT",
+        "length": 3
+      },
+      {
+        "number": 9,
+        "clue": "Spicy salami often found on pizza",
+        "answer": "PEPPERONI",
+        "length": 9
+      },
+      {
+        "number": 10,
+        "clue": "Small, red, sweet-tart berries",
+        "answer": "RASPBERRIES",
+        "length": 11
+      },
+      {
+        "number": 12,
+        "clue": "Sweet spread made from fruit and sugar",
+        "answer": "JAM",
+        "length": 3
+      },
+      {
+        "number": 14,
+        "clue": "Cured pork from a pig's leg",
+        "answer": "HAM",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "Sweet treat made from cacao beans",
+        "answer": "CHOCOLATE",
+        "length": 9
+      },
+      {
+        "number": 16,
+        "clue": "Liquid made by simmering bones or vegetables",
+        "answer": "BROTH",
+        "length": 5
+      },
+      {
+        "number": 17,
+        "clue": "Alcoholic spirit distilled from sugarcane byproducts",
+        "answer": "RUM",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Yellow quick bread made with cornmeal",
+        "answer": "CORNBREAD",
+        "length": 9
+      },
+      {
+        "number": 19,
+        "clue": "An oval reproductive body laid by birds",
+        "answer": "EGG",
+        "length": 3
+      },
+      {
+        "number": 20,
+        "clue": "Leafy green vegetable used in salads",
+        "answer": "LETTUCE",
+        "length": 7
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "To chop food into very small pieces",
+        "answer": "MINCE",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "Hot red chili pepper",
+        "answer": "CAYENNE",
+        "length": 7
+      },
+      {
+        "number": 5,
+        "clue": "Cooked and pickled chopped vegetables",
+        "answer": "RELISH",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "Large, sweet fruit with a green rind",
+        "answer": "WATERMELON",
+        "length": 10
+      },
+      {
+        "number": 7,
+        "clue": "Fortified wine from Spain",
+        "answer": "SHERRY",
+        "length": 6
+      },
+      {
+        "number": 9,
+        "clue": "green nut often found in ice cream",
+        "answer": "PISTACHIO",
+        "length": 9
+      },
+      {
+        "number": 11,
+        "clue": "Strips of cured pork, often fried for breakfast",
+        "answer": "BACON",
+        "length": 5
+      },
+      {
+        "number": 13,
+        "clue": "Ground meat, typically seasoned and cased",
+        "answer": "SAUSAGE",
+        "length": 7
+      },
+      {
+        "number": 14,
+        "clue": "A plant used for flavor or scent",
+        "answer": "HERB",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "Ring-shaped bread roll, often boiled then baked",
+        "answer": "BAGEL",
+        "length": 5
+      }
+    ],
+    "wordCount": 24,
+    "html": null
+  }
+}

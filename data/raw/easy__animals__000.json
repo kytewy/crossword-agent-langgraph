@@ -1,0 +1,381 @@
+{
+  "id": "easy__animals__000",
+  "requested": {
+    "size": "medium",
+    "theme": "animals",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:02:34Z",
+  "interlock_density": 0.181,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "animals",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "M",
+        "O",
+        "U",
+        "S",
+        "E",
+        null,
+        null
+      ],
+      [
+        "P",
+        "I",
+        "G",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "R",
+        null,
+        "C",
+        null,
+        "R",
+        "A",
+        "C",
+        "C",
+        "O",
+        "O",
+        "N",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "A",
+        null,
+        "H",
+        null,
+        "H",
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "S",
+        null,
+        "I",
+        null,
+        "I",
+        null,
+        "C",
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "S",
+        null,
+        "M",
+        null,
+        "N",
+        null,
+        "R",
+        null,
+        "S",
+        null,
+        "G",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "H",
+        "I",
+        "P",
+        "P",
+        "O",
+        "P",
+        "O",
+        "T",
+        "A",
+        "M",
+        "U",
+        "S",
+        null
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        "C",
+        null,
+        "L",
+        null,
+        "I",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "P",
+        null,
+        "N",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "A",
+        null,
+        "N",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "P",
+        null,
+        "Z",
+        null,
+        "R",
+        null,
+        "D",
+        null,
+        "M",
+        null,
+        "E",
+        null,
+        null
+      ],
+      [
+        "W",
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "I",
+        null,
+        "A",
+        null,
+        "A",
+        null,
+        "V"
+      ],
+      [
+        "H",
+        "O",
+        "R",
+        "S",
+        "E",
+        null,
+        "S",
+        null,
+        "L",
+        null,
+        "N",
+        null,
+        "P",
+        null,
+        "I"
+      ],
+      [
+        "A",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        "D",
+        null,
+        "I",
+        null,
+        "P"
+      ],
+      [
+        "L",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        "A",
+        "G",
+        "L",
+        "E"
+      ],
+      [
+        "E",
+        null,
+        "A",
+        "L",
+        "L",
+        "I",
+        "G",
+        "A",
+        "T",
+        "O",
+        "R",
+        null,
+        null,
+        null,
+        "R"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Small rodent with a pointed snout and long tail",
+        "answer": "MOUSE",
+        "length": 5
+      },
+      {
+        "number": 3,
+        "clue": "Omnivorous domesticated mammal with a short snout",
+        "answer": "PIG",
+        "length": 3
+      },
+      {
+        "number": 6,
+        "clue": "Nocturnal mammal with a masked face",
+        "answer": "RACCOON",
+        "length": 7
+      },
+      {
+        "number": 10,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "Hoofed mammal used for riding or work",
+        "answer": "HORSE",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "Large bird of prey with keen eyesight",
+        "answer": "EAGLE",
+        "length": 5
+      },
+      {
+        "number": 16,
+        "clue": "Large semi-aquatic reptile, related to a caiman",
+        "answer": "ALLIGATOR",
+        "length": 9
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Small carnivorous mammal with a brown coat and white belly",
+        "answer": "STOAT",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "Jumping insect with long hind legs",
+        "answer": "GRASSHOPPER",
+        "length": 11
+      },
+      {
+        "number": 5,
+        "clue": "Intelligent African ape",
+        "answer": "CHIMPANZEE",
+        "length": 10
+      },
+      {
+        "number": 6,
+        "clue": "Large mammal with one or two horns on its snout",
+        "answer": "RHINOCEROS",
+        "length": 10
+      },
+      {
+        "number": 7,
+        "clue": "Large predatory reptile with powerful jaws",
+        "answer": "CROCODILE",
+        "length": 9
+      },
+      {
+        "number": 8,
+        "clue": "Lizard-like amphibian",
+        "answer": "SALAMANDER",
+        "length": 10
+      },
+      {
+        "number": 9,
+        "clue": "Rodent native to South America, often a pet",
+        "answer": "GUINEAPIG",
+        "length": 9
+      },
+      {
+        "number": 11,
+        "clue": "Large marine mammal",
+        "answer": "WHALE",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Venomous snake with hinged fangs",
+        "answer": "VIPER",
+        "length": 5
+      },
+      {
+        "number": 14,
+        "clue": "Marine mammal with flippers",
+        "answer": "SEAL",
+        "length": 4
+      }
+    ],
+    "wordCount": 17,
+    "html": null
+  }
+}

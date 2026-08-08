@@ -1,0 +1,387 @@
+{
+  "id": "hard__sports__004",
+  "requested": {
+    "size": "medium",
+    "theme": "sports",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:08:26Z",
+  "interlock_density": 0.2034,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "sports",
+    "grid": [
+      [
+        "C",
+        null,
+        null,
+        null,
+        "W",
+        null,
+        null,
+        "C",
+        "O",
+        "M",
+        "E",
+        "B",
+        "A",
+        "C",
+        "K"
+      ],
+      [
+        "H",
+        null,
+        null,
+        "M",
+        "A",
+        "T",
+        "C",
+        "H",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null
+      ],
+      [
+        "A",
+        null,
+        "S",
+        null,
+        "K",
+        null,
+        null,
+        "O",
+        null,
+        "P",
+        null,
+        "T",
+        null,
+        "X",
+        null
+      ],
+      [
+        "M",
+        null,
+        "T",
+        "E",
+        "E",
+        null,
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "H",
+        null,
+        "S",
+        null
+      ],
+      [
+        "P",
+        null,
+        "E",
+        null,
+        "B",
+        null,
+        null,
+        "E",
+        null,
+        "W",
+        null,
+        "O",
+        null,
+        "W",
+        null
+      ],
+      [
+        "I",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "H",
+        "O",
+        "M",
+        "E",
+        null,
+        "R",
+        null,
+        "A",
+        null
+      ],
+      [
+        "O",
+        null,
+        "P",
+        null,
+        "A",
+        null,
+        null,
+        "G",
+        null,
+        "R",
+        "O",
+        "O",
+        "K",
+        "I",
+        "E"
+      ],
+      [
+        "N",
+        null,
+        "L",
+        null,
+        "R",
+        null,
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        "U",
+        null,
+        "N",
+        null
+      ],
+      [
+        "S",
+        "P",
+        "E",
+        "E",
+        "D",
+        "S",
+        "K",
+        "A",
+        "T",
+        "I",
+        "N",
+        "G",
+        null,
+        null,
+        "S"
+      ],
+      [
+        "H",
+        null,
+        "C",
+        null,
+        "I",
+        null,
+        null,
+        "P",
+        null,
+        "F",
+        null,
+        "H",
+        null,
+        null,
+        "E"
+      ],
+      [
+        "I",
+        null,
+        "H",
+        null,
+        "N",
+        null,
+        "S",
+        "H",
+        "O",
+        "T",
+        null,
+        "B",
+        "U",
+        "N",
+        "T"
+      ],
+      [
+        "P",
+        null,
+        "A",
+        null,
+        "G",
+        null,
+        null,
+        "Y",
+        null,
+        "I",
+        null,
+        "R",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "E",
+        "P",
+        "E",
+        "E"
+      ],
+      [
+        null,
+        "W",
+        "E",
+        "I",
+        "G",
+        "H",
+        "T",
+        "I",
+        "N",
+        "G",
+        null,
+        "D",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 3,
+        "clue": "A return to a former state of success",
+        "answer": "COMEBACK",
+        "length": 8
+      },
+      {
+        "number": 5,
+        "clue": "A contest in which people or teams compete against each other",
+        "answer": "MATCH",
+        "length": 5
+      },
+      {
+        "number": 9,
+        "clue": "A letter, or a golf ball stand",
+        "answer": "TEE",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "Place of residence, or base in baseball",
+        "answer": "HOME",
+        "length": 4
+      },
+      {
+        "number": 11,
+        "clue": "A first-year player in a professional sport",
+        "answer": "ROOKIE",
+        "length": 6
+      },
+      {
+        "number": 12,
+        "clue": "A competitive form of ice skating",
+        "answer": "SPEEDSKATING",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "A photographic image, or a forceful strike in a game",
+        "answer": "SHOT",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "A softly hit ball in baseball that stays in the infield",
+        "answer": "BUNT",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "A type of sword used in fencing",
+        "answer": "EPEE",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "Adding heavy objects to adjust balance or performance",
+        "answer": "WEIGHTING",
+        "length": 9
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Ultimate goal for many competitive endeavors",
+        "answer": "CHAMPIONSHIP",
+        "length": 12
+      },
+      {
+        "number": 2,
+        "clue": "Riding a board towed by a motorboat",
+        "answer": "WAKEBOARDING",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "The arrangement of body movements, often seen in figure skating or dance sport",
+        "answer": "CHOREOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "The person who steers a racing boat",
+        "answer": "COXSWAIN",
+        "length": 8
+      },
+      {
+        "number": 6,
+        "clue": "A horse race over obstacles",
+        "answer": "STEEPLECHASE",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Strength sport involving squat, bench press, and deadlift",
+        "answer": "POWERLIFTING",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "A breed of horse typically used for racing",
+        "answer": "THOROUGHBRED",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "Collection of objects, or a part of a tennis match",
+        "answer": "SET",
+        "length": 3
+      }
+    ],
+    "wordCount": 18,
+    "html": null
+  }
+}

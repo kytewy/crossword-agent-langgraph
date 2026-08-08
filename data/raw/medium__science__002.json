@@ -1,0 +1,375 @@
+{
+  "id": "medium__science__002",
+  "requested": {
+    "size": "medium",
+    "theme": "science",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:05:45Z",
+  "interlock_density": 0.1736,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "science",
+    "grid": [
+      [
+        "H",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "F",
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        "A",
+        "N",
+        "T",
+        "H",
+        "R",
+        "O",
+        "P",
+        "O",
+        "L",
+        "O",
+        "G",
+        "Y",
+        null
+      ],
+      [
+        "T",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        null
+      ],
+      [
+        "C",
+        null,
+        null,
+        "U",
+        null,
+        null,
+        "Q",
+        null,
+        "L",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "C"
+      ],
+      [
+        "H",
+        "E",
+        "A",
+        "R",
+        "T",
+        null,
+        "U",
+        null,
+        "A",
+        null,
+        "D",
+        null,
+        "E",
+        null,
+        "A"
+      ],
+      [
+        null,
+        "X",
+        null,
+        "O",
+        null,
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "E",
+        null,
+        "U",
+        null,
+        "R"
+      ],
+      [
+        null,
+        "T",
+        null,
+        "S",
+        null,
+        null,
+        "N",
+        null,
+        "I",
+        null,
+        "T",
+        null,
+        "R",
+        null,
+        "D"
+      ],
+      [
+        null,
+        "R",
+        null,
+        "U",
+        null,
+        null,
+        "C",
+        null,
+        "Z",
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "I"
+      ],
+      [
+        null,
+        "A",
+        "E",
+        "R",
+        "O",
+        "D",
+        "Y",
+        "N",
+        "A",
+        "M",
+        "I",
+        "C",
+        "S",
+        null,
+        "O"
+      ],
+      [
+        null,
+        "P",
+        null,
+        "G",
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        "T",
+        null,
+        "C",
+        null,
+        "L"
+      ],
+      [
+        "M",
+        "O",
+        "D",
+        "E",
+        "L",
+        null,
+        "Q",
+        null,
+        "I",
+        null,
+        "I",
+        null,
+        "I",
+        null,
+        "O"
+      ],
+      [
+        null,
+        "L",
+        null,
+        "R",
+        null,
+        null,
+        "U",
+        null,
+        "O",
+        null,
+        "V",
+        null,
+        "E",
+        null,
+        "G"
+      ],
+      [
+        null,
+        "A",
+        null,
+        "Y",
+        null,
+        "M",
+        "O",
+        "O",
+        "N",
+        null,
+        "O",
+        null,
+        "N",
+        null,
+        "I"
+      ],
+      [
+        null,
+        "T",
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null,
+        "R",
+        null,
+        "C",
+        null,
+        "S"
+      ],
+      [
+        null,
+        "E",
+        null,
+        "E",
+        "N",
+        "T",
+        "A",
+        "N",
+        "G",
+        "L",
+        "E",
+        "M",
+        "E",
+        "N",
+        "T"
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "Study of humanity",
+        "answer": "ANTHROPOLOGY",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Muscular organ that pumps blood throughout the body",
+        "answer": "HEART",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "A representation used to explain or predict phenomena",
+        "answer": "MODEL",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "A natural satellite of a planet",
+        "answer": "MOON",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "Quantum phenomenon where particles are linked",
+        "answer": "ENTANGLEMENT",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "To emerge from an egg",
+        "answer": "HATCH",
+        "length": 5
+      },
+      {
+        "number": 2,
+        "clue": "Number of waves that pass a fixed point in unit time",
+        "answer": "FREQUENCY",
+        "length": 9
+      },
+      {
+        "number": 3,
+        "clue": "Atom or molecule with an electric charge",
+        "answer": "ION",
+        "length": 3
+      },
+      {
+        "number": 5,
+        "clue": "Surgical treatment of the nervous system",
+        "answer": "NEUROSURGERY",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Study of the nervous system",
+        "answer": "NEUROSCIENCE",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Doctor specializing in the heart",
+        "answer": "CARDIOLOGIST",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "To estimate values beyond the known range",
+        "answer": "EXTRAPOLATE",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "Organism that feeds on dead organic matter",
+        "answer": "DETRITIVORE",
+        "length": 11
+      },
+      {
+        "number": 14,
+        "clue": "A fixed share or number",
+        "answer": "QUOTA",
+        "length": 5
+      }
+    ],
+    "wordCount": 16,
+    "html": null
+  }
+}

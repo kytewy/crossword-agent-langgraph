@@ -1,0 +1,417 @@
+{
+  "id": "medium__music__023",
+  "requested": {
+    "size": "medium",
+    "theme": "music",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:07:58Z",
+  "interlock_density": 0.265,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "music",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "B",
+        null,
+        null,
+        "S",
+        "C",
+        "U",
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "A",
+        "S",
+        "S",
+        null,
+        "P",
+        "H",
+        "O",
+        null,
+        "P",
+        null,
+        null,
+        null,
+        "A",
+        null
+      ],
+      [
+        null,
+        "L",
+        null,
+        "P",
+        "A",
+        "R",
+        null,
+        "D",
+        null,
+        "A",
+        "B",
+        "B",
+        "E",
+        "Y",
+        null
+      ],
+      [
+        null,
+        "L",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "Y",
+        null,
+        "L",
+        null,
+        "I",
+        null,
+        "O",
+        null
+      ],
+      [
+        "Z",
+        "I",
+        "N",
+        "C",
+        null,
+        "F",
+        null,
+        "B",
+        "E",
+        "E",
+        null,
+        "O",
+        null,
+        "U",
+        null
+      ],
+      [
+        null,
+        "T",
+        null,
+        "T",
+        null,
+        "E",
+        null,
+        "U",
+        null,
+        "O",
+        null,
+        "G",
+        null,
+        null,
+        null
+      ],
+      [
+        "N",
+        "E",
+        "U",
+        "R",
+        "O",
+        "S",
+        "C",
+        "I",
+        "E",
+        "N",
+        "C",
+        "E",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "S",
+        null,
+        "L",
+        null,
+        "T",
+        null,
+        "O",
+        null,
+        null,
+        "C"
+      ],
+      [
+        "O",
+        "A",
+        "T",
+        "S",
+        null,
+        "I",
+        null,
+        "D",
+        null,
+        "O",
+        null,
+        "G",
+        null,
+        null,
+        "U"
+      ],
+      [
+        null,
+        "T",
+        null,
+        "C",
+        null,
+        "O",
+        null,
+        "I",
+        null,
+        "L",
+        null,
+        "R",
+        null,
+        null,
+        "R"
+      ],
+      [
+        null,
+        "I",
+        null,
+        "O",
+        null,
+        "N",
+        null,
+        "N",
+        null,
+        "O",
+        "V",
+        "A",
+        "L",
+        null,
+        "R"
+      ],
+      [
+        "S",
+        "O",
+        "U",
+        "P",
+        null,
+        "A",
+        null,
+        "G",
+        null,
+        "G",
+        null,
+        "P",
+        null,
+        null,
+        "E"
+      ],
+      [
+        null,
+        "N",
+        null,
+        "Y",
+        null,
+        "L",
+        null,
+        null,
+        "T",
+        "Y",
+        "P",
+        "H",
+        "O",
+        "O",
+        "N"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "Y",
+        null,
+        null,
+        "T"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "R",
+        "A",
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "Equipment for underwater breathing, used in deep diving",
+        "answer": "SCUBA",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "popular game fish, freshwater or saltwater",
+        "answer": "BASS",
+        "length": 4
+      },
+      {
+        "number": 7,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 9,
+        "clue": "The standard number of strokes for a hole or course in golf",
+        "answer": "PAR",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "Monastery or community of monks",
+        "answer": "ABBEY",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "A metallic chemical element, symbol Zn",
+        "answer": "ZINC",
+        "length": 4
+      },
+      {
+        "number": 13,
+        "clue": "Flying insect known for producing honey",
+        "answer": "BEE",
+        "length": 3
+      },
+      {
+        "number": 14,
+        "clue": "Study of the nervous system",
+        "answer": "NEUROSCIENCE",
+        "length": 12
+      },
+      {
+        "number": 16,
+        "clue": "grain often eaten as porridge",
+        "answer": "OATS",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "A shape of track for some races",
+        "answer": "OVAL",
+        "length": 4
+      },
+      {
+        "number": 18,
+        "clue": "Liquid dish, often served hot",
+        "answer": "SOUP",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "A tropical storm in the region of the Indian or western Pacific oceans",
+        "answer": "TYPHOON",
+        "length": 7
+      },
+      {
+        "number": 20,
+        "clue": "A beam of light",
+        "answer": "RAY",
+        "length": 3
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "A slow-moving stream or marshy area",
+        "answer": "BAYOU",
+        "length": 5
+      },
+      {
+        "number": 5,
+        "clue": "Repetition of initial consonant sounds",
+        "answer": "ALLITERATION",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Study of the interaction between matter and electromagnetic radiation",
+        "answer": "SPECTROSCOPY",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Study of ancient life forms through their remains",
+        "answer": "PALEONTOLOGY",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "The study of the distribution of species and ecosystems in space and time",
+        "answer": "BIOGEOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "Flow of electrical charge",
+        "answer": "CURRENT",
+        "length": 7
+      },
+      {
+        "number": 15,
+        "clue": "A continuous, directed movement of water in the ocean or a river",
+        "answer": "CURRENT",
+        "length": 7
+      },
+      {
+        "number": 19,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      }
+    ],
+    "wordCount": 23,
+    "html": null
+  }
+}

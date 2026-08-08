@@ -1,0 +1,387 @@
+{
+  "id": "easy__science__002",
+  "requested": {
+    "size": "medium",
+    "theme": "science",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:03:03Z",
+  "interlock_density": 0.217,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "science",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "R",
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        "M",
+        "U",
+        "S",
+        "C",
+        "L",
+        "E",
+        null,
+        "L",
+        "U",
+        "X",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "C",
+        null,
+        null,
+        "Y",
+        null,
+        null,
+        "S",
+        null,
+        "E",
+        null,
+        "P",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "N",
+        null,
+        "S",
+        "P",
+        "E",
+        "C",
+        "I",
+        "E",
+        "S",
+        null
+      ],
+      [
+        null,
+        "O",
+        "R",
+        "B",
+        "I",
+        "T",
+        null,
+        null,
+        "I",
+        null,
+        "T",
+        null,
+        "R",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "B",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        null
+      ],
+      [
+        null,
+        "C",
+        "O",
+        "M",
+        "M",
+        "E",
+        "N",
+        "S",
+        "A",
+        "L",
+        "I",
+        "S",
+        "M",
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        "H",
+        null,
+        null,
+        "S",
+        null,
+        null,
+        "T",
+        null,
+        "C",
+        null,
+        "E",
+        null,
+        null
+      ],
+      [
+        "N",
+        null,
+        "Y",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "I",
+        null,
+        "I",
+        "O",
+        "N",
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        "D",
+        null,
+        null,
+        "Z",
+        null,
+        null,
+        "O",
+        null,
+        "T",
+        null,
+        "T",
+        null,
+        null
+      ],
+      [
+        "T",
+        null,
+        "R",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "N",
+        null,
+        "Y",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "O",
+        null,
+        "A",
+        null,
+        null,
+        null,
+        "M",
+        null,
+        null,
+        null,
+        null,
+        "D",
+        null,
+        null,
+        "M"
+      ],
+      [
+        "M",
+        "I",
+        "T",
+        "O",
+        "C",
+        "H",
+        "O",
+        "N",
+        "D",
+        "R",
+        "I",
+        "A",
+        null,
+        null,
+        "A"
+      ],
+      [
+        "Y",
+        null,
+        "E",
+        null,
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        "S"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "L",
+        "E",
+        "N",
+        "S",
+        null,
+        null,
+        "A",
+        "X",
+        "I",
+        "S"
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "Band or bundle of fibrous tissue in a human or animal body",
+        "answer": "MUSCLE",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "A unit of illuminance",
+        "answer": "LUX",
+        "length": 3
+      },
+      {
+        "number": 8,
+        "clue": "Group of living organisms consisting of similar individuals",
+        "answer": "SPECIES",
+        "length": 7
+      },
+      {
+        "number": 9,
+        "clue": "Curved path of a celestial object or spacecraft around a star",
+        "answer": "ORBIT",
+        "length": 5
+      },
+      {
+        "number": 10,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Atom or molecule with an electric charge",
+        "answer": "ION",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "A curved piece of glass used to refract light",
+        "answer": "LENS",
+        "length": 4
+      },
+      {
+        "number": 18,
+        "clue": "An imaginary line about which a body rotates",
+        "answer": "AXIS",
+        "length": 4
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      },
+      {
+        "number": 2,
+        "clue": "Flow of electric charge",
+        "answer": "ELECTRICITY",
+        "length": 11
+      },
+      {
+        "number": 3,
+        "clue": "Scientific procedure undertaken to make a discovery",
+        "answer": "EXPERIMENT",
+        "length": 10
+      },
+      {
+        "number": 5,
+        "clue": "Make something by combining different things",
+        "answer": "SYNTHESIZE",
+        "length": 10
+      },
+      {
+        "number": 7,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Study of the bodily structure of humans, animals, or other living organisms",
+        "answer": "ANATOMY",
+        "length": 7
+      },
+      {
+        "number": 13,
+        "clue": "A unit of amount of substance in chemistry",
+        "answer": "MOLE",
+        "length": 4
+      },
+      {
+        "number": 14,
+        "clue": "Facts and statistics collected together for reference or analysis",
+        "answer": "DATA",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "Measure of the amount of matter in an object",
+        "answer": "MASS",
+        "length": 4
+      }
+    ],
+    "wordCount": 18,
+    "html": null
+  }
+}

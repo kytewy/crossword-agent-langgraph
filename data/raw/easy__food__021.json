@@ -1,0 +1,411 @@
+{
+  "id": "easy__food__021",
+  "requested": {
+    "size": "medium",
+    "theme": "food",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:05:09Z",
+  "interlock_density": 0.2281,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "food",
+    "grid": [
+      [
+        null,
+        "T",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "M",
+        null,
+        null
+      ],
+      [
+        null,
+        "E",
+        "S",
+        "P",
+        "R",
+        "E",
+        "S",
+        "S",
+        "O",
+        null,
+        "P",
+        "L",
+        "U",
+        "M",
+        null
+      ],
+      [
+        null,
+        "A",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "U",
+        null,
+        null,
+        "I",
+        null,
+        "S",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "P",
+        null,
+        "N",
+        "U",
+        "T",
+        "S",
+        null,
+        "H",
+        null,
+        "C"
+      ],
+      [
+        "K",
+        "I",
+        "W",
+        "I",
+        null,
+        "I",
+        null,
+        "F",
+        null,
+        null,
+        "T",
+        null,
+        "R",
+        null,
+        "H"
+      ],
+      [
+        "A",
+        null,
+        "A",
+        null,
+        null,
+        "N",
+        null,
+        "L",
+        null,
+        null,
+        "A",
+        "I",
+        "O",
+        "L",
+        "I"
+      ],
+      [
+        "L",
+        null,
+        "T",
+        null,
+        "L",
+        "E",
+        "M",
+        "O",
+        "N",
+        null,
+        "C",
+        null,
+        "O",
+        null,
+        "L"
+      ],
+      [
+        "E",
+        null,
+        "E",
+        null,
+        null,
+        "A",
+        null,
+        "W",
+        null,
+        null,
+        "H",
+        null,
+        "M",
+        null,
+        "I"
+      ],
+      [
+        null,
+        null,
+        "R",
+        "A",
+        "S",
+        "P",
+        "B",
+        "E",
+        "R",
+        "R",
+        "I",
+        "E",
+        "S",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "M",
+        null,
+        null,
+        "P",
+        null,
+        "R",
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "S",
+        "T",
+        "E",
+        "W",
+        null,
+        "L",
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        "F",
+        null,
+        "P"
+      ],
+      [
+        null,
+        null,
+        "L",
+        null,
+        "V",
+        "E",
+        "G",
+        "E",
+        "T",
+        "A",
+        "B",
+        "L",
+        "E",
+        null,
+        "E"
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "C",
+        null,
+        null,
+        "A",
+        null,
+        "A"
+      ],
+      [
+        null,
+        "A",
+        "N",
+        "T",
+        "I",
+        "P",
+        "A",
+        "S",
+        "T",
+        "O",
+        null,
+        null,
+        "S",
+        null,
+        "R"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "D",
+        "A",
+        "T",
+        "E",
+        "S"
+      ]
+    ],
+    "across": [
+      {
+        "number": 3,
+        "clue": "Strong black coffee brewed under pressure",
+        "answer": "ESPRESSO",
+        "length": 8
+      },
+      {
+        "number": 5,
+        "clue": "Sweet fleshy fruit with a smooth skin and a stone",
+        "answer": "PLUM",
+        "length": 4
+      },
+      {
+        "number": 7,
+        "clue": "Edible seeds enclosed in a shell",
+        "answer": "NUTS",
+        "length": 4
+      },
+      {
+        "number": 9,
+        "clue": "Small brown fruit with green flesh",
+        "answer": "KIWI",
+        "length": 4
+      },
+      {
+        "number": 11,
+        "clue": "Garlic-flavored mayonnaise",
+        "answer": "AIOLI",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Sour yellow citrus fruit",
+        "answer": "LEMON",
+        "length": 5
+      },
+      {
+        "number": 13,
+        "clue": "Small, red, sweet-tart berries",
+        "answer": "RASPBERRIES",
+        "length": 11
+      },
+      {
+        "number": 14,
+        "clue": "Dish of meat and vegetables cooked slowly in liquid",
+        "answer": "STEW",
+        "length": 4
+      },
+      {
+        "number": 18,
+        "clue": "Edible part of a plant, like roots, stems, or leaves",
+        "answer": "VEGETABLE",
+        "length": 9
+      },
+      {
+        "number": 19,
+        "clue": "Italian appetizer plate",
+        "answer": "ANTIPASTO",
+        "length": 9
+      },
+      {
+        "number": 20,
+        "clue": "Sweet edible fruit of the palm tree",
+        "answer": "DATES",
+        "length": 5
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      },
+      {
+        "number": 2,
+        "clue": "Fungi often used in cooking",
+        "answer": "MUSHROOMS",
+        "length": 9
+      },
+      {
+        "number": 4,
+        "clue": "Plant grown for its seeds and oil",
+        "answer": "SUNFLOWER",
+        "length": 9
+      },
+      {
+        "number": 5,
+        "clue": "green nut often found in ice cream",
+        "answer": "PISTACHIO",
+        "length": 9
+      },
+      {
+        "number": 6,
+        "clue": "Tropical fruit with a spiky skin",
+        "answer": "PINEAPPLE",
+        "length": 9
+      },
+      {
+        "number": 8,
+        "clue": "Spicy pepper or a stew containing it",
+        "answer": "CHILI",
+        "length": 5
+      },
+      {
+        "number": 9,
+        "clue": "Leafy green vegetable, often considered a superfood",
+        "answer": "KALE",
+        "length": 4
+      },
+      {
+        "number": 10,
+        "clue": "Large, sweet fruit with a green rind",
+        "answer": "WATERMELON",
+        "length": 10
+      },
+      {
+        "number": 15,
+        "clue": "Mexican dish in a folded tortilla",
+        "answer": "TACO",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "A large elaborate meal, often for a celebration",
+        "answer": "FEAST",
+        "length": 5
+      },
+      {
+        "number": 17,
+        "clue": "Sweet, bell-shaped fruit",
+        "answer": "PEARS",
+        "length": 5
+      }
+    ],
+    "wordCount": 22,
+    "html": null
+  }
+}

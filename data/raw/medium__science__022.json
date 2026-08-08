@@ -1,0 +1,375 @@
+{
+  "id": "medium__science__022",
+  "requested": {
+    "size": "medium",
+    "theme": "science",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:07:56Z",
+  "interlock_density": 0.15,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "science",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A",
+        "S",
+        "P",
+        "E",
+        "N",
+        null,
+        "B",
+        null,
+        null
+      ],
+      [
+        "K",
+        "E",
+        "L",
+        "V",
+        "I",
+        "N",
+        null,
+        null,
+        "A",
+        null,
+        "E",
+        null,
+        "I",
+        null,
+        "F"
+      ],
+      [
+        null,
+        null,
+        "U",
+        null,
+        "N",
+        null,
+        null,
+        null,
+        "L",
+        null,
+        "U",
+        null,
+        "O",
+        null,
+        "I"
+      ],
+      [
+        "M",
+        null,
+        "M",
+        null,
+        "T",
+        null,
+        "P",
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "C",
+        null,
+        "E"
+      ],
+      [
+        "I",
+        null,
+        "I",
+        null,
+        "E",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "H",
+        null,
+        "L"
+      ],
+      [
+        "T",
+        null,
+        "N",
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        "N",
+        null,
+        "S",
+        "P",
+        "E",
+        "E",
+        "D"
+      ],
+      [
+        "O",
+        null,
+        "E",
+        null,
+        "F",
+        null,
+        "A",
+        null,
+        "T",
+        null,
+        "U",
+        null,
+        "M",
+        null,
+        null
+      ],
+      [
+        "C",
+        null,
+        "S",
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        null
+      ],
+      [
+        "H",
+        null,
+        "C",
+        "A",
+        "R",
+        "D",
+        "I",
+        "O",
+        "L",
+        "O",
+        "G",
+        "I",
+        "S",
+        "T",
+        null
+      ],
+      [
+        "O",
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        "Z",
+        null,
+        "O",
+        null,
+        "E",
+        null,
+        "T",
+        null,
+        "R"
+      ],
+      [
+        "N",
+        null,
+        "N",
+        null,
+        "N",
+        null,
+        "A",
+        null,
+        "G",
+        null,
+        "R",
+        null,
+        "R",
+        "N",
+        "A"
+      ],
+      [
+        "D",
+        null,
+        "C",
+        null,
+        "C",
+        null,
+        "T",
+        null,
+        "Y",
+        null,
+        "Y",
+        null,
+        "Y",
+        null,
+        "Y"
+      ],
+      [
+        "R",
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        "G",
+        null,
+        null,
+        null
+      ],
+      [
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        "E",
+        "R",
+        "O",
+        "D",
+        "Y",
+        "N",
+        "A",
+        "M",
+        "I",
+        "C",
+        "S",
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "A type of tree known for its quivering leaves",
+        "answer": "ASPEN",
+        "length": 5
+      },
+      {
+        "number": 5,
+        "clue": "The base unit of thermodynamic temperature",
+        "answer": "KELVIN",
+        "length": 6
+      },
+      {
+        "number": 11,
+        "clue": "Rate at which someone or something is able to move",
+        "answer": "SPEED",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Doctor specializing in the heart",
+        "answer": "CARDIOLOGIST",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "Single-stranded nucleic acid",
+        "answer": "RNA",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Study of ancient life forms through their remains",
+        "answer": "PALEONTOLOGY",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Surgical treatment of the nervous system",
+        "answer": "NEUROSURGERY",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "The study of chemical processes within living organisms",
+        "answer": "BIOCHEMISTRY",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Emission of light by a substance not resulting from heat",
+        "answer": "LUMINESCENCE",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Combination of waves resulting in a new wave pattern",
+        "answer": "INTERFERENCE",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "A region where a force can be detected",
+        "answer": "FIELD",
+        "length": 5
+      },
+      {
+        "number": 9,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "A beam of light",
+        "answer": "RAY",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "A state of matter with no fixed shape or volume",
+        "answer": "GAS",
+        "length": 3
+      }
+    ],
+    "wordCount": 16,
+    "html": null
+  }
+}

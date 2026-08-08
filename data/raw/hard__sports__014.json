@@ -1,0 +1,381 @@
+{
+  "id": "hard__sports__014",
+  "requested": {
+    "size": "medium",
+    "theme": "sports",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:09:31Z",
+  "interlock_density": 0.1842,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "sports",
+    "grid": [
+      [
+        null,
+        null,
+        "C",
+        "H",
+        "A",
+        "M",
+        "P",
+        "I",
+        "O",
+        "N",
+        "S",
+        "H",
+        "I",
+        "P",
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "H",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "C",
+        null,
+        "W",
+        "U",
+        "S",
+        "H",
+        "U",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "M",
+        null,
+        "H",
+        null,
+        "A",
+        null,
+        null,
+        null,
+        "F",
+        null,
+        "P",
+        null,
+        null
+      ],
+      [
+        null,
+        "D",
+        "O",
+        "J",
+        "O",
+        null,
+        "K",
+        null,
+        "D",
+        null,
+        "F",
+        null,
+        "R",
+        "O",
+        "W"
+      ],
+      [
+        null,
+        null,
+        "U",
+        null,
+        "R",
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        "O",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "N",
+        null,
+        "E",
+        null,
+        "B",
+        null,
+        "A",
+        null,
+        "E",
+        null,
+        "F",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "T",
+        "H",
+        "O",
+        "R",
+        "O",
+        "U",
+        "G",
+        "H",
+        "B",
+        "R",
+        "E",
+        "D",
+        null
+      ],
+      [
+        null,
+        null,
+        "A",
+        null,
+        "G",
+        null,
+        "A",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        "S",
+        null,
+        "S"
+      ],
+      [
+        null,
+        null,
+        "I",
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        "N",
+        null,
+        "A",
+        null,
+        "S",
+        "E",
+        "T"
+      ],
+      [
+        null,
+        null,
+        "N",
+        "B",
+        "A",
+        null,
+        "D",
+        null,
+        "F",
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        "A"
+      ],
+      [
+        "P",
+        null,
+        "B",
+        null,
+        "P",
+        null,
+        "I",
+        null,
+        "L",
+        null,
+        "D",
+        null,
+        "O",
+        null,
+        "M"
+      ],
+      [
+        "A",
+        null,
+        "I",
+        null,
+        "H",
+        null,
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        "I"
+      ],
+      [
+        "C",
+        null,
+        "K",
+        null,
+        "Y",
+        null,
+        "G",
+        null,
+        "C",
+        "A",
+        "P",
+        "T",
+        "A",
+        "I",
+        "N"
+      ],
+      [
+        "E",
+        "P",
+        "E",
+        "E",
+        null,
+        null,
+        null,
+        null,
+        "K",
+        null,
+        null,
+        null,
+        "L",
+        null,
+        "A"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Ultimate goal for many competitive endeavors",
+        "answer": "CHAMPIONSHIP",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "Modern Chinese martial art and performance sport",
+        "answer": "WUSHU",
+        "length": 5
+      },
+      {
+        "number": 7,
+        "clue": "A training hall for martial arts",
+        "answer": "DOJO",
+        "length": 4
+      },
+      {
+        "number": 9,
+        "clue": "Line of items, or propelling a boat with oars",
+        "answer": "ROW",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "A breed of horse typically used for racing",
+        "answer": "THOROUGHBRED",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Collection of objects, or a part of a tennis match",
+        "answer": "SET",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "Professional basketball association, for short",
+        "answer": "NBA",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "The leader of a sports team",
+        "answer": "CAPTAIN",
+        "length": 7
+      },
+      {
+        "number": 16,
+        "clue": "A type of sword used in fencing",
+        "answer": "EPEE",
+        "length": 4
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Game played by pushing discs down a long court",
+        "answer": "SHUFFLEBOARD",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "The arrangement of body movements, often seen in figure skating or dance sport",
+        "answer": "CHOREOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "Riding a board towed by a motorboat",
+        "answer": "WAKEBOARDING",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Bicycle designed for off-road cycling",
+        "answer": "MOUNTAINBIKE",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "A drag-flick in field hockey",
+        "answer": "DRAGONFLICK",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "The power to sustain prolonged physical or mental effort",
+        "answer": "STAMINA",
+        "length": 7
+      },
+      {
+        "number": 14,
+        "clue": "Speed of movement, or a measurement of distance",
+        "answer": "PACE",
+        "length": 4
+      }
+    ],
+    "wordCount": 17,
+    "html": null
+  }
+}

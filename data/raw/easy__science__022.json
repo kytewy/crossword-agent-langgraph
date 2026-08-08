@@ -1,0 +1,375 @@
+{
+  "id": "easy__science__022",
+  "requested": {
+    "size": "medium",
+    "theme": "science",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:05:11Z",
+  "interlock_density": 0.1909,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "science",
+    "grid": [
+      [
+        null,
+        "B",
+        "O",
+        "T",
+        "A",
+        "N",
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "H",
+        "O",
+        "R",
+        "M",
+        "O",
+        "N",
+        "E",
+        null,
+        null,
+        "R",
+        null,
+        "E",
+        null,
+        "E",
+        null
+      ],
+      [
+        null,
+        "L",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "E",
+        "L",
+        "L",
+        null,
+        "X",
+        null
+      ],
+      [
+        null,
+        "O",
+        null,
+        "T",
+        null,
+        null,
+        "T",
+        null,
+        null,
+        "S",
+        null,
+        "E",
+        null,
+        "P",
+        null
+      ],
+      [
+        null,
+        "G",
+        null,
+        "O",
+        null,
+        null,
+        "E",
+        null,
+        "S",
+        "P",
+        "E",
+        "C",
+        "I",
+        "E",
+        "S"
+      ],
+      [
+        null,
+        "Y",
+        null,
+        "C",
+        null,
+        null,
+        "M",
+        null,
+        null,
+        "I",
+        null,
+        "T",
+        null,
+        "R",
+        null
+      ],
+      [
+        "G",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        "P",
+        null,
+        null,
+        "R",
+        null,
+        "R",
+        null,
+        "I",
+        null
+      ],
+      [
+        "L",
+        null,
+        "C",
+        "O",
+        "M",
+        "M",
+        "E",
+        "N",
+        "S",
+        "A",
+        "L",
+        "I",
+        "S",
+        "M",
+        null
+      ],
+      [
+        "U",
+        null,
+        null,
+        "N",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "T",
+        null,
+        "C",
+        null,
+        "E",
+        null
+      ],
+      [
+        "C",
+        "A",
+        "N",
+        "D",
+        "E",
+        "L",
+        "A",
+        null,
+        null,
+        "I",
+        null,
+        "I",
+        "O",
+        "N",
+        null
+      ],
+      [
+        "O",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "T",
+        null,
+        null,
+        "O",
+        null,
+        "T",
+        null,
+        "T",
+        null
+      ],
+      [
+        "S",
+        null,
+        "T",
+        "I",
+        "S",
+        "S",
+        "U",
+        "E",
+        null,
+        "N",
+        null,
+        "Y",
+        null,
+        null,
+        null
+      ],
+      [
+        "E",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "M",
+        "E",
+        "T",
+        "A",
+        "B",
+        "O",
+        "L",
+        "I",
+        "S",
+        "M"
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Scientific study of plants",
+        "answer": "BOTANY",
+        "length": 6
+      },
+      {
+        "number": 2,
+        "clue": "Regulatory substance produced in an organism and transported in tissue fluids",
+        "answer": "HORMONE",
+        "length": 7
+      },
+      {
+        "number": 7,
+        "clue": "Basic structural unit of all organisms",
+        "answer": "CELL",
+        "length": 4
+      },
+      {
+        "number": 9,
+        "clue": "Group of living organisms consisting of similar individuals",
+        "answer": "SPECIES",
+        "length": 7
+      },
+      {
+        "number": 11,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "The SI base unit of luminous intensity",
+        "answer": "CANDELA",
+        "length": 7
+      },
+      {
+        "number": 13,
+        "clue": "Atom or molecule with an electric charge",
+        "answer": "ION",
+        "length": 3
+      },
+      {
+        "number": 14,
+        "clue": "Any of the distinct types of material of which animals or plants are made",
+        "answer": "TISSUE",
+        "length": 6
+      },
+      {
+        "number": 15,
+        "clue": "Chemical processes in living organisms",
+        "answer": "METABOLISM",
+        "length": 10
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Study of living organisms",
+        "answer": "BIOLOGY",
+        "length": 7
+      },
+      {
+        "number": 3,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      },
+      {
+        "number": 5,
+        "clue": "Flow of electric charge",
+        "answer": "ELECTRICITY",
+        "length": 11
+      },
+      {
+        "number": 6,
+        "clue": "Scientific procedure undertaken to make a discovery",
+        "answer": "EXPERIMENT",
+        "length": 10
+      },
+      {
+        "number": 8,
+        "clue": "The degree of hotness or coldness",
+        "answer": "TEMPERATURE",
+        "length": 11
+      },
+      {
+        "number": 10,
+        "clue": "Simple sugar that is an important energy source",
+        "answer": "GLUCOSE",
+        "length": 7
+      }
+    ],
+    "wordCount": 16,
+    "html": null
+  }
+}

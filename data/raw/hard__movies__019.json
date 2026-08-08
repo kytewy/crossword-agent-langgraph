@@ -1,0 +1,399 @@
+{
+  "id": "hard__movies__019",
+  "requested": {
+    "size": "medium",
+    "theme": "movies",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:10:08Z",
+  "interlock_density": 0.2093,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "movies",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "B",
+        null,
+        "B",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "L"
+      ],
+      [
+        "I",
+        "S",
+        "O",
+        "C",
+        "L",
+        "I",
+        "N",
+        "A",
+        "L",
+        null,
+        "P",
+        null,
+        "Q",
+        null,
+        "I"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null,
+        "C",
+        null,
+        null,
+        "R",
+        null,
+        "U",
+        null,
+        "B"
+      ],
+      [
+        "C",
+        "A",
+        "S",
+        "E",
+        null,
+        "C",
+        null,
+        "T",
+        null,
+        "D",
+        "O",
+        "R",
+        "A",
+        "D",
+        "E"
+      ],
+      [
+        "I",
+        null,
+        "P",
+        null,
+        null,
+        "H",
+        null,
+        "E",
+        null,
+        null,
+        "F",
+        null,
+        "N",
+        null,
+        "R"
+      ],
+      [
+        "R",
+        "Y",
+        "E",
+        null,
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        null,
+        "E",
+        null,
+        "T",
+        null,
+        "O"
+      ],
+      [
+        "R",
+        null,
+        "C",
+        "H",
+        "A",
+        "M",
+        "P",
+        "I",
+        "O",
+        "N",
+        "S",
+        "H",
+        "I",
+        "P",
+        null
+      ],
+      [
+        "O",
+        null,
+        "T",
+        null,
+        null,
+        "I",
+        null,
+        "O",
+        null,
+        null,
+        "S",
+        null,
+        "Z",
+        null,
+        null
+      ],
+      [
+        "C",
+        "I",
+        "R",
+        "R",
+        "U",
+        "S",
+        null,
+        "L",
+        null,
+        null,
+        "I",
+        null,
+        "A",
+        null,
+        "G"
+      ],
+      [
+        "U",
+        null,
+        "O",
+        null,
+        null,
+        "T",
+        null,
+        "O",
+        null,
+        "S",
+        "O",
+        "O",
+        "T",
+        null,
+        "R"
+      ],
+      [
+        "M",
+        null,
+        "M",
+        null,
+        null,
+        "R",
+        null,
+        "G",
+        null,
+        null,
+        "N",
+        null,
+        "I",
+        null,
+        "U"
+      ],
+      [
+        "U",
+        null,
+        "E",
+        null,
+        null,
+        "Y",
+        null,
+        "Y",
+        null,
+        null,
+        "A",
+        null,
+        "O",
+        null,
+        "Y"
+      ],
+      [
+        "L",
+        "A",
+        "T",
+        "K",
+        "E",
+        null,
+        "B",
+        null,
+        "V",
+        "A",
+        "L",
+        "E",
+        "N",
+        "C",
+        "E"
+      ],
+      [
+        "U",
+        null,
+        "E",
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "R"
+      ],
+      [
+        "S",
+        "T",
+        "R",
+        "A",
+        "T",
+        "I",
+        "G",
+        "R",
+        "A",
+        "P",
+        "H",
+        "Y",
+        null,
+        null,
+        "E"
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "Having or relating to rock strata that are parallel",
+        "answer": "ISOCLINAL",
+        "length": 9
+      },
+      {
+        "number": 7,
+        "clue": "A container for sports gear, or a legal matter",
+        "answer": "CASE",
+        "length": 4
+      },
+      {
+        "number": 9,
+        "clue": "sea bream, often grilled",
+        "answer": "DORADE",
+        "length": 6
+      },
+      {
+        "number": 10,
+        "clue": "Grain used to make dark bread",
+        "answer": "RYE",
+        "length": 3
+      },
+      {
+        "number": 11,
+        "clue": "Ultimate goal for many competitive endeavors",
+        "answer": "CHAMPIONSHIP",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "A high, wispy cloud",
+        "answer": "CIRRUS",
+        "length": 6
+      },
+      {
+        "number": 14,
+        "clue": "A black powdery or powdery substance produced by incomplete combustion",
+        "answer": "SOOT",
+        "length": 4
+      },
+      {
+        "number": 15,
+        "clue": "Fried potato pancake, traditionally eaten during Hanukkah",
+        "answer": "LATKE",
+        "length": 5
+      },
+      {
+        "number": 17,
+        "clue": "The combining power of an element",
+        "answer": "VALENCE",
+        "length": 7
+      },
+      {
+        "number": 18,
+        "clue": "The study of rock layers",
+        "answer": "STRATIGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 18,
+        "clue": "Study of rock layers and layering",
+        "answer": "STRATIGRAPHY",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "The study of chemical processes within living organisms",
+        "answer": "BIOCHEMISTRY",
+        "length": 12
+      },
+      {
+        "number": 2,
+        "clue": "Study of bacteria",
+        "answer": "BACTERIOLOGY",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "A defensive player in volleyball or soccer, often with freedom of movement",
+        "answer": "LIBERO",
+        "length": 6
+      },
+      {
+        "number": 5,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "The process of restricting a set of values to a smaller set of discrete values",
+        "answer": "QUANTIZATION",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "High-level patchy cloud",
+        "answer": "CIRROCUMULUS",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Instrument measuring spectral distribution",
+        "answer": "SPECTROMETER",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "Swiss cheese that melts well",
+        "answer": "GRUYERE",
+        "length": 7
+      },
+      {
+        "number": 16,
+        "clue": "Wet, spongy ground with high acidity, often a peat deposit",
+        "answer": "BOG",
+        "length": 3
+      }
+    ],
+    "wordCount": 20,
+    "html": null
+  }
+}

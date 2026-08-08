@@ -1,0 +1,393 @@
+{
+  "id": "hard__music__013",
+  "requested": {
+    "size": "medium",
+    "theme": "music",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:09:29Z",
+  "interlock_density": 0.2205,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "music",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "W",
+        null,
+        "C",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        "A",
+        "C",
+        "C",
+        "E",
+        "L",
+        "E",
+        "R",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N",
+        null,
+        null
+      ],
+      [
+        "S",
+        null,
+        "I",
+        null,
+        null,
+        "U",
+        null,
+        null,
+        "S",
+        null,
+        "V",
+        null,
+        null,
+        "S",
+        null
+      ],
+      [
+        "C",
+        "A",
+        "R",
+        "T",
+        "O",
+        "G",
+        "R",
+        "A",
+        "P",
+        "H",
+        "E",
+        "R",
+        null,
+        "T",
+        null
+      ],
+      [
+        "O",
+        null,
+        "R",
+        null,
+        null,
+        "E",
+        null,
+        "L",
+        null,
+        null,
+        "T",
+        null,
+        "E",
+        "E",
+        "L"
+      ],
+      [
+        "R",
+        null,
+        "O",
+        null,
+        "K",
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        "P",
+        null,
+        "E",
+        null
+      ],
+      [
+        "P",
+        null,
+        "C",
+        "H",
+        "A",
+        "M",
+        "P",
+        "I",
+        "O",
+        "N",
+        "S",
+        "H",
+        "I",
+        "P",
+        null
+      ],
+      [
+        "I",
+        null,
+        "U",
+        null,
+        "R",
+        null,
+        null,
+        "T",
+        null,
+        null,
+        null,
+        "O",
+        null,
+        "L",
+        null
+      ],
+      [
+        "O",
+        null,
+        "M",
+        null,
+        "O",
+        null,
+        null,
+        "E",
+        null,
+        "X",
+        null,
+        null,
+        "S",
+        "E",
+        "T"
+      ],
+      [
+        "N",
+        "E",
+        "U",
+        "R",
+        "O",
+        "S",
+        "U",
+        "R",
+        "G",
+        "E",
+        "R",
+        "Y",
+        null,
+        "C",
+        null
+      ],
+      [
+        "F",
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        "H",
+        null
+      ],
+      [
+        "I",
+        null,
+        "U",
+        null,
+        "C",
+        "E",
+        "N",
+        "T",
+        "R",
+        "I",
+        "F",
+        "U",
+        "G",
+        "A",
+        "L"
+      ],
+      [
+        "S",
+        null,
+        "S",
+        null,
+        "H",
+        null,
+        null,
+        "I",
+        null,
+        "C",
+        null,
+        null,
+        null,
+        "S",
+        null
+      ],
+      [
+        "H",
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null
+      ],
+      [
+        null,
+        "P",
+        "U",
+        "M",
+        "P",
+        "E",
+        "R",
+        "N",
+        "I",
+        "C",
+        "K",
+        "E",
+        "L",
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 3,
+        "clue": "Rate of change of velocity",
+        "answer": "ACCELERATION",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "One who charts the world, often with a compass and ruler",
+        "answer": "CARTOGRAPHER",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "snake-like fish, often grilled",
+        "answer": "EEL",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "Ultimate goal for many competitive endeavors",
+        "answer": "CHAMPIONSHIP",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "Collection of objects, or a part of a tennis match",
+        "answer": "SET",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Surgical treatment of the nervous system",
+        "answer": "NEUROSURGERY",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "Force directed away from a fixed point",
+        "answer": "CENTRIFUGAL",
+        "length": 11
+      },
+      {
+        "number": 18,
+        "clue": "A dark, dense rye bread",
+        "answer": "PUMPERNICKEL",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Stinging insect, often predatory",
+        "answer": "WASP",
+        "length": 4
+      },
+      {
+        "number": 2,
+        "clue": "Cat-like mammal known for its coffee beans",
+        "answer": "CIVET",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "High-level patchy cloud",
+        "answer": "CIRROCUMULUS",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "A similar sport to bobsled but with a single sled",
+        "answer": "LUGE",
+        "length": 4
+      },
+      {
+        "number": 6,
+        "clue": "venomous marine fish, often used in stews",
+        "answer": "SCORPIONFISH",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "A horse race over obstacles",
+        "answer": "STEEPLECHASE",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Repetition of initial consonant sounds",
+        "answer": "ALLITERATION",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "A type of arid or semi-arid landscape, especially in southern Africa",
+        "answer": "KAROO",
+        "length": 5
+      },
+      {
+        "number": 12,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 14,
+        "clue": "Characterized by or requiring only a small amount of moisture",
+        "answer": "XERIC",
+        "length": 5
+      },
+      {
+        "number": 17,
+        "clue": "A small shot in golf",
+        "answer": "CHIP",
+        "length": 4
+      }
+    ],
+    "wordCount": 19,
+    "html": null
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "id": "hard__music__023",
+  "requested": {
+    "size": "medium",
+    "theme": "music",
+    "difficulty": "hard"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:10:34Z",
+  "interlock_density": 0.2188,
+  "data": {
+    "size": 15,
+    "difficulty": "hard",
+    "theme": "music",
+    "grid": [
+      [
+        "O",
+        "C",
+        "E",
+        "L",
+        "O",
+        "T",
+        null,
+        null,
+        null,
+        "H",
+        null,
+        null,
+        null,
+        "L",
+        null
+      ],
+      [
+        null,
+        "U",
+        null,
+        null,
+        null,
+        null,
+        "A",
+        "U",
+        "T",
+        "O",
+        "G",
+        "E",
+        "N",
+        "I",
+        "C"
+      ],
+      [
+        null,
+        "M",
+        null,
+        null,
+        null,
+        "H",
+        null,
+        null,
+        null,
+        "R",
+        null,
+        null,
+        null,
+        "M",
+        null
+      ],
+      [
+        "L",
+        "U",
+        "M",
+        "I",
+        "N",
+        "E",
+        "S",
+        "C",
+        "E",
+        "N",
+        "C",
+        "E",
+        null,
+        "N",
+        null
+      ],
+      [
+        null,
+        "L",
+        null,
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        "R",
+        null,
+        "C",
+        "O",
+        "L"
+      ],
+      [
+        "Q",
+        "U",
+        "A",
+        "N",
+        "T",
+        "I",
+        "Z",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N",
+        null,
+        "L",
+        null
+      ],
+      [
+        null,
+        "S",
+        null,
+        null,
+        null,
+        "O",
+        null,
+        null,
+        null,
+        null,
+        "W",
+        null,
+        "R",
+        "O",
+        "W"
+      ],
+      [
+        "K",
+        null,
+        null,
+        "C",
+        null,
+        "C",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "B",
+        null,
+        "G",
+        null
+      ],
+      [
+        "I",
+        null,
+        "P",
+        "A",
+        "L",
+        "E",
+        "O",
+        "N",
+        "T",
+        "O",
+        "L",
+        "O",
+        "G",
+        "Y",
+        null
+      ],
+      [
+        "N",
+        null,
+        null,
+        "L",
+        null,
+        "N",
+        null,
+        "D",
+        null,
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null
+      ],
+      [
+        "E",
+        null,
+        "B",
+        "A",
+        "C",
+        "T",
+        "E",
+        "R",
+        "I",
+        "O",
+        "L",
+        "O",
+        "G",
+        "Y",
+        null
+      ],
+      [
+        "T",
+        null,
+        null,
+        "M",
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        "V",
+        null,
+        "N",
+        null,
+        "E",
+        null
+      ],
+      [
+        "I",
+        null,
+        null,
+        "A",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "U",
+        null,
+        null,
+        "Y",
+        "A",
+        "K"
+      ],
+      [
+        "C",
+        "I",
+        "R",
+        "R",
+        "O",
+        "C",
+        "U",
+        "M",
+        "U",
+        "L",
+        "U",
+        "S",
+        null,
+        "S",
+        null
+      ],
+      [
+        "S",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        "T",
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 1,
+        "clue": "Spotted South American feline, a 'dwarf leopard'",
+        "answer": "OCELOT",
+        "length": 6
+      },
+      {
+        "number": 5,
+        "clue": "Originating from within",
+        "answer": "AUTOGENIC",
+        "length": 9
+      },
+      {
+        "number": 7,
+        "clue": "Emission of light by a substance not resulting from heat",
+        "answer": "LUMINESCENCE",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "A saddle or depression between two mountain peaks",
+        "answer": "COL",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "The process of restricting a set of values to a smaller set of discrete values",
+        "answer": "QUANTIZATION",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Line of items, or propelling a boat with oars",
+        "answer": "ROW",
+        "length": 3
+      },
+      {
+        "number": 16,
+        "clue": "Study of ancient life forms through their remains",
+        "answer": "PALEONTOLOGY",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "Study of bacteria",
+        "answer": "BACTERIOLOGY",
+        "length": 12
+      },
+      {
+        "number": 20,
+        "clue": "Long-haired bovine found in the Himalayas",
+        "answer": "YAK",
+        "length": 3
+      },
+      {
+        "number": 21,
+        "clue": "High-level patchy cloud",
+        "answer": "CIRROCUMULUS",
+        "length": 12
+      }
+    ],
+    "down": [
+      {
+        "number": 2,
+        "clue": "Puffy white cloud",
+        "answer": "CUMULUS",
+        "length": 7
+      },
+      {
+        "number": 3,
+        "clue": "A sharp, pyramid-shaped peak formed by glacial erosion",
+        "answer": "HORN",
+        "length": 4
+      },
+      {
+        "number": 4,
+        "clue": "Study of inland waters",
+        "answer": "LIMNOLOGY",
+        "length": 9
+      },
+      {
+        "number": 4,
+        "clue": "The study of freshwater ecosystems, such as lakes and ponds",
+        "answer": "LIMNOLOGY",
+        "length": 9
+      },
+      {
+        "number": 6,
+        "clue": "Sun-centered model of the solar system",
+        "answer": "HELIOCENTRIC",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Large black bird, known for intelligence",
+        "answer": "CROW",
+        "length": 4
+      },
+      {
+        "number": 12,
+        "clue": "Study of reaction rates in chemistry",
+        "answer": "KINETICS",
+        "length": 8
+      },
+      {
+        "number": 13,
+        "clue": "Fried squid, often served as an appetizer",
+        "answer": "CALAMARI",
+        "length": 8
+      },
+      {
+        "number": 14,
+        "clue": "Largest living lemur, known for its loud song",
+        "answer": "INDRI",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "Particle that transmits forces",
+        "answer": "BOSON",
+        "length": 5
+      },
+      {
+        "number": 18,
+        "clue": "The part of a seed plant that contains the female gamete",
+        "answer": "OVULE",
+        "length": 5
+      },
+      {
+        "number": 19,
+        "clue": "A single-celled fungus used in baking and brewing",
+        "answer": "YEAST",
+        "length": 5
+      }
+    ],
+    "wordCount": 22,
+    "html": null
+  }
+}

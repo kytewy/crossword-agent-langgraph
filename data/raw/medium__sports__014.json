@@ -1,0 +1,393 @@
+{
+  "id": "medium__sports__014",
+  "requested": {
+    "size": "medium",
+    "theme": "sports",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:06:55Z",
+  "interlock_density": 0.2069,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "sports",
+    "grid": [
+      [
+        "B",
+        null,
+        null,
+        "L",
+        "A",
+        "Y",
+        "U",
+        "P",
+        null,
+        null,
+        "B",
+        null,
+        "S",
+        null,
+        null
+      ],
+      [
+        "I",
+        null,
+        "P",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "T",
+        "R",
+        "O",
+        "P",
+        "H",
+        "Y",
+        null
+      ],
+      [
+        "B",
+        "A",
+        "R",
+        "R",
+        "E",
+        "L",
+        null,
+        "P",
+        null,
+        null,
+        "D",
+        null,
+        "U",
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        null,
+        "L",
+        null,
+        "O",
+        null,
+        null,
+        "Y",
+        null,
+        "F",
+        "A",
+        "N"
+      ],
+      [
+        "T",
+        null,
+        "F",
+        null,
+        null,
+        "O",
+        null,
+        "W",
+        null,
+        null,
+        "B",
+        null,
+        "F",
+        null,
+        null
+      ],
+      [
+        "A",
+        "C",
+        "E",
+        null,
+        null,
+        "W",
+        null,
+        "E",
+        null,
+        null,
+        "U",
+        null,
+        "L",
+        null,
+        null
+      ],
+      [
+        "E",
+        null,
+        "S",
+        "Y",
+        "N",
+        "C",
+        "H",
+        "R",
+        "O",
+        "N",
+        "I",
+        "Z",
+        "E",
+        "D",
+        null
+      ],
+      [
+        "K",
+        null,
+        "S",
+        null,
+        null,
+        "A",
+        null,
+        "L",
+        null,
+        null,
+        "L",
+        null,
+        "B",
+        null,
+        null
+      ],
+      [
+        "W",
+        null,
+        "I",
+        null,
+        null,
+        "R",
+        null,
+        "I",
+        null,
+        null,
+        "D",
+        null,
+        "O",
+        null,
+        null
+      ],
+      [
+        "O",
+        null,
+        "O",
+        null,
+        null,
+        "D",
+        null,
+        "F",
+        null,
+        "F",
+        "I",
+        "N",
+        "A",
+        "L",
+        null
+      ],
+      [
+        "N",
+        null,
+        "N",
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        null,
+        "N",
+        null,
+        "R",
+        null,
+        null
+      ],
+      [
+        "D",
+        "R",
+        "A",
+        "G",
+        "S",
+        "T",
+        "R",
+        "I",
+        "P",
+        null,
+        "G",
+        null,
+        "D",
+        null,
+        null
+      ],
+      [
+        "O",
+        null,
+        "L",
+        null,
+        "L",
+        null,
+        null,
+        "N",
+        null,
+        "T",
+        null,
+        "B",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        "P",
+        "A",
+        "R",
+        "A",
+        "G",
+        "L",
+        "I",
+        "D",
+        "I",
+        "N",
+        "G",
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "M",
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        "D",
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "A shot in basketball where the ball is gently thrown near the hoop",
+        "answer": "LAYUP",
+        "length": 5
+      },
+      {
+        "number": 7,
+        "clue": "A prize given for winning a competition",
+        "answer": "TROPHY",
+        "length": 6
+      },
+      {
+        "number": 8,
+        "clue": "An obstacle course in rodeo racing",
+        "answer": "BARREL",
+        "length": 6
+      },
+      {
+        "number": 10,
+        "clue": "An enthusiastic follower of a sport",
+        "answer": "FAN",
+        "length": 3
+      },
+      {
+        "number": 12,
+        "clue": "A winning serve that the opponent cannot touch",
+        "answer": "ACE",
+        "length": 3
+      },
+      {
+        "number": 13,
+        "clue": "Swimming discipline performed in unison",
+        "answer": "SYNCHRONIZED",
+        "length": 12
+      },
+      {
+        "number": 14,
+        "clue": "The last game or contest in a series",
+        "answer": "FINAL",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "Where cars race over a short, straight distance",
+        "answer": "DRAGSTRIP",
+        "length": 9
+      },
+      {
+        "number": 19,
+        "clue": "A recreational sport where a pilot flies a paraglider",
+        "answer": "PARAGLIDING",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "A garment worn over the chest, often with a number",
+        "answer": "BIB",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "A disciplinary warning given by a referee in soccer",
+        "answer": "YELLOWCARD",
+        "length": 10
+      },
+      {
+        "number": 4,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Game played by pushing discs down a long court",
+        "answer": "SHUFFLEBOARD",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Someone who is paid to play a sport",
+        "answer": "PROFESSIONAL",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Strength sport involving squat, bench press, and deadlift",
+        "answer": "POWERLIFTING",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "A Korean martial art with emphasis on kicks",
+        "answer": "TAEKWONDO",
+        "length": 9
+      },
+      {
+        "number": 16,
+        "clue": "A powerful hit or dunk in sports",
+        "answer": "SLAM",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "A game that ends with equal scores",
+        "answer": "TIE",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "An offer in an auction, like for hosting rights",
+        "answer": "BID",
+        "length": 3
+      }
+    ],
+    "wordCount": 19,
+    "html": null
+  }
+}

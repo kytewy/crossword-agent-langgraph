@@ -1,0 +1,369 @@
+{
+  "id": "medium__sports__024",
+  "requested": {
+    "size": "medium",
+    "theme": "sports",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:08:00Z",
+  "interlock_density": 0.1776,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "sports",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "P",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "S",
+        "Y",
+        "N",
+        "C",
+        "H",
+        "R",
+        "O",
+        "N",
+        "I",
+        "Z",
+        "E",
+        "D",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "W",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "S",
+        "H",
+        "U",
+        "F",
+        "F",
+        "L",
+        "E",
+        "B",
+        "O",
+        "A",
+        "R",
+        "D",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "L",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "B",
+        "O",
+        "D",
+        "Y",
+        "B",
+        "U",
+        "I",
+        "L",
+        "D",
+        "I",
+        "N",
+        "G",
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null,
+        "F",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        "P",
+        null,
+        "H"
+      ],
+      [
+        "R",
+        "A",
+        "C",
+        "Q",
+        "U",
+        "E",
+        "T",
+        "B",
+        "A",
+        "L",
+        "L",
+        null,
+        "O",
+        null,
+        "A"
+      ],
+      [
+        "O",
+        null,
+        "H",
+        null,
+        "T",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "S",
+        null,
+        "T"
+      ],
+      [
+        "U",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        "N",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        null,
+        "T"
+      ],
+      [
+        "T",
+        null,
+        "P",
+        "A",
+        "R",
+        "A",
+        "G",
+        "L",
+        "I",
+        "D",
+        "I",
+        "N",
+        "G",
+        null,
+        "R"
+      ],
+      [
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "A",
+        null,
+        "I"
+      ],
+      [
+        "N",
+        "E",
+        "T",
+        "B",
+        "A",
+        "L",
+        "L",
+        null,
+        null,
+        "V",
+        null,
+        null,
+        "M",
+        null,
+        "C"
+      ],
+      [
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "T",
+        "I",
+        "E",
+        "B",
+        "R",
+        "E",
+        "A",
+        "K"
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "Swimming discipline performed in unison",
+        "answer": "SYNCHRONIZED",
+        "length": 12
+      },
+      {
+        "number": 3,
+        "clue": "Game played by pushing discs down a long court",
+        "answer": "SHUFFLEBOARD",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Sport focused on muscular development",
+        "answer": "BODYBUILDING",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "A sport similar to squash but with a larger ball",
+        "answer": "RACQUETBALL",
+        "length": 11
+      },
+      {
+        "number": 11,
+        "clue": "A recreational sport where a pilot flies a paraglider",
+        "answer": "PARAGLIDING",
+        "length": 11
+      },
+      {
+        "number": 13,
+        "clue": "A team sport similar to basketball, played mainly by women",
+        "answer": "NETBALL",
+        "length": 7
+      },
+      {
+        "number": 14,
+        "clue": "A system used to decide a winner from a tied contest",
+        "answer": "TIEBREAK",
+        "length": 8
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Strength sport involving squat, bench press, and deadlift",
+        "answer": "POWERLIFTING",
+        "length": 12
+      },
+      {
+        "number": 4,
+        "clue": "Performed in the air, like some ski jumps",
+        "answer": "AERIAL",
+        "length": 6
+      },
+      {
+        "number": 6,
+        "clue": "A boxing or wrestling match",
+        "answer": "BOUT",
+        "length": 4
+      },
+      {
+        "number": 7,
+        "clue": "Referring to events after the contest",
+        "answer": "POSTGAME",
+        "length": 8
+      },
+      {
+        "number": 8,
+        "clue": "Three goals scored by one player in a game",
+        "answer": "HATTRICK",
+        "length": 8
+      },
+      {
+        "number": 9,
+        "clue": "A sequence of exercises",
+        "answer": "ROUTINE",
+        "length": 7
+      },
+      {
+        "number": 10,
+        "clue": "A small shot in golf",
+        "answer": "CHIP",
+        "length": 4
+      },
+      {
+        "number": 12,
+        "clue": "To plunge headfirst into water",
+        "answer": "DIVE",
+        "length": 4
+      }
+    ],
+    "wordCount": 15,
+    "html": null
+  }
+}

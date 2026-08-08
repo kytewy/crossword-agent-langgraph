@@ -1,0 +1,417 @@
+{
+  "id": "easy__technology__017",
+  "requested": {
+    "size": "medium",
+    "theme": "technology",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:04:43Z",
+  "interlock_density": 0.2385,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "technology",
+    "grid": [
+      [
+        "D",
+        null,
+        null,
+        "P",
+        null,
+        "O",
+        null,
+        null,
+        "I",
+        null,
+        null,
+        "B",
+        "E",
+        "A",
+        "M"
+      ],
+      [
+        "I",
+        "N",
+        "F",
+        "E",
+        "C",
+        "T",
+        "I",
+        "O",
+        "N",
+        null,
+        null,
+        "A",
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        null,
+        "N",
+        null,
+        "T",
+        null,
+        null,
+        "F",
+        null,
+        null,
+        "T",
+        null,
+        "C",
+        null
+      ],
+      [
+        "G",
+        "Y",
+        "M",
+        null,
+        "R",
+        "E",
+        "S",
+        "P",
+        "I",
+        "R",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N"
+      ],
+      [
+        "N",
+        null,
+        "I",
+        null,
+        null,
+        "R",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "I",
+        null,
+        "M",
+        null
+      ],
+      [
+        "O",
+        null,
+        "T",
+        null,
+        null,
+        null,
+        "T",
+        null,
+        "L",
+        null,
+        null,
+        "N",
+        null,
+        "M",
+        null
+      ],
+      [
+        "S",
+        "N",
+        "O",
+        "W",
+        "B",
+        "O",
+        "A",
+        "R",
+        "D",
+        "I",
+        "N",
+        "G",
+        null,
+        "E",
+        null
+      ],
+      [
+        "I",
+        null,
+        "C",
+        null,
+        null,
+        null,
+        "C",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "N",
+        null
+      ],
+      [
+        "S",
+        null,
+        "H",
+        "I",
+        "P",
+        "P",
+        "O",
+        "P",
+        "O",
+        "T",
+        "A",
+        "M",
+        "U",
+        "S",
+        null
+      ],
+      [
+        null,
+        null,
+        "O",
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A",
+        null
+      ],
+      [
+        "W",
+        "I",
+        "N",
+        "D",
+        "S",
+        "U",
+        "R",
+        "F",
+        "I",
+        "N",
+        "G",
+        null,
+        null,
+        "L",
+        null
+      ],
+      [
+        null,
+        null,
+        "D",
+        null,
+        "T",
+        null,
+        "A",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "P",
+        "I",
+        "E"
+      ],
+      [
+        "C",
+        "A",
+        "R",
+        "B",
+        "O",
+        "H",
+        "Y",
+        "D",
+        "R",
+        "A",
+        "T",
+        "E",
+        null,
+        "S",
+        null
+      ],
+      [
+        "O",
+        null,
+        "I",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "E",
+        null,
+        null,
+        "M",
+        null
+      ],
+      [
+        "D",
+        null,
+        "A",
+        "R",
+        "C",
+        "H",
+        "I",
+        "P",
+        "E",
+        "L",
+        "A",
+        "G",
+        "O",
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 5,
+        "clue": "A long piece of timber, used in gymnastics",
+        "answer": "BEAM",
+        "length": 4
+      },
+      {
+        "number": 6,
+        "clue": "Process of infecting or the state of being infected",
+        "answer": "INFECTION",
+        "length": 9
+      },
+      {
+        "number": 8,
+        "clue": "A building equipped for exercise",
+        "answer": "GYM",
+        "length": 3
+      },
+      {
+        "number": 10,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      },
+      {
+        "number": 12,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 13,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 15,
+        "clue": "Sport combining elements of surfing and sailing",
+        "answer": "WINDSURFING",
+        "length": 11
+      },
+      {
+        "number": 17,
+        "clue": "Baked dish with a pastry crust",
+        "answer": "PIE",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Organic compound that serves as a source of energy for living organisms",
+        "answer": "CARBOHYDRATE",
+        "length": 12
+      },
+      {
+        "number": 20,
+        "clue": "Group of islands",
+        "answer": "ARCHIPELAGO",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Identification of the nature of an illness or other problem",
+        "answer": "DIAGNOSIS",
+        "length": 9
+      },
+      {
+        "number": 2,
+        "clue": "A piece of land almost surrounded by water",
+        "answer": "PEN",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "Semi-aquatic mammal known for playing in water",
+        "answer": "OTTER",
+        "length": 5
+      },
+      {
+        "number": 4,
+        "clue": "The area of a baseball diamond enclosed by the bases",
+        "answer": "INFIELD",
+        "length": 7
+      },
+      {
+        "number": 5,
+        "clue": "The action of hitting a ball with a club",
+        "answer": "BATTING",
+        "length": 7
+      },
+      {
+        "number": 7,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Mexican dish in a folded tortilla",
+        "answer": "TACO",
+        "length": 4
+      },
+      {
+        "number": 14,
+        "clue": "Sauce made from basil, pine nuts, garlic, and cheese",
+        "answer": "PESTO",
+        "length": 5
+      },
+      {
+        "number": 16,
+        "clue": "A beam of light",
+        "answer": "RAY",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "white fish common in fish and chips",
+        "answer": "COD",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Bottom-dwelling marine fish",
+        "answer": "COD",
+        "length": 3
+      },
+      {
+        "number": 19,
+        "clue": "A hot beverage made from dried leaves",
+        "answer": "TEA",
+        "length": 3
+      }
+    ],
+    "wordCount": 23,
+    "html": null
+  }
+}

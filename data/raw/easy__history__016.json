@@ -1,0 +1,429 @@
+{
+  "id": "easy__history__016",
+  "requested": {
+    "size": "medium",
+    "theme": "history",
+    "difficulty": "easy"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:04:40Z",
+  "interlock_density": 0.2576,
+  "data": {
+    "size": 15,
+    "difficulty": "easy",
+    "theme": "history",
+    "grid": [
+      [
+        null,
+        null,
+        "E",
+        null,
+        "L",
+        null,
+        null,
+        "M",
+        null,
+        null,
+        null,
+        "C",
+        "A",
+        "P",
+        null
+      ],
+      [
+        "G",
+        "Y",
+        "M",
+        "N",
+        "A",
+        "S",
+        "T",
+        "I",
+        "C",
+        "S",
+        null,
+        null,
+        null,
+        "I",
+        null
+      ],
+      [
+        "E",
+        null,
+        "U",
+        null,
+        "P",
+        null,
+        null,
+        "T",
+        null,
+        "N",
+        "I",
+        "C",
+        "H",
+        "E",
+        null
+      ],
+      [
+        "O",
+        null,
+        null,
+        "H",
+        null,
+        "S",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        null,
+        "Y",
+        null,
+        "T"
+      ],
+      [
+        "S",
+        "A",
+        "L",
+        "I",
+        "V",
+        "A",
+        null,
+        "C",
+        "O",
+        "W",
+        null,
+        null,
+        "D",
+        null,
+        "U"
+      ],
+      [
+        "P",
+        null,
+        null,
+        "P",
+        null,
+        "L",
+        null,
+        "H",
+        null,
+        "B",
+        null,
+        "W",
+        "R",
+        "E",
+        "N"
+      ],
+      [
+        "H",
+        null,
+        null,
+        "P",
+        null,
+        "A",
+        null,
+        "O",
+        null,
+        "O",
+        null,
+        null,
+        "O",
+        null,
+        "A"
+      ],
+      [
+        "E",
+        null,
+        "C",
+        "O",
+        "M",
+        "M",
+        "E",
+        "N",
+        "S",
+        "A",
+        "L",
+        "I",
+        "S",
+        "M",
+        null
+      ],
+      [
+        "R",
+        null,
+        null,
+        "P",
+        null,
+        "A",
+        null,
+        "D",
+        null,
+        "R",
+        null,
+        null,
+        "P",
+        null,
+        "Q"
+      ],
+      [
+        "E",
+        null,
+        "C",
+        "O",
+        "R",
+        "N",
+        null,
+        "R",
+        "A",
+        "D",
+        "I",
+        "S",
+        "H",
+        null,
+        "U"
+      ],
+      [
+        null,
+        "T",
+        null,
+        "T",
+        null,
+        "D",
+        null,
+        "I",
+        null,
+        "I",
+        null,
+        null,
+        "E",
+        null,
+        "I"
+      ],
+      [
+        "K",
+        "A",
+        "R",
+        "A",
+        "T",
+        "E",
+        null,
+        "A",
+        null,
+        "N",
+        "E",
+        "U",
+        "R",
+        "O",
+        "N"
+      ],
+      [
+        null,
+        "P",
+        null,
+        "M",
+        null,
+        "R",
+        null,
+        null,
+        null,
+        "G",
+        null,
+        null,
+        "E",
+        null,
+        "O"
+      ],
+      [
+        null,
+        "I",
+        null,
+        "U",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A"
+      ],
+      [
+        null,
+        "R",
+        "E",
+        "S",
+        "P",
+        "I",
+        "R",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N",
+        null,
+        null,
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 4,
+        "clue": "A soft flat hat, often worn by players",
+        "answer": "CAP",
+        "length": 3
+      },
+      {
+        "number": 6,
+        "clue": "Athletic exercises requiring strength, balance, and flexibility",
+        "answer": "GYMNASTICS",
+        "length": 10
+      },
+      {
+        "number": 8,
+        "clue": "Role and position a species has in its environment",
+        "answer": "NICHE",
+        "length": 5
+      },
+      {
+        "number": 13,
+        "clue": "Watery liquid secreted by glands in the mouth",
+        "answer": "SALIVA",
+        "length": 6
+      },
+      {
+        "number": 14,
+        "clue": "Domesticated bovine mammal, source of milk",
+        "answer": "COW",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "Small, active songbird",
+        "answer": "WREN",
+        "length": 4
+      },
+      {
+        "number": 16,
+        "clue": "One benefits, the other is unaffected",
+        "answer": "COMMENSALISM",
+        "length": 12
+      },
+      {
+        "number": 18,
+        "clue": "Yellow grain that grows on a cob",
+        "answer": "CORN",
+        "length": 4
+      },
+      {
+        "number": 19,
+        "clue": "Pungent root vegetable, often red",
+        "answer": "RADISH",
+        "length": 6
+      },
+      {
+        "number": 21,
+        "clue": "A martial art characterized by striking techniques",
+        "answer": "KARATE",
+        "length": 6
+      },
+      {
+        "number": 22,
+        "clue": "Specialized cell transmitting nerve impulses",
+        "answer": "NEURON",
+        "length": 6
+      },
+      {
+        "number": 23,
+        "clue": "Process of breathing",
+        "answer": "RESPIRATION",
+        "length": 11
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Large flightless bird native to Australia",
+        "answer": "EMU",
+        "length": 3
+      },
+      {
+        "number": 2,
+        "clue": "One complete circuit of a track",
+        "answer": "LAP",
+        "length": 3
+      },
+      {
+        "number": 3,
+        "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+        "answer": "MITOCHONDRIA",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Baked dish with a pastry crust",
+        "answer": "PIE",
+        "length": 3
+      },
+      {
+        "number": 6,
+        "clue": "Solid part of the earth",
+        "answer": "GEOSPHERE",
+        "length": 9
+      },
+      {
+        "number": 7,
+        "clue": "Riding down a snow-covered slope on a single board",
+        "answer": "SNOWBOARDING",
+        "length": 12
+      },
+      {
+        "number": 9,
+        "clue": "All the waters on the earth's surface",
+        "answer": "HYDROSPHERE",
+        "length": 11
+      },
+      {
+        "number": 10,
+        "clue": "Large African semi-aquatic mammal",
+        "answer": "HIPPOPOTAMUS",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Lizard-like amphibian",
+        "answer": "SALAMANDER",
+        "length": 10
+      },
+      {
+        "number": 12,
+        "clue": "Large predatory marine fish",
+        "answer": "TUNA",
+        "length": 4
+      },
+      {
+        "number": 12,
+        "clue": "Popular oily fish, often canned",
+        "answer": "TUNA",
+        "length": 4
+      },
+      {
+        "number": 17,
+        "clue": "Grain-like crop with edible seeds",
+        "answer": "QUINOA",
+        "length": 6
+      },
+      {
+        "number": 20,
+        "clue": "Pig-like mammal with a short proboscis",
+        "answer": "TAPIR",
+        "length": 5
+      }
+    ],
+    "wordCount": 25,
+    "html": null
+  }
+}

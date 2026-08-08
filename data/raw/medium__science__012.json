@@ -1,0 +1,381 @@
+{
+  "id": "medium__science__012",
+  "requested": {
+    "size": "medium",
+    "theme": "science",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:06:50Z",
+  "interlock_density": 0.2034,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "science",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "B",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "H",
+        "Y",
+        "B",
+        "R",
+        "I",
+        "D",
+        null,
+        "I",
+        "O",
+        "D",
+        "I",
+        "N",
+        "E"
+      ],
+      [
+        null,
+        "N",
+        null,
+        null,
+        "I",
+        null,
+        "O",
+        null,
+        "S",
+        null,
+        "C",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        "E",
+        null,
+        null,
+        "O",
+        null,
+        "M",
+        null,
+        "P",
+        null,
+        "E",
+        null,
+        null,
+        "P",
+        null
+      ],
+      [
+        null,
+        "U",
+        null,
+        "A",
+        "C",
+        "C",
+        "E",
+        "L",
+        "E",
+        "R",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N"
+      ],
+      [
+        null,
+        "R",
+        null,
+        null,
+        "H",
+        null,
+        null,
+        null,
+        "C",
+        null,
+        "N",
+        null,
+        null,
+        "L",
+        null
+      ],
+      [
+        "C",
+        "O",
+        "N",
+        "S",
+        "E",
+        "R",
+        "V",
+        "A",
+        "T",
+        "I",
+        "O",
+        "N",
+        null,
+        "A",
+        null
+      ],
+      [
+        null,
+        "S",
+        null,
+        null,
+        "M",
+        null,
+        null,
+        null,
+        "R",
+        null,
+        "G",
+        null,
+        null,
+        "R",
+        null
+      ],
+      [
+        "F",
+        "U",
+        "N",
+        "G",
+        "I",
+        null,
+        "A",
+        null,
+        "O",
+        null,
+        "R",
+        null,
+        null,
+        "I",
+        null
+      ],
+      [
+        null,
+        "R",
+        null,
+        null,
+        "S",
+        null,
+        "N",
+        null,
+        "S",
+        "T",
+        "A",
+        "R",
+        null,
+        "Z",
+        null
+      ],
+      [
+        null,
+        "G",
+        null,
+        null,
+        "T",
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        "P",
+        null,
+        "R",
+        "A",
+        "Y"
+      ],
+      [
+        "H",
+        "E",
+        "T",
+        "E",
+        "R",
+        "O",
+        "T",
+        "R",
+        "O",
+        "P",
+        "H",
+        null,
+        null,
+        "T",
+        null
+      ],
+      [
+        null,
+        "R",
+        null,
+        null,
+        "Y",
+        null,
+        "O",
+        null,
+        "P",
+        null,
+        "Y",
+        null,
+        null,
+        "I",
+        null
+      ],
+      [
+        null,
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        "M",
+        null,
+        "Y",
+        null,
+        null,
+        null,
+        null,
+        "O",
+        null
+      ],
+      [
+        null,
+        null,
+        "A",
+        "L",
+        "L",
+        "O",
+        "Y",
+        null,
+        null,
+        "A",
+        "L",
+        "K",
+        "Y",
+        "N",
+        "E"
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "The offspring of two different species or varieties",
+        "answer": "HYBRID",
+        "length": 6
+      },
+      {
+        "number": 4,
+        "clue": "A chemical element, symbol I",
+        "answer": "IODINE",
+        "length": 6
+      },
+      {
+        "number": 9,
+        "clue": "Rate of change of velocity",
+        "answer": "ACCELERATION",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Protection of animals, plants, and natural resources",
+        "answer": "CONSERVATION",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Organisms like yeasts and molds",
+        "answer": "FUNGI",
+        "length": 5
+      },
+      {
+        "number": 13,
+        "clue": "Large ball of gas that generates light and heat",
+        "answer": "STAR",
+        "length": 4
+      },
+      {
+        "number": 14,
+        "clue": "A beam of light",
+        "answer": "RAY",
+        "length": 3
+      },
+      {
+        "number": 15,
+        "clue": "Organism that cannot produce its own food",
+        "answer": "HETEROTROPH",
+        "length": 11
+      },
+      {
+        "number": 16,
+        "clue": "A mixture of metals",
+        "answer": "ALLOY",
+        "length": 5
+      },
+      {
+        "number": 17,
+        "clue": "An unsaturated hydrocarbon containing one or more triple bonds",
+        "answer": "ALKYNE",
+        "length": 6
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "Large naturally occurring community of flora and fauna occupying a major habitat",
+        "answer": "BIOME",
+        "length": 5
+      },
+      {
+        "number": 3,
+        "clue": "The study of chemical processes within living organisms",
+        "answer": "BIOCHEMISTRY",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Study of oceans",
+        "answer": "OCEANOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Surgical treatment of the nervous system",
+        "answer": "NEUROSURGERY",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Study of the interaction between matter and electromagnetic radiation",
+        "answer": "SPECTROSCOPY",
+        "length": 12
+      },
+      {
+        "number": 8,
+        "clue": "Restricting vibration to a certain plane",
+        "answer": "POLARIZATION",
+        "length": 12
+      },
+      {
+        "number": 12,
+        "clue": "Study of the bodily structure of humans, animals, or other living organisms",
+        "answer": "ANATOMY",
+        "length": 7
+      }
+    ],
+    "wordCount": 17,
+    "html": null
+  }
+}

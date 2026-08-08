@@ -1,0 +1,411 @@
+{
+  "id": "medium__technology__017",
+  "requested": {
+    "size": "medium",
+    "theme": "technology",
+    "difficulty": "medium"
+  },
+  "source": "apiverve",
+  "fetched_at": "2026-08-06T22:07:19Z",
+  "interlock_density": 0.2712,
+  "data": {
+    "size": 15,
+    "difficulty": "medium",
+    "theme": "technology",
+    "grid": [
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "D",
+        "U",
+        "S",
+        "T",
+        null,
+        null,
+        null,
+        "P",
+        "E",
+        "A",
+        "R",
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        "H",
+        null,
+        "S",
+        null,
+        "I",
+        null,
+        null,
+        "L",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        "A",
+        null,
+        "U",
+        null,
+        "P",
+        "A",
+        "N",
+        "C",
+        "E",
+        "T",
+        "T",
+        "A",
+        null,
+        "A",
+        null
+      ],
+      [
+        "P",
+        null,
+        "F",
+        null,
+        "E",
+        null,
+        "T",
+        null,
+        "N",
+        null,
+        null,
+        "S",
+        "T",
+        "E",
+        "W"
+      ],
+      [
+        "H",
+        null,
+        "F",
+        null,
+        "C",
+        "L",
+        "E",
+        "A",
+        "T",
+        "S",
+        null,
+        "T",
+        null,
+        "R",
+        null
+      ],
+      [
+        "I",
+        "N",
+        "L",
+        "E",
+        "T",
+        null,
+        "R",
+        null,
+        "A",
+        null,
+        "A",
+        "R",
+        "R",
+        "O",
+        "W"
+      ],
+      [
+        "D",
+        null,
+        "E",
+        null,
+        "R",
+        null,
+        "F",
+        null,
+        "N",
+        null,
+        null,
+        "O",
+        null,
+        "D",
+        null
+      ],
+      [
+        null,
+        null,
+        "B",
+        "I",
+        "O",
+        "G",
+        "E",
+        "O",
+        "G",
+        "R",
+        "A",
+        "P",
+        "H",
+        "Y",
+        null
+      ],
+      [
+        "P",
+        "H",
+        "O",
+        null,
+        "S",
+        null,
+        "R",
+        null,
+        "L",
+        null,
+        null,
+        "H",
+        null,
+        "N",
+        null
+      ],
+      [
+        "I",
+        null,
+        "A",
+        null,
+        "C",
+        null,
+        "E",
+        null,
+        "E",
+        null,
+        null,
+        "Y",
+        null,
+        "A",
+        null
+      ],
+      [
+        "G",
+        null,
+        "R",
+        null,
+        "O",
+        null,
+        "N",
+        "I",
+        "M",
+        "B",
+        "U",
+        "S",
+        null,
+        "M",
+        null
+      ],
+      [
+        null,
+        null,
+        "D",
+        null,
+        "P",
+        null,
+        "C",
+        null,
+        "E",
+        null,
+        null,
+        "I",
+        "B",
+        "I",
+        "S"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        "Y",
+        null,
+        "E",
+        null,
+        "N",
+        null,
+        null,
+        "C",
+        null,
+        "C",
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "A",
+        "T",
+        "L",
+        "A",
+        "S",
+        null,
+        "S",
+        null
+      ]
+    ],
+    "across": [
+      {
+        "number": 2,
+        "clue": "Fine particles of matter found in space",
+        "answer": "DUST",
+        "length": 4
+      },
+      {
+        "number": 4,
+        "clue": "Bell-shaped fruit, often green or yellow",
+        "answer": "PEAR",
+        "length": 4
+      },
+      {
+        "number": 8,
+        "clue": "Italian salted pork belly, similar to bacon",
+        "answer": "PANCETTA",
+        "length": 8
+      },
+      {
+        "number": 12,
+        "clue": "Dish of meat and vegetables cooked slowly in liquid",
+        "answer": "STEW",
+        "length": 4
+      },
+      {
+        "number": 13,
+        "clue": "Shoes with studs for grip",
+        "answer": "CLEATS",
+        "length": 6
+      },
+      {
+        "number": 14,
+        "clue": "Small arm of the sea, lake, or river that extends into the land",
+        "answer": "INLET",
+        "length": 5
+      },
+      {
+        "number": 15,
+        "clue": "Projectile shot from a bow",
+        "answer": "ARROW",
+        "length": 5
+      },
+      {
+        "number": 16,
+        "clue": "The study of the distribution of species and ecosystems in space and time",
+        "answer": "BIOGEOGRAPHY",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "Vietnamese noodle soup",
+        "answer": "PHO",
+        "length": 3
+      },
+      {
+        "number": 18,
+        "clue": "Rain-bearing cloud",
+        "answer": "NIMBUS",
+        "length": 6
+      },
+      {
+        "number": 19,
+        "clue": "Wading bird with a long, downcurved bill",
+        "answer": "IBIS",
+        "length": 4
+      },
+      {
+        "number": 20,
+        "clue": "Book of maps or charts",
+        "answer": "ATLAS",
+        "length": 5
+      }
+    ],
+    "down": [
+      {
+        "number": 1,
+        "clue": "A compound formed from the reaction of an acid with a base",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 1,
+        "clue": "Mineral used to season food",
+        "answer": "SALT",
+        "length": 4
+      },
+      {
+        "number": 3,
+        "clue": "Game played by pushing discs down a long court",
+        "answer": "SHUFFLEBOARD",
+        "length": 12
+      },
+      {
+        "number": 5,
+        "clue": "Study of the interaction between matter and electromagnetic radiation",
+        "answer": "SPECTROSCOPY",
+        "length": 12
+      },
+      {
+        "number": 6,
+        "clue": "Combination of waves resulting in a new wave pattern",
+        "answer": "INTERFERENCE",
+        "length": 12
+      },
+      {
+        "number": 7,
+        "clue": "Small plant-sucking insect",
+        "answer": "APHID",
+        "length": 5
+      },
+      {
+        "number": 9,
+        "clue": "Quantum phenomenon where particles are linked",
+        "answer": "ENTANGLEMENT",
+        "length": 12
+      },
+      {
+        "number": 10,
+        "clue": "Branch of astronomy dealing with physics",
+        "answer": "ASTROPHYSICS",
+        "length": 12
+      },
+      {
+        "number": 11,
+        "clue": "Study of the motion of air and its effects on bodies",
+        "answer": "AERODYNAMICS",
+        "length": 12
+      },
+      {
+        "number": 17,
+        "clue": "Omnivorous domesticated mammal with a short snout",
+        "answer": "PIG",
+        "length": 3
+      }
+    ],
+    "wordCount": 22,
+    "html": null
+  }
+}
