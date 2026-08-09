@@ -29,6 +29,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 # bare script run -- so do it here, before anything reads OPENAI_API_KEY.
 load_dotenv(REPO_ROOT / ".env")
 
+from agent.candidates import KEPT  # noqa: E402
 from agent.failures import classify_failures  # noqa: E402
 from agent.graph import graph  # noqa: E402
 from agent.lexicon import get_lexicon  # noqa: E402
@@ -107,7 +108,7 @@ def _annotate(score: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
     for t in trace:
         for cands in (t.get("pools") or {}).values():
             for c in cands:
-                if c["status"] != "kept":
+                if c["status"] != KEPT:
                     deleted[c["status"]] = deleted.get(c["status"], 0) + 1
     score["deleted_length"] = deleted.get("deleted_length", 0)
     score["deleted_tried"] = deleted.get("deleted_tried", 0)

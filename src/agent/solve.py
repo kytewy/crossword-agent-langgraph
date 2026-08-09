@@ -16,9 +16,9 @@ from typing import Dict, List, Literal, Mapping, Sequence, Tuple
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
-from agent.candidates import Pool
+from agent.candidates import KEPT, Pool
 from agent.puzzle import Entry, Puzzle, render_prompt
-from agent.validate import Violation, cells_for
+from agent.validate import Cell, Violation, cells_for
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
 # 0.867, solved 13-16/40 vs 5-6/40. Pre-repair accuracy had been frozen at
@@ -89,7 +89,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 # arbitrate only what stays contested. See agent/candidates.py for the rules.
 # ---------------------------------------------------------------------------
 
-def _entry_pattern(entry: Entry, letters: Mapping[Tuple[int, int], str]) -> str:
+def _entry_pattern(entry: Entry, letters: Mapping[Cell, str]) -> str:
     """Render an entry's known crossing letters as `C _ _ E N _ E`."""
     return " ".join(letters.get(cell, "_") for cell in cells_for(entry))
 
@@ -147,14 +147,12 @@ class CandidateSet(BaseModel):
 
 
 def _slot_block(
-    puzzle: Puzzle,
+    entry: Entry,
     item: Violation,
-    letters: Mapping[Tuple[int, int], str],
+    letters: Mapping[Cell, str],
     tried: Mapping[str, Sequence[str]],
 ) -> str:
     """Render one failing slot for the propose prompt."""
-    entry = puzzle.entry(item.key)
-    assert entry is not None
     lines = [f"{item.key} (len {entry.length}): {item.reason}."]
     pattern = _entry_pattern(entry, letters)
     if any(ch != "_" for ch in pattern.split()):
@@ -169,14 +167,14 @@ def _slot_block(
 def build_propose_messages(
     puzzle: Puzzle,
     invalid: Sequence[Violation],
-    letters: Mapping[Tuple[int, int], str],
+    letters: Mapping[Cell, str],
     tried: Mapping[str, Sequence[str]],
 ) -> List[Dict[str, str]]:
     """Build the batched candidate-expansion request for every failing slot."""
     blocks = [
-        _slot_block(puzzle, item, letters, tried)
+        _slot_block(entry, item, letters, tried)
         for item in invalid
-        if puzzle.entry(item.key) is not None
+        if (entry := puzzle.entry(item.key)) is not None
     ]
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -192,7 +190,7 @@ def build_propose_messages(
 async def propose_candidates(
     puzzle: Puzzle,
     invalid: Sequence[Violation],
-    letters: Mapping[Tuple[int, int], str],
+    letters: Mapping[Cell, str],
     tried: Mapping[str, Sequence[str]],
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, List[Tuple[str, str]]]:
@@ -212,7 +210,7 @@ def build_arbitrate_messages(
     puzzle: Puzzle,
     contested: Sequence[str],
     pools: Mapping[str, Pool],
-    letters: Mapping[Tuple[int, int], str],
+    letters: Mapping[Cell, str],
 ) -> List[Dict[str, str]]:
     """Build the arbitration request for slots the machine could not settle."""
     blocks = []
@@ -225,13 +223,13 @@ def build_arbitrate_messages(
         pattern = _entry_pattern(entry, letters)
         if any(ch != "_" for ch in pattern.split()):
             lines.append(f"    known letters from crossings: {pattern}")
-        viable = [c for c in pool.candidates if c.status == "kept"]
+        viable = pool.viable
         if viable:
             ranked = ", ".join(c.answer for c in viable)
             lines.append(f"    surviving candidates (ranked): {ranked}")
         else:
             lines.append("    surviving candidates: none")
-        rejected = [c for c in pool.candidates if c.status != "kept"]
+        rejected = [c for c in pool.candidates if c.status != KEPT]
         if rejected:
             why = ", ".join(f"{c.answer} ({c.reason})" for c in rejected)
             lines.append(f"    ruled out: {why}")
@@ -253,7 +251,7 @@ async def arbitrate_cells(
     puzzle: Puzzle,
     contested: Sequence[str],
     pools: Mapping[str, Pool],
-    letters: Mapping[Tuple[int, int], str],
+    letters: Mapping[Cell, str],
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, str]:
     """Ask the model to settle contested slots; returns answers per key."""

@@ -13,7 +13,7 @@ right but fails a naive string compare. Both sides are stripped to `A-Z`.
 from __future__ import annotations
 
 import re
-from typing import Any, Callable, Dict, Mapping
+from typing import Any, Dict, Mapping
 
 from agent.puzzle import Puzzle
 
@@ -28,13 +28,6 @@ def normalize(answer: str) -> str:
 def _exact_match(predicted: str, expected: str) -> bool:
     """Report whether a prediction matches the expected answer."""
     return bool(predicted) and predicted == expected
-
-
-# Registry of per-entry metrics. Adding `length_ok` or `charset_ok` later means
-# adding a function here and a key to the aggregate below -- not a refactor.
-ENTRY_METRICS: Dict[str, Callable[[str, str], bool]] = {
-    "exact_match": _exact_match,
-}
 
 
 def score_puzzle(puzzle: Puzzle, predictions: Mapping[str, str]) -> Dict[str, Any]:

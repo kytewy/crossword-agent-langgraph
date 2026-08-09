@@ -68,9 +68,9 @@ def test_candidates_are_frequency_ranked():
 def test_working_letters_excludes_failing_entries():
     """A failing entry must not seed its own pattern.
 
-    `result.confirmed` leaks the failing entry's letters wherever they do not
-    conflict; a lexicon query filtered by them would search for words that look
-    like the wrong answer being replaced.
+    A cell map that included the failing entry's own letters would make a
+    lexicon query search for words that look like the wrong answer being
+    replaced.
     """
     puzzle = tiny()
     preds = {"A1": "CATS", "D1": "COW"}

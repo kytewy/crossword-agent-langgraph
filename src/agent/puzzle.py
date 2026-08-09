@@ -96,6 +96,16 @@ def _filled(grid: List[List[str | None]], row: int, col: int) -> bool:
     return grid[row][col] not in (None, "")
 
 
+def _read_run(grid: List[List[str | None]], row: int, col: int, drow: int, dcol: int) -> str:
+    """Read the word starting at (row, col) in the given direction."""
+    word = ""
+    while _filled(grid, row, col):
+        word += str(grid[row][col])
+        row += drow
+        col += dcol
+    return word
+
+
 def _derive_runs(
     grid: List[List[str | None]],
 ) -> Tuple[Dict[int, Tuple[str, int, int]], Dict[int, Tuple[str, int, int]]]:
@@ -118,19 +128,9 @@ def _derive_runs(
 
             number += 1
             if starts_across:
-                word = ""
-                cursor = col
-                while _filled(grid, row, cursor):
-                    word += str(grid[row][cursor])
-                    cursor += 1
-                across[number] = (word, row, col)
+                across[number] = (_read_run(grid, row, col, 0, 1), row, col)
             if starts_down:
-                word = ""
-                cursor = row
-                while _filled(grid, cursor, col):
-                    word += str(grid[cursor][col])
-                    cursor += 1
-                down[number] = (word, row, col)
+                down[number] = (_read_run(grid, row, col, 1, 0), row, col)
 
     return across, down
 

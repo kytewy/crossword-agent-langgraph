@@ -35,7 +35,6 @@ class ValidationResult:
     """Outcome of validating a full set of predictions."""
 
     invalid: List[Violation] = field(default_factory=list)
-    confirmed: Dict[Cell, str] = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -64,8 +63,8 @@ def working_letters(
 
     Entries that failed contribute nothing, which is the point: a pattern built
     for a failing entry must come from its crossers, never from its own rejected
-    guess. (`result.confirmed` does not have this property -- the failing
-    entry's own letters leak into it wherever they do not conflict.)
+    guess -- a cell map that included the failing entry's own claims would echo
+    its mistake back as established fact.
     """
     letters: Dict[Cell, str] = {}
     failing = result.invalid_keys
@@ -123,9 +122,6 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
             claims.setdefault(cell, set()).add(letter)
 
     conflicted = {cell for cell, letters in claims.items() if len(letters) > 1}
-    result.confirmed = {
-        cell: next(iter(letters)) for cell, letters in claims.items() if len(letters) == 1
-    }
 
     for entry in puzzle.entries:
         answer = placed.get(entry.key)

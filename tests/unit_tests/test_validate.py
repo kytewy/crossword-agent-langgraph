@@ -90,11 +90,6 @@ def test_length_error_is_not_also_reported_as_a_crossing_error():
     assert [i.key for i in r.invalid] == ["A1"]
 
 
-def test_confirmed_cells_record_agreed_letters():
-    r = validate(tiny(), {"A1": "CAT", "D1": "COW"})
-    assert r.confirmed[(0, 0)] == "C"
-
-
 # --- failure classification -------------------------------------------------
 
 

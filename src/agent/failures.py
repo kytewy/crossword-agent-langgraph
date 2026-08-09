@@ -20,8 +20,10 @@ WRONG_LENGTH = "wrong_length"
 CROSSING_CONFLICT = "crossing_conflict"
 UNDETECTABLE = "undetectable"
 
-# Precedence order, most mechanical first. A missing answer is reported as
-# missing rather than also as a length error.
+# Display order for tables. Classification precedence is a different order --
+# the if/elif chain in classify_failures (missing, then wrong_length, then
+# crossing_conflict, then undetectable) assigns each wrong entry exactly one
+# category, most mechanical first.
 CATEGORIES = (WRONG_LENGTH, CROSSING_CONFLICT, UNDETECTABLE, MISSING)
 
 LABELS = {
