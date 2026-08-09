@@ -68,6 +68,19 @@ def build_messages(puzzle: Puzzle) -> List[Dict[str, str]]:
     ]
 
 
+def _parsed(result: object, call: str):
+    """Reject a None structured-output result with an attributable error.
+
+    `with_structured_output` returns None when the model refuses or the parse
+    fails. Left unguarded that surfaces as an AttributeError, which the eval
+    runner would record as a model failure with a useless traceback -- this
+    names the real cause in results.json instead.
+    """
+    if result is None:
+        raise ValueError(f"model returned no structured output for {call}")
+    return result
+
+
 def _to_predictions(solution: Solution) -> Dict[str, str]:
     """Convert structured answers into `A1`/`D2` keyed predictions."""
     predictions: Dict[str, str] = {}
@@ -81,7 +94,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
     """Solve a puzzle and return predictions keyed by entry."""
     llm = ChatOpenAI(model=model).with_structured_output(Solution)
     solution = await llm.ainvoke(build_messages(puzzle))
-    return _to_predictions(solution)  # type: ignore[arg-type]
+    return _to_predictions(_parsed(solution, "solve"))
 
 
 # ---------------------------------------------------------------------------
@@ -196,10 +209,13 @@ async def propose_candidates(
 ) -> Dict[str, List[Tuple[str, str]]]:
     """Return raw `(answer, confidence)` proposals per failing slot key."""
     llm = ChatOpenAI(model=model).with_structured_output(CandidateSet)
-    result = await llm.ainvoke(build_propose_messages(puzzle, invalid, letters, tried))
+    result = _parsed(
+        await llm.ainvoke(build_propose_messages(puzzle, invalid, letters, tried)),
+        "propose",
+    )
     asked = {i.key for i in invalid}
     proposals: Dict[str, List[Tuple[str, str]]] = {}
-    for slot in result.slots:  # type: ignore[union-attr]
+    for slot in result.slots:
         key = f"{'A' if slot.direction == 'across' else 'D'}{slot.number}"
         if key in asked:
             proposals[key] = [(c.entry, c.confidence) for c in slot.candidates[:10]]
@@ -259,6 +275,6 @@ async def arbitrate_cells(
     solution = await llm.ainvoke(
         build_arbitrate_messages(puzzle, contested, pools, letters)
     )
-    revised = _to_predictions(solution)  # type: ignore[arg-type]
+    revised = _to_predictions(_parsed(solution, "arbitrate"))
     asked = set(contested)
     return {k: v for k, v in revised.items() if k in asked}

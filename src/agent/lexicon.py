@@ -61,6 +61,8 @@ class Lexicon:
         Spaces are ignored, so the `C _ _ E N _ E`-style strings rendered for
         prompts can be passed straight in.
         """
+        # Lazy sort mutates shared state; safe because every caller runs on
+        # the single asyncio thread. Concurrent OS threads would need a lock.
         if length not in self._sorted_lengths and length in self._by_len:
             self._by_len[length].sort(key=lambda w: -zipf_frequency(w.lower(), "en"))
             self._sorted_lengths.add(length)
