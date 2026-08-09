@@ -92,6 +92,31 @@ def render_round_gain(agg: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _candidate_pool_section(o: Dict[str, Any]) -> List[str]:
+    """Render the candidate-pool telemetry block.
+
+    The counters only exist for runs of the candidate-pool architecture;
+    replaying an older run's results must not render a block of zeros.
+    """
+    if not (o.get("candidates_generated") or o.get("arbitration_calls")):
+        return []
+    return [
+        "## candidate pools",
+        "",
+        "```",
+        f"candidates generated    : {o['candidates_generated']}",
+        f"deleted: wrong length   : {o['deleted_length']}",
+        f"deleted: already tried  : {o['deleted_tried']}",
+        f"deleted: pattern clash  : {o['deleted_pattern']}",
+        f"committed mechanically  : {o['committed_mechanical']}",
+        f"committed by arbitration: {o['committed_arbitrated']} "
+        f"({o['arbitration_calls']} calls, {o['outside_pool_answers']} outside pool)",
+        f"non-word wrong answers  : {o['nonword_wrong']}",
+        "```",
+        "",
+    ]
+
+
 def render_report(
     agg: Dict[str, Any],
     model: str,
@@ -142,27 +167,7 @@ def render_report(
         "",
         render_round_gain(agg),
         "",
-        # Candidate-pool telemetry only exists for runs of that architecture;
-        # replaying an older run's results must not render a block of zeros.
-        *(
-            [
-                "## candidate pools",
-                "",
-                "```",
-                f"candidates generated    : {o['candidates_generated']}",
-                f"deleted: wrong length   : {o['deleted_length']}",
-                f"deleted: already tried  : {o['deleted_tried']}",
-                f"deleted: pattern clash  : {o['deleted_pattern']}",
-                f"committed mechanically  : {o['committed_mechanical']}",
-                f"committed by arbitration: {o['committed_arbitrated']} "
-                f"({o['arbitration_calls']} calls, {o['outside_pool_answers']} outside pool)",
-                f"non-word wrong answers  : {o['nonword_wrong']}",
-                "```",
-                "",
-            ]
-            if o.get("candidates_generated") or o.get("arbitration_calls")
-            else []
-        ),
+        *_candidate_pool_section(o),
         "## failure modes (post-repair)",
         "",
         render_table(failures),

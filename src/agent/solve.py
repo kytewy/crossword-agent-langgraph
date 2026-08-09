@@ -1,8 +1,11 @@
-"""Solve a whole crossword in a single model call.
+"""Every LLM call the agent makes: solve, propose candidates, arbitrate.
 
-One call per puzzle, given the masked grid and every clue at once, so the model
-can reason about crossings. Structured output keeps answer extraction out of
-regex territory.
+The initial solve is one call for the whole puzzle -- masked grid and every
+clue at once, so the model can reason about crossings. Repair adds at most two
+call sites per round: `propose_candidates` batches up to 10 options per failing
+slot, and `arbitrate_cells` settles only the slots the mechanical filter in
+`agent.candidates` could not. Structured output keeps answer extraction out of
+regex territory throughout.
 """
 
 from __future__ import annotations

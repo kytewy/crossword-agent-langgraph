@@ -12,7 +12,7 @@ from agent.failures import (
 )
 from agent.puzzle import list_puzzle_ids, load_puzzle, parse_puzzle
 from agent.score import score_puzzle
-from agent.validate import pattern_for, validate
+from agent.validate import validate
 
 # CAT across and COW down share cell (0,0) -- the letter C.
 TINY = {
@@ -90,12 +90,9 @@ def test_length_error_is_not_also_reported_as_a_crossing_error():
     assert [i.key for i in r.invalid] == ["A1"]
 
 
-def test_confirmed_cells_and_pattern():
-    puzzle = tiny()
-    r = validate(puzzle, {"A1": "CAT", "D1": "COW"})
+def test_confirmed_cells_record_agreed_letters():
+    r = validate(tiny(), {"A1": "CAT", "D1": "COW"})
     assert r.confirmed[(0, 0)] == "C"
-    assert pattern_for(puzzle.entry("A1"), r.confirmed) == "C A T"
-    assert pattern_for(puzzle.entry("A1"), {(0, 0): "C"}) == "C _ _"
 
 
 # --- failure classification -------------------------------------------------

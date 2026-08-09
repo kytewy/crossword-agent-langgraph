@@ -30,7 +30,7 @@ from langgraph.graph import StateGraph
 from langgraph.runtime import Runtime
 from typing_extensions import TypedDict
 
-from agent.candidates import filter_pool, mechanical_commits
+from agent.candidates import Candidate, Pool, filter_pool, mechanical_commits
 from agent.lexicon import get_lexicon
 from agent.puzzle import load_puzzle
 from agent.score import score_puzzle
@@ -41,8 +41,8 @@ from agent.solve import (
     solve_puzzle,
 )
 from agent.tracing import annotate_current_run
-from agent.validate import Violation, working_letters
 from agent.validate import validate as validate_predictions
+from agent.validate import working_letters
 
 MAX_REPAIR_ROUNDS = 2
 
@@ -88,14 +88,6 @@ def _model_for(runtime: Runtime[Context], state: State) -> str:
 def _max_rounds(runtime: Runtime[Context]) -> int:
     """Resolve the repair round cap."""
     return (runtime.context or {}).get("max_repair_rounds", MAX_REPAIR_ROUNDS)
-
-
-def _violations(state: State) -> List[Violation]:
-    """Rebuild Violation objects from the serialized state."""
-    return [
-        Violation(i["key"], i["reason"], i["predicted"], i["expected_length"])
-        for i in state.invalid
-    ]
 
 
 async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
@@ -202,8 +194,6 @@ async def propose(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
 
 async def arbitrate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Ask the model to settle the slots the machine could not."""
-    from agent.candidates import KEPT, Candidate, Pool
-
     puzzle = load_puzzle(state.puzzle_id)
     result = validate_predictions(puzzle, state.predictions)
     letters = working_letters(puzzle, state.predictions, result)
@@ -225,12 +215,10 @@ async def arbitrate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
         trace[-1] = {
             **trace[-1],
             "arbitrated": {
+                # decided keys are a subset of contested, so each has a pool.
                 k: {
                     "answer": v,
-                    "from_pool": any(
-                        c.answer == v and c.status == KEPT
-                        for c in pools.get(k, Pool(key=k)).candidates
-                    ),
+                    "from_pool": any(c.answer == v for c in pools[k].viable),
                 }
                 for k, v in decided.items()
             },

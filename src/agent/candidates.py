@@ -145,7 +145,6 @@ def mechanical_commits(
     unique agreement -- is contested and goes to arbitration.
     """
     commits: Dict[str, str] = {}
-    contested: List[str] = []
     entries = {k: puzzle.entry(k) for k in pools}
 
     # Single-survivor slots first: their letters then constrain the pairing.
@@ -172,7 +171,5 @@ def mechanical_commits(
         if len(pairs) == 1:
             commits[a], commits[b] = pairs[0]
 
-    for key, pool in pools.items():
-        if key not in commits:
-            contested.append(key)
-    return commits, sorted(contested)
+    contested = sorted(key for key in pools if key not in commits)
+    return commits, contested

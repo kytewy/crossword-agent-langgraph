@@ -55,11 +55,6 @@ def cells_for(entry: Entry) -> List[Cell]:
     return [(entry.row + i, entry.col) for i in range(entry.length)]
 
 
-def pattern_for(entry: Entry, confirmed: Mapping[Cell, str]) -> str:
-    """Render known crossing letters for an entry as `_ T _ _ T`."""
-    return " ".join(confirmed.get(cell, "_") for cell in cells_for(entry))
-
-
 def working_letters(
     puzzle: Puzzle,
     predictions: Mapping[str, str],
