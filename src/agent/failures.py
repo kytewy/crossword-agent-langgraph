@@ -1,0 +1,125 @@
+"""Classify wrong answers into failure modes.
+
+Deterministic on purpose. The categories are exact predicates over the grid, so
+computing them in code makes the table trustworthy; the LLM analyst reads these
+counts rather than producing them.
+
+Every wrong entry gets exactly one category, so the shares always sum to 100%.
+"""
+
+from __future__ import annotations
+
+import collections
+from typing import Any, Dict, Iterable, List, Mapping
+
+from agent.puzzle import Puzzle
+from agent.validate import cells_for
+
+MISSING = "missing"
+WRONG_LENGTH = "wrong_length"
+CROSSING_CONFLICT = "crossing_conflict"
+UNDETECTABLE = "undetectable"
+
+# Precedence order, most mechanical first. A missing answer is reported as
+# missing rather than also as a length error.
+CATEGORIES = (WRONG_LENGTH, CROSSING_CONFLICT, UNDETECTABLE, MISSING)
+
+LABELS = {
+    WRONG_LENGTH: "Wrong length",
+    CROSSING_CONFLICT: "Length OK, conflicts at a crossing",
+    UNDETECTABLE: "Undetectable (plausible, fits, still wrong)",
+    MISSING: "Missing / empty",
+}
+
+
+def classify_failures(puzzle: Puzzle, per_entry: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """Return one classified record per wrong entry in a scored puzzle."""
+    claims: Dict[tuple, set] = {}
+    for entry in puzzle.entries:
+        predicted = (per_entry.get(entry.key) or {}).get("predicted", "")
+        if len(predicted) == entry.length:
+            for cell, letter in zip(cells_for(entry), predicted):
+                claims.setdefault(cell, set()).add(letter)
+    conflicted = {cell for cell, letters in claims.items() if len(letters) > 1}
+
+    rows: List[Dict[str, Any]] = []
+    for entry in puzzle.entries:
+        info = per_entry.get(entry.key)
+        if not info or info.get("correct"):
+            continue
+        predicted = info.get("predicted", "")
+
+        if not predicted:
+            category = MISSING
+        elif len(predicted) != entry.length:
+            category = WRONG_LENGTH
+        elif any(cell in conflicted for cell in cells_for(entry)):
+            category = CROSSING_CONFLICT
+        else:
+            category = UNDETECTABLE
+
+        rows.append(
+            {
+                "puzzle": puzzle.id,
+                "key": entry.key,
+                "category": category,
+                "clue": entry.clue,
+                "expected": entry.answer,
+                "predicted": predicted,
+                "exp_len": entry.length,
+                "pred_len": len(predicted),
+                "difficulty": puzzle.difficulty,
+                "theme": puzzle.theme,
+            }
+        )
+    return rows
+
+
+def summarize(rows: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """Count rows per category, with shares."""
+    rows = list(rows)
+    counts = collections.Counter(r["category"] for r in rows)
+    total = len(rows) or 1
+    return {
+        category: {
+            "label": LABELS[category],
+            "count": counts[category],
+            "share": counts[category] / total,
+        }
+        for category in CATEGORIES
+    }
+
+
+def render_table(rows: Iterable[Dict[str, Any]]) -> str:
+    """Render the failure-mode breakdown as a markdown table."""
+    rows = list(rows)
+    summary = summarize(rows)
+    lines = ["| Failure mode | Count | Share |", "|---|---:|---:|"]
+    for category in CATEGORIES:
+        item = summary[category]
+        lines.append(f"| {item['label']} | {item['count']} | {item['share']:.1%} |")
+    lines.append("")
+    lines.append(f"total wrong: {len(rows)}")
+    return "\n".join(lines)
+
+
+def cross_tab(rows: Iterable[Dict[str, Any]], dimension: str = "difficulty") -> str:
+    """Render category counts broken down by a slice dimension."""
+    rows = list(rows)
+    counts = collections.Counter((r[dimension], r["category"]) for r in rows)
+    names = sorted({r[dimension] for r in rows})
+    header = f"| {dimension} | " + " | ".join(LABELS[c] for c in CATEGORIES) + " |"
+    lines = [header, "|---|" + "---:|" * len(CATEGORIES)]
+    for name in names:
+        cells = " | ".join(str(counts[(name, c)]) for c in CATEGORIES)
+        lines.append(f"| {name} | {cells} |")
+    return "\n".join(lines)
+
+
+def sample_failures(rows: Iterable[Dict[str, Any]], per_category: int = 6) -> List[Dict[str, Any]]:
+    """Take a spread of examples across categories for the analyst prompt."""
+    rows = list(rows)
+    picked: List[Dict[str, Any]] = []
+    for category in CATEGORIES:
+        picked += [r for r in rows if r["category"] == category][:per_category]
+    return picked

@@ -1,16 +1,19 @@
 [project]
 name = "agent"
-version = "0.0.1"
-description = "Starter template for making a new agent LangGraph."
+version = "0.1.0"
+description = "Crossword-solving LangGraph agent with a measurement-first evaluation harness."
 authors = [
-    { name = "William Fu-Hinthorn", email = "13333726+hinthornw@users.noreply.github.com" },
+    { name = "Wyatt Kyte", email = "wyattkyte@hotmail.com" },
 ]
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
+    "english-words>=2.0.2",
+    "langchain-openai>=1.4.2",
     "langgraph>=1.0.0",
     "python-dotenv>=1.0.1",
+    "wordfreq>=3.1.1",
 ]
 
 
@@ -52,6 +55,8 @@ lint.ignore = [
 ]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D", "UP"]
+# The eval runner is a CLI: printing progress is the point.
+"scripts/*" = ["T201"]
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 

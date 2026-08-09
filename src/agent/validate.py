@@ -1,0 +1,152 @@
+"""Check predicted answers against the puzzle's own constraints.
+
+No ground truth involved: these are the rules an answer must satisfy to be
+placeable at all, so the results can drive a repair pass without leaking the
+answer key.
+
+Analysis of the baseline run found 96.7% of wrong answers violate one of these
+checks -- 79% wrong length, 17% right length but disagreeing with a crosser --
+which is what makes a corrective retry worth the extra call.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Dict, List, Mapping, Set, Tuple
+
+from agent.puzzle import Entry, Puzzle
+from agent.score import normalize
+
+Cell = Tuple[int, int]
+
+
+@dataclass(frozen=True)
+class Violation:
+    """One answer that cannot be placed, and why."""
+
+    key: str
+    reason: str
+    predicted: str
+    expected_length: int
+
+
+@dataclass
+class ValidationResult:
+    """Outcome of validating a full set of predictions."""
+
+    invalid: List[Violation] = field(default_factory=list)
+    confirmed: Dict[Cell, str] = field(default_factory=dict)
+
+    @property
+    def ok(self) -> bool:
+        """Report whether every answer passed."""
+        return not self.invalid
+
+    @property
+    def invalid_keys(self) -> Set[str]:
+        """Return the keys that failed."""
+        return {i.key for i in self.invalid}
+
+
+def cells_for(entry: Entry) -> List[Cell]:
+    """Return the grid cells this entry occupies, in answer order."""
+    if entry.direction == "across":
+        return [(entry.row, entry.col + i) for i in range(entry.length)]
+    return [(entry.row + i, entry.col) for i in range(entry.length)]
+
+
+def pattern_for(entry: Entry, confirmed: Mapping[Cell, str]) -> str:
+    """Render known crossing letters for an entry as `_ T _ _ T`."""
+    return " ".join(confirmed.get(cell, "_") for cell in cells_for(entry))
+
+
+def working_letters(
+    puzzle: Puzzle,
+    predictions: Mapping[str, str],
+    result: ValidationResult,
+) -> Dict[Cell, str]:
+    """Return the letters contributed by answers that passed validation.
+
+    Entries that failed contribute nothing, which is the point: a pattern built
+    for a failing entry must come from its crossers, never from its own rejected
+    guess. (`result.confirmed` does not have this property -- the failing
+    entry's own letters leak into it wherever they do not conflict.)
+    """
+    letters: Dict[Cell, str] = {}
+    failing = result.invalid_keys
+    for entry in puzzle.entries:
+        if entry.key in failing:
+            continue
+        answer = normalize(predictions.get(entry.key, ""))
+        if len(answer) != entry.length:
+            continue
+        for cell, letter in zip(cells_for(entry), answer):
+            letters[cell] = letter
+    return letters
+
+
+def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult:
+    """Validate predictions against charset, length, and crossing agreement.
+
+    Checks run in order, one finding per entry: an answer of the wrong length is
+    reported as such rather than also being blamed for the crossings it breaks.
+
+    Entries on both sides of a crossing conflict are flagged, since which one is
+    wrong is not knowable from the grid alone -- the retry re-decides.
+    """
+    result = ValidationResult()
+    placed: Dict[str, str] = {}
+
+    for entry in puzzle.entries:
+        raw = predictions.get(entry.key)
+        answer = normalize(raw or "")
+        if not answer:
+            result.invalid.append(
+                Violation(entry.key, "no answer given", raw or "", entry.length)
+            )
+            continue
+        if len(answer) != entry.length:
+            result.invalid.append(
+                Violation(
+                    entry.key,
+                    f"you gave {answer}, which is {len(answer)} letters. "
+                    f"Need exactly {entry.length}",
+                    answer,
+                    entry.length,
+                )
+            )
+            continue
+        placed[entry.key] = answer
+
+    # Crossings, considered only among answers that could actually be placed.
+    claims: Dict[Cell, Set[str]] = {}
+    for entry in puzzle.entries:
+        answer = placed.get(entry.key)
+        if answer is None:
+            continue
+        for cell, letter in zip(cells_for(entry), answer):
+            claims.setdefault(cell, set()).add(letter)
+
+    conflicted = {cell for cell, letters in claims.items() if len(letters) > 1}
+    result.confirmed = {
+        cell: next(iter(letters)) for cell, letters in claims.items() if len(letters) == 1
+    }
+
+    for entry in puzzle.entries:
+        answer = placed.get(entry.key)
+        if answer is None:
+            continue
+        clashes = [c for c in cells_for(entry) if c in conflicted]
+        if clashes:
+            spots = ", ".join(f"r{r},c{c}" for r, c in clashes)
+            result.invalid.append(
+                Violation(
+                    entry.key,
+                    f"you gave {answer}, which disagrees with a crossing answer at {spots}",
+                    answer,
+                    entry.length,
+                )
+            )
+
+    result.invalid.sort(key=lambda i: i.key)
+    return result
