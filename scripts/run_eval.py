@@ -90,19 +90,35 @@ def _annotate(score: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
         if not v["correct"] and (pre_e.get(k) or {}).get("correct", False)
     )
 
-    # Lexicon counters: is the mechanism (fewer invented non-words, answers
-    # taken from offered lists) actually firing?
+    # Candidate-pool counters: is the propose/filter/commit mechanism firing,
+    # and how often does a decision need the arbitration call?
     lex = get_lexicon()
     score["nonword_wrong"] = sum(
         1
         for v in post_e.values()
         if not v["correct"] and v["predicted"] and not lex.is_word(v["predicted"])
     )
-    offers = result.get("offers") or {}
-    score["candidate_lists_shown"] = len(offers)
-    score["answer_from_list"] = sum(
-        1 for k, shown in offers.items() if (post_e.get(k) or {}).get("predicted") in shown
+    trace = result.get("trace") or []
+    score["trace"] = trace
+    score["candidates_generated"] = sum(
+        len(cands) for t in trace for cands in (t.get("pools") or {}).values()
     )
+    deleted: Dict[str, int] = {}
+    for t in trace:
+        for cands in (t.get("pools") or {}).values():
+            for c in cands:
+                if c["status"] != "kept":
+                    deleted[c["status"]] = deleted.get(c["status"], 0) + 1
+    score["deleted_length"] = deleted.get("deleted_length", 0)
+    score["deleted_tried"] = deleted.get("deleted_tried", 0)
+    score["deleted_pattern"] = deleted.get("deleted_pattern", 0)
+    score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in trace)
+    arb = [t.get("arbitrated") or {} for t in trace]
+    score["committed_arbitrated"] = sum(len(a) for a in arb)
+    score["outside_pool_answers"] = sum(
+        1 for a in arb for v in a.values() if not v.get("from_pool")
+    )
+    score["arbitration_calls"] = result.get("arbitration_calls", 0)
     return score
 
 

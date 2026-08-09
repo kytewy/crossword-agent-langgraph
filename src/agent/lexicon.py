@@ -48,6 +48,10 @@ class Lexicon:
         """Report whether the word is in the lexicon."""
         return word.upper() in self._words
 
+    def frequency(self, word: str) -> float:
+        """Return the word's zipf frequency in English (0.0 if unseen)."""
+        return zipf_frequency(word.lower(), "en")
+
     def candidates(
         self, length: int, pattern: str | None = None, limit: int | None = None
     ) -> List[str]:
