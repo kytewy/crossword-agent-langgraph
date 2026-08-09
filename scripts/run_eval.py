@@ -29,6 +29,7 @@ load_dotenv(REPO_ROOT / ".env")
 
 from agent.failures import classify_failures, cross_tab, render_table  # noqa: E402
 from agent.graph import graph  # noqa: E402
+from agent.lexicon import get_lexicon  # noqa: E402
 from agent.puzzle import list_puzzle_ids, load_puzzle  # noqa: E402
 from agent.reflect import reflect  # noqa: E402
 from agent.solve import DEFAULT_MODEL  # noqa: E402
@@ -75,7 +76,39 @@ async def run_one(puzzle: Any, model: str, sem: asyncio.Semaphore) -> Dict[str, 
             score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
             score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
             score["pre_repair_solved"] = pre.get("solved", score.get("solved", False))
+            # Full pre-repair detail: without per_entry there is no way to tell
+            # which answers repair fixed and which it broke.
+            score["pre_repair_per_entry"] = pre.get("per_entry", {})
+            score["round_scores"] = result.get("round_scores", [])
             score["repair_rounds"] = result.get("repair_rounds", 0)
+
+            post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
+            score["repair_fixed"] = sum(
+                1
+                for k, v in post_e.items()
+                if v["correct"] and not (pre_e.get(k) or {}).get("correct", False)
+            )
+            score["repair_broken"] = sum(
+                1
+                for k, v in post_e.items()
+                if not v["correct"] and (pre_e.get(k) or {}).get("correct", False)
+            )
+
+            # Lexicon counters: is the mechanism (fewer invented non-words,
+            # answers taken from offered lists) actually firing?
+            lex = get_lexicon()
+            score["nonword_wrong"] = sum(
+                1
+                for v in post_e.values()
+                if not v["correct"] and v["predicted"] and not lex.is_word(v["predicted"])
+            )
+            offers = result.get("offers") or {}
+            score["candidate_lists_shown"] = len(offers)
+            score["answer_from_list"] = sum(
+                1
+                for k, shown in offers.items()
+                if (post_e.get(k) or {}).get("predicted") in shown
+            )
             delta = score["exact_match"] - score["pre_repair_exact_match"]
             print(
                 f"  {puzzle.id:<32} em={score.get('exact_match', 0):.2f} "
@@ -121,6 +154,11 @@ def _aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
             "pre_repair_solved": sum(1 for r in rows if r.get("pre_repair_solved")),
             "solve_rate": (solved / len(rows)) if rows else 0.0,
             "repair_calls": sum(r.get("repair_rounds", 0) for r in rows),
+            "repair_fixed": sum(r.get("repair_fixed", 0) for r in rows),
+            "repair_broken": sum(r.get("repair_broken", 0) for r in rows),
+            "nonword_wrong": sum(r.get("nonword_wrong", 0) for r in rows),
+            "candidate_lists_shown": sum(r.get("candidate_lists_shown", 0) for r in rows),
+            "answer_from_list": sum(r.get("answer_from_list", 0) for r in rows),
         }
 
     by: Dict[str, Dict[str, Any]] = {}
@@ -130,7 +168,41 @@ def _aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
             buckets[row.get(dimension, "unknown")].append(row)
         by[dimension] = {k: summarize(v) for k, v in sorted(buckets.items())}
 
-    return {"overall": summarize(scores), "by": by}
+    # Entry-weighted exact-match after each round. A puzzle that converged early
+    # carries its final value forward, so the curve compares like with like.
+    max_rounds = max((len(r.get("round_scores") or []) for r in scores), default=0)
+    curve: List[float] = []
+    for i in range(max_rounds):
+        correct = entries = 0.0
+        for row in scores:
+            rs = row.get("round_scores") or []
+            if not rs:
+                continue
+            correct += rs[min(i, len(rs) - 1)] * row["total"]
+            entries += row["total"]
+        curve.append(correct / entries if entries else 0.0)
+
+    return {"overall": summarize(scores), "by": by, "round_curve": curve}
+
+
+def render_round_gain(agg: Dict[str, Any]) -> str:
+    """Show entry-weighted exact-match after each round.
+
+    Attributing gain per round is what decides whether the round cap is set
+    right -- if the last round is still earning its calls, the cap is cutting
+    work short; if it is negative, it is destroying value.
+    """
+    rounds = agg.get("round_curve") or []
+    if len(rounds) < 2:
+        return ""
+    lines = ["per-round exact-match:", "", "```"]
+    prev = rounds[0]
+    lines.append(f"after solve    : {rounds[0]:.3f}")
+    for i, value in enumerate(rounds[1:], start=1):
+        lines.append(f"after repair {i}: {value:.3f}   ({value - prev:+.3f})")
+        prev = value
+    lines.append("```")
+    return "\n".join(lines)
 
 
 def render_report(
@@ -164,6 +236,20 @@ def render_report(
         f"             gain       : {gain:+.3f}",
         f"solved       pre-repair : {o['pre_repair_solved']}/{o['puzzles']}",
         f"solved       post-repair: {o['solved']}/{o['puzzles']}",
+        "",
+        f"entries      fixed      : {o['repair_fixed']}",
+        f"             broken     : {o['repair_broken']}",
+        f"             net        : {o['repair_fixed'] - o['repair_broken']:+d}",
+        "```",
+        "",
+        render_round_gain(agg),
+        "",
+        "## lexicon",
+        "",
+        "```",
+        f"non-word wrong answers  : {o['nonword_wrong']}   (baseline run had ~28)",
+        f"candidate lists shown   : {o['candidate_lists_shown']}",
+        f"final answer from list  : {o['answer_from_list']}",
         "```",
         "",
         "## failure modes (post-repair)",

@@ -8,13 +8,14 @@ regex territory.
 from __future__ import annotations
 
 import os
-from typing import Dict, List, Literal, Mapping, Sequence, Tuple
+from typing import Any, Dict, List, Literal, Mapping, Sequence, Tuple
 
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
+from agent.lexicon import get_lexicon
 from agent.puzzle import Puzzle, render_prompt
-from agent.validate import Invalid, pattern_for
+from agent.validate import Invalid, cells_for
 
 DEFAULT_MODEL = os.environ.get("SOLVER_MODEL", "gpt-5.4-mini")
 
@@ -73,29 +74,86 @@ because PICKLES was one letter too long. Think again about what the clue means
 and name a different word that is naturally the required length. If your first
 answer was a synonym of the right idea but the wrong size, the correct answer is
 usually a different word for that same idea, not a mangled version of yours.
+
+A note that your previous answer is not in the dictionary is a strong sign it
+was invented; the correct answer is almost always a real word or a familiar
+name. Where a list of real words that fit is shown, it contains every common
+word matching the known letters -- but if none of them matches the clue, answer
+with the correct word anyway.
 """
+
+# Candidates are offered only when the pattern narrows the lexicon to a list
+# this small. Looser patterns match thousands of words, and a 15-word sample of
+# those contains the true answer ~16% of the time (measured by
+# scripts/check_lexicon.py) -- a distractor, not a hint.
+CANDIDATE_LIST_CAP = 40
+
+
+def _entry_pattern(entry: Any, letters: Mapping[Tuple[int, int], str]) -> str:
+    """Render an entry's known crossing letters as `C _ _ E N _ E`."""
+    return " ".join(letters.get(cell, "_") for cell in cells_for(entry))
+
+
+def candidate_offers(
+    puzzle: Puzzle,
+    invalid: Sequence[Invalid],
+    letters: Mapping[Tuple[int, int], str],
+) -> Dict[str, List[str]]:
+    """Return the full candidate list per failing entry, where small enough.
+
+    Entries whose pattern still matches more than CANDIDATE_LIST_CAP words are
+    omitted entirely -- an incomplete sample would be presented as if it were
+    the universe of options.
+    """
+    lex = get_lexicon()
+    offers: Dict[str, List[str]] = {}
+    for item in invalid:
+        entry = puzzle.entry(item.key)
+        if entry is None:
+            continue
+        pattern = _entry_pattern(entry, letters)
+        candidates = lex.candidates(entry.length, pattern)
+        if 0 < len(candidates) <= CANDIDATE_LIST_CAP:
+            offers[item.key] = candidates
+    return offers
 
 
 def build_repair_messages(
     puzzle: Puzzle,
     invalid: Sequence[Invalid],
-    confirmed: Mapping[Tuple[int, int], str],
+    letters: Mapping[Tuple[int, int], str],
 ) -> List[Dict[str, str]]:
     """Build a focused retry message naming each violation.
 
-    Only the failing slots are sent. Restating the constraint concretely -- the
-    length it needed against the length it got -- is the whole point: the
-    baseline errors were near-misses like MARTEN for a 5-letter STOAT.
+    Only the failing slots are sent. Restating the constraint concretely is the
+    point -- the baseline errors were near-misses like MARTEN for a 5-letter
+    STOAT. Two lexicon-backed additions, both advisory: a note when the failed
+    answer is not a dictionary word (the OREGA / JALAPEO / CLOVEB class), and
+    the full list of real words fitting the pattern when that list is small.
     """
+    lex = get_lexicon()
+    offers = candidate_offers(puzzle, invalid, letters)
+
     blocks = []
     for item in invalid:
         entry = puzzle.entry(item.key)
         if entry is None:
             continue
         lines = [f"{item.key} (len {entry.length}): {item.reason}."]
-        pattern = pattern_for(entry, confirmed)
+
+        if item.predicted and item.predicted.isalpha() and not lex.is_word(item.predicted):
+            lines.append(f"    note: {item.predicted} is not in the English dictionary")
+
+        pattern = _entry_pattern(entry, letters)
         if any(ch != "_" for ch in pattern.split()):
             lines.append(f"    known letters from crossings: {pattern}")
+
+        if item.key in offers:
+            shown = offers[item.key]
+            lines.append(
+                f"    real words that fit ({len(shown)} total): {', '.join(shown)}"
+            )
+
         lines += [f"    clue: {clue}" for clue in entry.clues]
         blocks.append("\n".join(lines))
 
@@ -129,7 +187,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 async def repair_puzzle(
     puzzle: Puzzle,
     invalid: Sequence[Invalid],
-    confirmed: Mapping[Tuple[int, int], str],
+    letters: Mapping[Tuple[int, int], str],
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, str]:
     """Re-ask the model for the failing answers only.
@@ -138,7 +196,7 @@ async def repair_puzzle(
     model was not asked about are never disturbed.
     """
     llm = ChatOpenAI(model=model).with_structured_output(Solution)
-    solution = await llm.ainvoke(build_repair_messages(puzzle, invalid, confirmed))
+    solution = await llm.ainvoke(build_repair_messages(puzzle, invalid, letters))
     revised = _to_predictions(solution)  # type: ignore[arg-type]
     asked = {i.key for i in invalid}
     return {k: v for k, v in revised.items() if k in asked}

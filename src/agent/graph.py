@@ -24,9 +24,10 @@ from typing_extensions import TypedDict
 
 from agent.puzzle import load_puzzle
 from agent.score import score_puzzle
-from agent.solve import DEFAULT_MODEL, repair_puzzle, solve_puzzle
+from agent.solve import DEFAULT_MODEL, candidate_offers, repair_puzzle, solve_puzzle
 from agent.tracing import annotate_current_run
 from agent.validate import validate as validate_predictions
+from agent.validate import working_letters
 
 MAX_REPAIR_ROUNDS = 2
 
@@ -48,11 +49,17 @@ class State:
     # Snapshot of the first attempt, kept so the report can show what the repair
     # loop actually bought rather than only the final number.
     first_predictions: Dict[str, str] = field(default_factory=dict)
+    # Predictions after the initial solve and after each repair round, so the
+    # report can attribute gain per round.
+    snapshots: List[Dict[str, str]] = field(default_factory=list)
     invalid: List[Dict[str, Any]] = field(default_factory=list)
-    confirmed: Dict[str, str] = field(default_factory=dict)
+    # Candidate lists offered across all repair rounds, keyed by entry, so the
+    # runner can measure how often the final answer came from an offered list.
+    offers: Dict[str, List[str]] = field(default_factory=dict)
     repair_rounds: int = 0
     score: Dict[str, Any] | None = None
     score_pre_repair: Dict[str, Any] | None = None
+    round_scores: List[float] = field(default_factory=list)
 
 
 def _model_for(runtime: Runtime[Context], state: State) -> str:
@@ -78,7 +85,12 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     annotate_current_run(puzzle, model)
 
     predictions = await solve_puzzle(puzzle, model=model)
-    return {"predictions": predictions, "first_predictions": dict(predictions), "model": model}
+    return {
+        "predictions": predictions,
+        "first_predictions": dict(predictions),
+        "snapshots": [dict(predictions)],
+        "model": model,
+    }
 
 
 async def validate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
@@ -95,29 +107,28 @@ async def validate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
             }
             for i in result.invalid
         ],
-        # Cell tuples are not JSON keys; store as "r,c" so state stays portable.
-        "confirmed": {f"{r},{c}": letter for (r, c), letter in result.confirmed.items()},
     }
 
 
 async def repair(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
-    """Re-ask the model for just the answers that failed validation."""
-    from agent.validate import Invalid
+    """Re-ask the model for just the answers that failed validation.
 
+    The prompt's crossing letters come from `working_letters` -- entries that
+    passed validation only -- so a failing entry is never shown its own
+    rejected guess as if a crosser confirmed it.
+    """
     puzzle = load_puzzle(state.puzzle_id)
-    invalid = [
-        Invalid(i["key"], i["reason"], i["predicted"], i["expected_length"])
-        for i in state.invalid
-    ]
-    confirmed = {
-        (int(k.split(",")[0]), int(k.split(",")[1])): v for k, v in state.confirmed.items()
-    }
+    result = validate_predictions(puzzle, state.predictions)
+    letters = working_letters(puzzle, state.predictions, result)
 
     revised = await repair_puzzle(
-        puzzle, invalid, confirmed, model=_model_for(runtime, state)
+        puzzle, result.invalid, letters, model=_model_for(runtime, state)
     )
+    predictions = {**state.predictions, **revised}
     return {
-        "predictions": {**state.predictions, **revised},
+        "predictions": predictions,
+        "snapshots": [*state.snapshots, dict(predictions)],
+        "offers": {**state.offers, **candidate_offers(puzzle, result.invalid, letters)},
         "repair_rounds": state.repair_rounds + 1,
     }
 
@@ -135,6 +146,10 @@ async def score(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     return {
         "score": score_puzzle(puzzle, state.predictions),
         "score_pre_repair": score_puzzle(puzzle, state.first_predictions),
+        # One score per snapshot, so the report can attribute gain per round.
+        "round_scores": [
+            score_puzzle(puzzle, snap)["exact_match"] for snap in state.snapshots
+        ],
         "repair_rounds": state.repair_rounds,
     }
 

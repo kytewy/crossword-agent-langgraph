@@ -60,6 +60,31 @@ def pattern_for(entry: Entry, confirmed: Mapping[Cell, str]) -> str:
     return " ".join(confirmed.get(cell, "_") for cell in cells_for(entry))
 
 
+def working_letters(
+    puzzle: Puzzle,
+    predictions: Mapping[str, str],
+    result: ValidationResult,
+) -> Dict[Cell, str]:
+    """Return the letters contributed by answers that passed validation.
+
+    Entries that failed contribute nothing, which is the point: a pattern built
+    for a failing entry must come from its crossers, never from its own rejected
+    guess. (`result.confirmed` does not have this property -- the failing
+    entry's own letters leak into it wherever they do not conflict.)
+    """
+    letters: Dict[Cell, str] = {}
+    failing = result.invalid_keys
+    for entry in puzzle.entries:
+        if entry.key in failing:
+            continue
+        answer = normalize(predictions.get(entry.key, ""))
+        if len(answer) != entry.length:
+            continue
+        for cell, letter in zip(cells_for(entry), answer):
+            letters[cell] = letter
+    return letters
+
+
 def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult:
     """Validate predictions against charset, length, and crossing agreement.
 
