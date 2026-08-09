@@ -1,162 +1,116 @@
-# The Journey: Building a Crossword Agent by Measurement
+# The Journey: Four Evals from 0.77 to 0.95
 
-This is the experiment log for this repository — what was tried, what the numbers said, what was
-kept, and what was reverted. Final state: **0.939 mean exact-match, 13–16 of 40 puzzles fully
-solved**, at ≤3 LLM calls per puzzle. The more useful story is how it got there: of seven
-substantive changes attempted, **three were reverted on measurement, one was killed before any
-API spend, and one — the biggest win — was found by noticing a number that refused to move.**
+An agent that solves crossword puzzles — and the evaluation harness that made every decision
+for it. Final numbers: **0.944–0.949 exact-match, 16–17 of 40 puzzles solved perfectly** on the
+strong model, and a budget configuration that reaches 0.905–0.926 on a small model.
 
----
-
-## 1 · Read the data before designing anything
-
-Three facts about the 40-puzzle corpus shaped every later decision:
-
-- **Every grid ships pre-solved.** Passing `puzzle.grid` to the solver hands it the answer key.
-  The solver therefore receives a masked render (`_` fillable, `.` block), and a unit test asserts
-  the masked grid contains no letters at all.
-- **Entries carry clue numbers but no coordinates.** The standard crossword numbering rule
-  recovers them — verified exactly, **804/804 entries across 40/40 puzzles** — and that
-  verification became a regression test.
-- **23 puzzles list the same slot twice** with different clue wording. Deduplication merged them
-  (804 → 781 entries) and handed the solver both phrasings as extra hints.
-
-One more, discovered later at scoring time: the corpus stores multi-word answers without
-separators (`GUINEAPIG`), so scoring normalizes both sides to bare A–Z — a model answering
-`GUINEA PIG` is right, and a naive comparison would have scored it wrong.
-
-## 2 · Measure the failures before fixing them
-
-The baseline (one model call per puzzle, gpt-5.4-mini) scored 0.771. Instead of guessing at
-improvements, every wrong answer was classified by deterministic code into exactly one bucket:
-
-| Failure mode | Share of 179 errors |
-|---|---:|
-| Wrong length (`MARTEN` for a 5-letter STOAT) | 78.8% |
-| Right length, disagrees with a crossing | 17.9% |
-| Plausible, fits, still wrong | 3.4% |
-
-**96.7% of errors broke a rule the grid itself imposes** — detectable without the answer key.
-That one table justified the architecture: validation as a trigger for repair.
-
-## 3 · The repair loop — and the bug that almost hid its value
+The setup, in one paragraph: 40 puzzles (15×15, 9 themes × 3 difficulties), 781 entries with
+gold answers. The corpus ships its grids *pre-solved*, so the solver receives a masked render
+and a test asserts no letters leak. Validation checks only rules the grid itself imposes —
+length, charset, crossing agreement — never the answer key, which is what makes a repair loop
+legal inside an eval. Every wrong answer is classified by deterministic code into exactly one
+failure mode, and every report shows what repair fixed *and broke*.
 
 ```mermaid
 flowchart LR
     solve --> validate
-    validate -- "invalid, rounds left" --> repair
-    repair --> validate
+    validate -- "invalid (≤2 rounds)" --> propose
+    propose -- contested --> arbitrate
+    propose -- committed --> validate
+    arbitrate --> validate
     validate -- clean or capped --> score
 ```
 
-Validation checks charset, length, and crossing agreement — never ground truth — so failing
-entries can be re-asked without contaminating the eval. The first implementation measured
-**+0.000 gain for 6 wasted calls.** A 3-puzzle smoke test showed why: told `JALAPENO` was one
-letter too long for CAYENNE's slot, the model returned `JALAPEN` — satisfying the validator by
-truncating the word. It was converting detectable errors into undetectable ones.
+---
 
-One added paragraph — *never truncate or pad; a wrong-size synonym means a different word, not a
-mangled one* — took the same probe from +0.000 to +0.032, and the full sweep to **0.854
-(+0.082), with the first 4 fully-solved puzzles.** The single highest-leverage sentence in the
-project.
+## Eval 1 · Measure before fixing — the first big jump (0.77 → 0.87)
 
-## 4 · The graveyard: three plausible ideas, tested and reverted
+The baseline scored 0.771. Before changing anything, every wrong answer was classified:
+**78.8% were the wrong length** (`MARTEN` for a 5-letter STOAT), 17.9% clashed at a crossing —
+96.7% of errors broke a rule the grid itself could check. That table dictated the architecture:
+validate, then repair what failed.
 
-Each of these sounded right. Each was measured. None survived.
+The first repair loop measured **+0.000**. A 3-puzzle smoke test showed why: told `JALAPENO`
+was one letter too long, the model returned `JALAPEN` — satisfying the length rule by mangling
+the word. One added paragraph (*never truncate or pad; a wrong-size synonym means a different
+word*) turned the same loop into **+0.09**, landing at 0.854–0.876 and the first fully-solved
+puzzles. The single highest-leverage sentence in the project.
 
-| Idea | Result | Why it failed |
+## Eval 2 · Three ideas that did not move the needle — and what they taught
+
+Each sounded right. Each was measured against two runs of the identical config, which differ by
+up to **0.022** — the noise band that became the project's rulebook.
+
+| Idea | Result | Lesson |
 |---|---|---|
-| Re-open a failure's **crossing entries** too | 0.798 (vs 0.854) | Re-asking about validated answers broke 48 while fixing 66; round 2 was net negative |
-| Show repair the **board so far** (grid with working answers filled in) | 0.808 | Strictly more information, much less *pointed* — the per-entry pattern line it replaced carried the gain |
-| **Worked example** in the solver prompt | pre-repair unchanged at 0.772 | The model didn't need the task explained; capability was the ceiling |
+| Re-open a failure's crossing entries too | 0.798 vs 0.854 | Re-asking about validated answers broke 48 fixing 66 |
+| Show repair the whole board so far | 0.808 | More context ≠ more constraint; the pointed hint carried the gain |
+| Worked example in the prompt | pre-repair unchanged | The model didn't need the task explained |
 
-A pattern emerged: **instructions and extra context kept measuring flat-to-negative; only
-mechanisms moved the number.** The reverts are ordinary commits — the history is the lab
-notebook.
+A fourth idea — constraint-first solving where the model may only *choose* from dictionary
+candidates — was killed for **zero API dollars** by a measurement script: the dictionary covers
+only 82.4% of true answers (no `SCUBA`, no `GUINEAPIG`, no plurals), and at real repair states a
+top-15 candidate list contains the right answer 16% of the time. The pattern across all four:
+**instructions and extra context measured flat; only mechanisms moved the number.**
 
-Along the way the measurement caught a real bug: the crossing-letter hint was built from a cell
-map the failing entry itself had voted on, so `BAT` (wrong) crossing `COW` (right) produced the
-hint `_ A T` — **echoing the wrong answer back as established fact** while hiding the crosser's
-`C`. The fix (patterns come only from entries that *passed* validation) outlived the experiment
-that exposed it.
+## Eval 3 · The number that wouldn't move — the biggest jump (0.87 → 0.94)
 
-## 5 · The noise band that changed the rules
+Across six prompt and structure configurations, pre-repair exact-match never left ~0.775. That
+frozen number was the diagnosis: initial solve quality was a **capability ceiling** no
+scaffolding touched. The one-flag experiment it justified:
 
-Re-running the *identical* configuration produced 0.854, then 0.876. From then on, **no change
-was judged on a single sweep**: two runs per configuration, compared on means, wins declared only
-beyond the ±0.02 band. This immediately reclassified one earlier "improvement" as noise — and
-later stopped a promising-looking lexicon result from being oversold.
+| model | mean of 2 sweeps | solved |
+|---|---:|---:|
+| gpt-5.4-mini | 0.867 | 5–6 /40 |
+| **gpt-5.4** | **0.939** | **13–16 /40** |
 
-## 6 · The rebuild that was killed for zero dollars
++0.072 — 3.5× the noise band, the first change to clear the protocol. The scaffolding
+transferred: on the stronger model, repair's value shifted from salvaging entries to *finishing
+puzzles*. Token counts per sweep were nearly identical, making the cost trade purely the
+per-token price gap — recorded in every report since.
 
-The tempting next architecture: constraint-first solving — the model only ever *chooses* from
-dictionary candidates filtered by length and crossing letters, making wrong-length and non-word
-answers impossible by construction (the Dr.Fill shape). Before building it, a measurement script
-(`scripts/check_lexicon.py`) asked two questions:
+## Eval 4 · Candidate pools × model size — one clean 2×2
 
-- **Can the dictionary even express the answers?** No — web2 covers **82.4%** of ground-truth
-  answers. It has no plurals (`CLAMS`), no modern vocabulary (`SNOWBOARDING`, `SCUBA`), no
-  loanwords (`TACO`, `AIOLI`), no multi-word fills (`GUINEAPIG`), no abbreviations (`DNA`). A
-  hard constraint caps accuracy below the existing baseline.
-- **Would candidate lists help at real repair states?** Barely — the median pattern-filtered list
-  held **1,394 words**, and a top-15 sample contained the true answer **16%** of the time.
-  Mostly-wrong lists are distractors, not hints.
+The last remaining failure mode was two plausible answers fighting over a shared cell. The final
+architecture attacks it by splitting repair into roles: the **model proposes** up to 10
+candidates per failing slot (generation is its strength), the **machine filters** — deleting
+wrong lengths, previously invalidated answers, and contradictions of validated crossers — and
+**commits what is certain** without a call (a single survivor, or the unique pair that agrees at
+the shared cell). Only genuinely contested slots cost an arbitration call. Two earlier failures
+shaped it: candidates come from the model (the dictionary couldn't express the answers), and
+exclusion is mechanical (asking the model not to repeat rejected answers was ignored 28–37 times
+per sweep; a deleted candidate cannot be chosen).
 
-The rebuild was never built. What shipped instead was what the data supported: an **advisory**
-note when a failed answer isn't a dictionary word (the `OREGA`/`JALAPEO` class — the model had
-learned to truncate to the *correct* length, defeating the length check), and the complete
-candidate list only when the pattern narrows it to ≤40 words. Two-sweep verdict: **0.867 mean vs
-0.867 baseline — within noise on the headline**, kept anyway because every mechanism metric
-improved at zero marginal cost: invented non-words 30/40 → 27/22 per run, repair fixed:broken
-2.8:1 → 4.6:1, and 86% of offered candidates adopted.
+Judged as one clean eval — both models × both architectures, two sweeps per cell, the decision
+rule registered before the small-model results were read:
 
-## 7 · The number that refused to move
+| | plain repair | candidate pools | |
+|---|---:|---:|---|
+| gpt-5.4-mini | 0.867 | **0.916** (solved 0 → 8–12) | **+0.049 — 2.4× the band** |
+| gpt-5.4 | 0.939 | 0.947 (solved 16–17) | +0.008 — within noise |
 
-Across six prompt and structure configurations, **pre-repair exact-match never left ~0.775**:
+The finding the matrix was built to expose: **structure substitutes for capability.** On the
+weak model the architecture repairs +0.14 with a fixed:broken ratio of **116:5**, closing most
+of the gap to the strong model at small-model prices. On the strong model it is a within-noise
+nudge. Neither cell alone tells the story; the pair does.
 
-```
-baseline A            0.772
-baseline B            0.778
-+ worked example      0.772
-+ filled grid         0.772
-lexicon run 1         0.784
-lexicon run 2         0.775
-```
-
-Initial solve quality was a pure function of the model — a capability ceiling no scaffolding
-touched. That diagnosis made the next experiment obvious and cheap (`--model` is a flag):
-
-| model | sweeps | mean | solved | pre-repair |
-|---|---|---:|---:|---:|
-| gpt-5.4-mini | 0.867 · 0.867 | 0.867 | 5–6 /40 | ~0.775 |
-| **gpt-5.4** | 0.942 · 0.936 | **0.939** | **13–16 /40** | **~0.90** |
-
-+0.072 — 3.5× the noise band, the only change in the project to clear the protocol. And the
-scaffolding transfers: on the stronger model the repair loop's value shifts from salvaging
-entries to **finishing puzzles** (3–6 solved pre-repair → 13–16 after), at fewer repair calls.
-Token counts per sweep are nearly identical (~130k in / ~16k out), so the cost delta is purely
-the per-token price gap — recorded in every report so the trade is explicit.
-
-## 8 · What I'd do next
-
-In order of expected value per unit effort:
-
-1. **Arbitrate crossing conflicts.** Half the remaining errors are two plausible answers fighting
-   over a cell. A targeted "here are both candidates and both clues — which letter is right?"
-   call attacks the dominant surviving mode.
-2. **A crossword-specific word list** as a second lexicon tier (`Lexicon(extra_words=...)`), which
-   the coverage gate showed is the binding constraint — closing the 17.6% gap would make candidate
-   lists trustworthy enough to widen.
-3. **Screen cheap, confirm expensive.** Use `gpt-5.4-nano` sweeps for iteration and the two-run
-   full-model protocol only for candidate changes — the harness already supports it.
-4. **Eval in CI.** A `--limit` sweep on a pinned seed corpus as a regression gate, so a prompt
-   edit that reintroduces truncation is caught by the pipeline, not by a person reading reports.
-5. **A second corpus source.** All 40 puzzles come from one generator (all 15×15, one clue
-   style). The eval's slices (theme × difficulty) are honest, but generalization claims need
-   grids this generator didn't make.
+Two lessons came with it. A noise band calibrated on one model nearly mis-judged another —
+gpt-5.4's runs vary by ~0.006, not mini's 0.022 — so bands are per-model now. And the first
+implementation had a bug the tests caught before it shipped: banning every failed answer would
+have banned the *correct* side of every crossing conflict forever. A conflict condemns the pair,
+not either word.
 
 ---
 
-*Every number above is reproducible from the committed harness: `uv run python
-scripts/run_eval.py` writes the same report format these tables quote, and
+## What I'd do next
+
+1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
+   the measured reason candidate filtering can't be trusted harder than it is.
+2. **Eval in CI** — a pinned `--limit` sweep as a regression gate, so a prompt edit that
+   reintroduces truncation is caught by the pipeline, not by a person reading reports.
+3. **A second corpus source** — all 40 puzzles come from one generator (all 15×15, one clue
+   style); generalization claims need grids it didn't make.
+
+*Every number above is reproducible: `uv run python scripts/run_eval.py` writes the same report
+format these tables quote (`--model gpt-5.4-mini` for the budget column), and
 `scripts/check_lexicon.py` regenerates the coverage figures.*

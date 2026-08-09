@@ -9,31 +9,43 @@ back for bounded repair; only the scorer sees ground truth.
 flowchart LR
     S([puzzle_id]) --> solve
     solve -- predictions --> validate
-    validate -- "invalid + reasons (≤2 rounds)" --> repair
-    repair -- revised entries only --> validate
+    validate -- "invalid (≤2 rounds)" --> propose
+    propose -- "machine-committed" --> validate
+    propose -- contested --> arbitrate
+    arbitrate --> validate
     validate -- clean, or cap hit --> score
     score --> R([report])
     solve:::llm
-    repair:::llm
+    propose:::llm
+    arbitrate:::llm
     classDef llm stroke:#2f52e0,stroke-width:2px
 ```
 
-Blue nodes are LLM calls — at most 3 per puzzle. `validate` checks charset, length, and crossing
-agreement only, which is what makes the repair loop legal inside an eval: no ground truth ever
-flows back into solving.
+Blue nodes are LLM calls — at most 5 per puzzle. `propose` returns up to 10 candidates per
+failing slot; a mechanical filter deletes what is provably wrong (wrong length, previously
+invalidated, contradicting a validated crosser) and commits certain cases without a call; only
+contested slots reach `arbitrate`. `validate` checks charset, length, and crossing agreement
+only, which is what makes the repair loop legal inside an eval: no ground truth ever flows back
+into solving.
 
 ## Results
 
-40 puzzles / 781 entries, two full sweeps per configuration (run-to-run noise on identical
-config measured at ±0.02, so single runs are never trusted):
+40 puzzles / 781 entries, **two full sweeps per cell** (run-to-run noise on identical config was
+measured first, so single runs are never trusted). Exact-match means, with fully-solved counts:
 
-| model | exact-match (mean of 2) | puzzles fully solved | tokens per sweep |
-|---|---:|---:|---:|
-| gpt-5.4-mini | 0.867 | 5–6 / 40 | ~135k in / 17k out |
-| **gpt-5.4** (default) | **0.939** | **13–16 / 40** | ~130k in / 16k out |
+| | plain repair | candidate pools |
+|---|---:|---:|
+| gpt-5.4-mini | 0.867 · solved 5–6/40 | **0.916** · solved 8–12/40 |
+| **gpt-5.4** (default) | 0.939 · solved 13–16/40 | **0.947** · solved 16–17/40 |
 
-The full experiment history — including three ideas that measured worse and were reverted, and
-the architecture that was killed by a coverage measurement before any API spend — is in
+The matrix is the finding: **structure substitutes for capability.** On the small model the
+candidate-pool architecture repairs +0.14 with a fixed:broken ratio of 116:5, recovering most of
+the strong model's quality at small-model prices; on the strong model it is a within-noise
+nudge. The default is gpt-5.4 + candidate pools; `--model gpt-5.4-mini` runs the budget
+configuration.
+
+The full experiment history — including three ideas that measured flat and were reverted, and an
+architecture killed by a coverage measurement before any API spend — is in
 **[docs/JOURNEY.md](docs/JOURNEY.md)**.
 
 ## Quickstart
@@ -96,7 +108,8 @@ src/agent/
   puzzle.py          parsing, coordinate recovery, masked-grid + prompt rendering
   solve.py           solve + repair prompts, structured output, model default
   validate.py        charset/length/crossing checks; crossing-letter patterns
-  lexicon.py         234k-word dictionary; advisory candidates + non-word notes
+  candidates.py      candidate pools: mechanical filter, ranking, certain commits
+  lexicon.py         234k-word dictionary; soft ranking signal + non-word counters
   graph.py           the LangGraph state machine wiring it together
   score.py           exact-match scoring vs gold answers
   failures.py        deterministic failure classification
