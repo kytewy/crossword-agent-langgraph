@@ -1,61 +1,115 @@
-# New LangGraph Project
+# Crossword-Solving Agent
 
-[![CI](https://github.com/langchain-ai/new-langgraph-project/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/langchain-ai/new-langgraph-project/actions/workflows/unit-tests.yml)
-[![Integration Tests](https://github.com/langchain-ai/new-langgraph-project/actions/workflows/integration-tests.yml/badge.svg)](https://github.com/langchain-ai/new-langgraph-project/actions/workflows/integration-tests.yml)
+A LangGraph agent that solves 15×15 crossword puzzles, paired with the evaluation harness that
+governed every design decision in its history. One model call solves the whole puzzle from a
+masked grid; a validator checks the grid's own rules (never the answer key); failing entries go
+back for bounded repair; only the scorer sees ground truth.
 
-This template demonstrates a simple application implemented using [LangGraph](https://github.com/langchain-ai/langgraph), designed for showing how to get started with [LangGraph Server](https://langchain-ai.github.io/langgraph/concepts/langgraph_server/#langgraph-server) and using [LangGraph Studio](https://langchain-ai.github.io/langgraph/concepts/langgraph_studio/), a visual debugging IDE.
+```mermaid
+flowchart LR
+    S([puzzle_id]) --> solve
+    solve -- predictions --> validate
+    validate -- "invalid + reasons (≤2 rounds)" --> repair
+    repair -- revised entries only --> validate
+    validate -- clean, or cap hit --> score
+    score --> R([report])
+    solve:::llm
+    repair:::llm
+    classDef llm stroke:#2f52e0,stroke-width:2px
+```
 
-<div align="center">
-  <img src="./static/studio_ui.png" alt="Graph view in LangGraph studio UI" width="75%" />
-</div>
+Blue nodes are LLM calls — at most 3 per puzzle. `validate` checks charset, length, and crossing
+agreement only, which is what makes the repair loop legal inside an eval: no ground truth ever
+flows back into solving.
 
-The core logic defined in `src/agent/graph.py`, showcases an single-step application that responds with a fixed string and the configuration provided.
+## Results
 
-You can extend this graph to orchestrate more complex agentic workflows that can be visualized and debugged in LangGraph Studio.
+40 puzzles / 781 entries, two full sweeps per configuration (run-to-run noise on identical
+config measured at ±0.02, so single runs are never trusted):
 
-## Getting Started
+| model | exact-match (mean of 2) | puzzles fully solved | tokens per sweep |
+|---|---:|---:|---:|
+| gpt-5.4-mini | 0.867 | 5–6 / 40 | ~135k in / 17k out |
+| **gpt-5.4** (default) | **0.939** | **13–16 / 40** | ~130k in / 16k out |
 
-1. Install dependencies, along with the [LangGraph CLI](https://langchain-ai.github.io/langgraph/concepts/langgraph_cli/), which will be used to run the server.
+The full experiment history — including three ideas that measured worse and were reverted, and
+the architecture that was killed by a coverage measurement before any API spend — is in
+**[docs/JOURNEY.md](docs/JOURNEY.md)**.
+
+## Quickstart
+
+Requires Python ≥ 3.11 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-cd path/to/your/app
-pip install -e . "langgraph-cli[inmem]"
+uv sync
+cp .env.example .env        # then fill in OPENAI_API_KEY (required)
 ```
 
-2. (Optional) Customize the code and project as needed. Create a `.env` file if you need to use secrets.
+Run the evaluation:
 
 ```bash
-cp .env.example .env
+uv run python scripts/run_eval.py --limit 3     # smoke test, ~9 API calls
+uv run python scripts/run_eval.py               # full 40-puzzle sweep
 ```
 
-If you want to enable LangSmith tracing, add your LangSmith API key to the `.env` file.
+Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables), `results.json`
+(per-entry detail), and `failures.json` (classified wrong answers). Useful flags: `--model`,
+`--difficulty easy|medium|hard`, `--theme`, `--concurrency`, `--no-reflect`.
 
-```text
-# .env
-LANGSMITH_API_KEY=lsv2...
+Run the agent interactively in LangGraph Studio:
+
+```bash
+uv run langgraph dev
+# open the printed Studio URL, then invoke with: {"puzzle_id": "easy__animals__000"}
 ```
 
-3. Start the LangGraph Server.
+Offline unit tests (no API key needed) and lint:
 
-```shell
-langgraph dev
+```bash
+uv run pytest
+uv run ruff check .
 ```
 
-For more information on getting started with LangGraph Server, [see here](https://langchain-ai.github.io/langgraph/tutorials/langgraph-platform/local-server/).
+## Evaluation methodology
 
-## How to customize
+- **Primary metrics** — per-entry exact match against gold answers (normalized to bare A–Z, since
+  the corpus stores `GUINEA PIG` as `GUINEAPIG`), and full-puzzle solve rate (every entry correct;
+  one wrong crossing letter fails the board).
+- **Failure taxonomy** — every wrong answer is classified deterministically into exactly one of:
+  `wrong_length`, `crossing_conflict`, `undetectable` (plausible, fits, still wrong), or
+  `missing`. Counts are code, not model judgment, so they are exact and diffable across runs.
+- **Repair attribution** — every report shows pre-repair vs post-repair exact-match, per-round
+  gain, and `fixed` vs `broken` counts, so the loop is credited only for what it net-improves.
+- **Noise protocol** — identical configs scored 0.854 and 0.876 in back-to-back sweeps. Every
+  change therefore runs twice and is judged on the mean against a ±0.02 band; three changes that
+  looked plausible were rejected this way.
+- **Leak guards, enforced by tests** — the corpus ships grids pre-solved, so the solver receives
+  a masked grid (a test asserts no letters in it); validation never reads answers (a test asserts
+  ground truth validates clean on all 40 puzzles); the post-sweep LLM analyst runs strictly after
+  scoring and its output never reaches the solver.
 
-1. **Define runtime context**: Modify the `Context` class in the `graph.py` file to expose the arguments you want to configure per assistant. For example, in a chatbot application you may want to define a dynamic system prompt or LLM to use. For more information on runtime context in LangGraph, [see here](https://langchain-ai.github.io/langgraph/agents/context/?h=context#static-runtime-context).
+## Project layout
 
-2. **Extend the graph**: The core logic of the application is defined in [graph.py](./src/agent/graph.py). You can modify this file to add new nodes, edges, or change the flow of information.
+```
+data/raw/            40 puzzle JSONs (15×15; 9 themes × 3 difficulties; gold answers)
+src/agent/
+  puzzle.py          parsing, coordinate recovery, masked-grid + prompt rendering
+  solve.py           solve + repair prompts, structured output, model default
+  validate.py        charset/length/crossing checks; crossing-letter patterns
+  lexicon.py         234k-word dictionary; advisory candidates + non-word notes
+  graph.py           the LangGraph state machine wiring it together
+  score.py           exact-match scoring vs gold answers
+  failures.py        deterministic failure classification
+  report.py          aggregation + report.md rendering
+  reflect.py         post-sweep LLM analyst (post-hoc only)
+  tracing.py         LangSmith slice tags (theme/difficulty/model)
+scripts/
+  run_eval.py        the sweep runner
+  check_lexicon.py   lexicon coverage gate (the tool that killed a rebuild)
+tests/unit_tests/    143 offline tests — no API key required
+docs/JOURNEY.md      the experiment log: what was tried, measured, kept, reverted
+```
 
-## Development
+## License
 
-While iterating on your graph in LangGraph Studio, you can edit past state and rerun your app from previous states to debug specific nodes. Local changes will be automatically applied via hot reload.
-
-Follow-up requests extend the same thread. You can create an entirely new thread, clearing previous history, using the `+` button in the top right.
-
-For more advanced features and examples, refer to the [LangGraph documentation](https://langchain-ai.github.io/langgraph/). These resources can help you adapt this template for your specific use case and build more sophisticated conversational agents.
-
-LangGraph Studio also integrates with [LangSmith](https://smith.langchain.com/) for more in-depth tracing and collaboration with teammates, allowing you to analyze and optimize your chatbot's performance.
-
+MIT

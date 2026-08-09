@@ -1,0 +1,168 @@
+"""Aggregate per-puzzle scores and render the eval report.
+
+Sits between the graph's per-puzzle output and `report.md`: `aggregate` rolls
+scores into overall and per-slice summaries plus the per-round gain curve, and
+`render_report` turns those into the markdown the runner writes. Pure functions
+over dicts -- no I/O, no model calls -- so the whole reporting surface is unit
+testable without a sweep.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from datetime import UTC, datetime
+from typing import Any, Dict, List
+
+from agent.failures import cross_tab, render_table
+
+
+def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Roll per-puzzle scores into overall and per-slice summaries."""
+
+    def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+        entries = sum(r["total"] for r in rows)
+        correct = sum(r["correct"] for r in rows)
+        pre_correct = sum(r.get("pre_repair_correct", r["correct"]) for r in rows)
+        solved = sum(1 for r in rows if r["solved"])
+        return {
+            "puzzles": len(rows),
+            "entries": entries,
+            "correct": correct,
+            "exact_match": (correct / entries) if entries else 0.0,
+            "pre_repair_correct": pre_correct,
+            "pre_repair_exact_match": (pre_correct / entries) if entries else 0.0,
+            "solved": solved,
+            "pre_repair_solved": sum(1 for r in rows if r.get("pre_repair_solved")),
+            "solve_rate": (solved / len(rows)) if rows else 0.0,
+            "repair_calls": sum(r.get("repair_rounds", 0) for r in rows),
+            "repair_fixed": sum(r.get("repair_fixed", 0) for r in rows),
+            "repair_broken": sum(r.get("repair_broken", 0) for r in rows),
+            "nonword_wrong": sum(r.get("nonword_wrong", 0) for r in rows),
+            "candidate_lists_shown": sum(r.get("candidate_lists_shown", 0) for r in rows),
+            "answer_from_list": sum(r.get("answer_from_list", 0) for r in rows),
+        }
+
+    by: Dict[str, Dict[str, Any]] = {}
+    for dimension in ("difficulty", "theme"):
+        buckets: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        for row in scores:
+            buckets[row.get(dimension, "unknown")].append(row)
+        by[dimension] = {k: summarize(v) for k, v in sorted(buckets.items())}
+
+    # Entry-weighted exact-match after each round. A puzzle that converged early
+    # carries its final value forward, so the curve compares like with like.
+    max_rounds = max((len(r.get("round_scores") or []) for r in scores), default=0)
+    curve: List[float] = []
+    for i in range(max_rounds):
+        correct = entries = 0.0
+        for row in scores:
+            rs = row.get("round_scores") or []
+            if not rs:
+                continue
+            correct += rs[min(i, len(rs) - 1)] * row["total"]
+            entries += row["total"]
+        curve.append(correct / entries if entries else 0.0)
+
+    return {"overall": summarize(scores), "by": by, "round_curve": curve}
+
+
+def render_round_gain(agg: Dict[str, Any]) -> str:
+    """Show entry-weighted exact-match after each round.
+
+    Attributing gain per round is what decides whether the round cap is set
+    right -- if the last round is still earning its calls, the cap is cutting
+    work short; if it is negative, it is destroying value.
+    """
+    rounds = agg.get("round_curve") or []
+    if len(rounds) < 2:
+        return ""
+    lines = ["per-round exact-match:", "", "```"]
+    prev = rounds[0]
+    lines.append(f"after solve    : {rounds[0]:.3f}")
+    for i, value in enumerate(rounds[1:], start=1):
+        lines.append(f"after repair {i}: {value:.3f}   ({value - prev:+.3f})")
+        prev = value
+    lines.append("```")
+    return "\n".join(lines)
+
+
+def render_report(
+    agg: Dict[str, Any],
+    model: str,
+    errors: int,
+    failures: List[Dict[str, Any]],
+    findings: str = "",
+    usage: Dict[str, Dict[str, int]] | None = None,
+) -> str:
+    """Render the markdown summary."""
+    o = agg["overall"]
+    gain = o["exact_match"] - o["pre_repair_exact_match"]
+    lines = [
+        "# Crossword eval",
+        "",
+        f"- model: `{model}`",
+        f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
+        f"- repair calls: {o['repair_calls']} (on top of {o['puzzles']} solve calls)",
+        *[
+            f"- tokens ({m}): {u['input_tokens']:,} in / {u['output_tokens']:,} out"
+            for m, u in (usage or {}).items()
+        ],
+        "",
+        f"**overall exact-match: {o['exact_match']:.3f}** "
+        f"({o['correct']}/{o['entries']} entries)",
+        "",
+        f"**full-puzzle solved: {o['solve_rate']:.3f}** "
+        f"({o['solved']}/{o['puzzles']} puzzles)",
+        "",
+        "## repair gain",
+        "",
+        "```",
+        f"exact-match  pre-repair : {o['pre_repair_exact_match']:.3f}",
+        f"exact-match  post-repair: {o['exact_match']:.3f}",
+        f"             gain       : {gain:+.3f}",
+        f"solved       pre-repair : {o['pre_repair_solved']}/{o['puzzles']}",
+        f"solved       post-repair: {o['solved']}/{o['puzzles']}",
+        "",
+        f"entries      fixed      : {o['repair_fixed']}",
+        f"             broken     : {o['repair_broken']}",
+        f"             net        : {o['repair_fixed'] - o['repair_broken']:+d}",
+        "```",
+        "",
+        render_round_gain(agg),
+        "",
+        "## lexicon",
+        "",
+        "```",
+        f"non-word wrong answers  : {o['nonword_wrong']}",
+        f"candidate lists shown   : {o['candidate_lists_shown']}",
+        f"final answer from list  : {o['answer_from_list']}",
+        "```",
+        "",
+        "## failure modes (post-repair)",
+        "",
+        render_table(failures),
+        "",
+        "### by difficulty",
+        "",
+        cross_tab(failures, "difficulty"),
+        "",
+    ]
+    if findings:
+        lines += ["## findings", "", findings, ""]
+    if errors:
+        lines += [f"> {errors} puzzle(s) errored and are counted as 0.", ""]
+
+    for dimension in ("difficulty", "theme"):
+        lines += [
+            f"## by {dimension}",
+            "",
+            f"| {dimension} | puzzles | exact-match | solved |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for name, s in agg["by"][dimension].items():
+            lines.append(
+                f"| {name} | {s['puzzles']} | {s['exact_match']:.3f} "
+                f"| {s['solved']}/{s['puzzles']} |"
+            )
+        lines.append("")
+    return "\n".join(lines)

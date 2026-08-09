@@ -1,9 +1,9 @@
 [project]
 name = "agent"
-version = "0.0.1"
-description = "Starter template for making a new agent LangGraph."
+version = "0.1.0"
+description = "Crossword-solving LangGraph agent with a measurement-first evaluation harness."
 authors = [
-    { name = "William Fu-Hinthorn", email = "13333726+hinthornw@users.noreply.github.com" },
+    { name = "Wyatt Kyte", email = "wyattkyte@hotmail.com" },
 ]
 readme = "README.md"
 license = { text = "MIT" }

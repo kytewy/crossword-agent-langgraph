@@ -21,7 +21,7 @@ Cell = Tuple[int, int]
 
 
 @dataclass(frozen=True)
-class Invalid:
+class Violation:
     """One answer that cannot be placed, and why."""
 
     key: str
@@ -34,7 +34,7 @@ class Invalid:
 class ValidationResult:
     """Outcome of validating a full set of predictions."""
 
-    invalid: List[Invalid] = field(default_factory=list)
+    invalid: List[Violation] = field(default_factory=list)
     confirmed: Dict[Cell, str] = field(default_factory=dict)
 
     @property
@@ -102,12 +102,12 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
         answer = normalize(raw or "")
         if not answer:
             result.invalid.append(
-                Invalid(entry.key, "no answer given", raw or "", entry.length)
+                Violation(entry.key, "no answer given", raw or "", entry.length)
             )
             continue
         if len(answer) != entry.length:
             result.invalid.append(
-                Invalid(
+                Violation(
                     entry.key,
                     f"you gave {answer}, which is {len(answer)} letters. "
                     f"Need exactly {entry.length}",
@@ -140,7 +140,7 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
         if clashes:
             spots = ", ".join(f"r{r},c{c}" for r, c in clashes)
             result.invalid.append(
-                Invalid(
+                Violation(
                     entry.key,
                     f"you gave {answer}, which disagrees with a crossing answer at {spots}",
                     answer,

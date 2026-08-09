@@ -10,7 +10,7 @@ from agent.puzzle import parse_puzzle
 # shadows the submodule of the same name -- import it explicitly to patch it.
 graph_module = importlib.import_module("agent.graph")
 from agent.solve import Answer, Solution, build_repair_messages  # noqa: E402
-from agent.validate import Invalid, validate  # noqa: E402
+from agent.validate import Violation, validate  # noqa: E402
 
 pytestmark = pytest.mark.anyio
 
@@ -127,7 +127,7 @@ def test_repair_message_names_the_violation_and_pattern():
 
 def test_repair_message_includes_known_crossing_letters():
     puzzle = parse_puzzle(TINY)
-    invalid = [Invalid("A1", "you gave CATS, which is 4 letters. Need exactly 3", "CATS", 3)]
+    invalid = [Violation("A1", "you gave CATS, which is 4 letters. Need exactly 3", "CATS", 3)]
     body = build_repair_messages(puzzle, invalid, {(0, 0): "C"})[-1]["content"]
     assert "known letters from crossings: C _ _" in body
 

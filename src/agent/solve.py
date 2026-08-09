@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from agent.lexicon import get_lexicon
 from agent.puzzle import Puzzle, render_prompt
-from agent.validate import Invalid, cells_for
+from agent.validate import Violation, cells_for
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
 # 0.867, solved 13-16/40 vs 5-6/40. Pre-repair accuracy had been frozen at
@@ -99,7 +99,7 @@ def _entry_pattern(entry: Any, letters: Mapping[Tuple[int, int], str]) -> str:
 
 def candidate_offers(
     puzzle: Puzzle,
-    invalid: Sequence[Invalid],
+    invalid: Sequence[Violation],
     letters: Mapping[Tuple[int, int], str],
 ) -> Dict[str, List[str]]:
     """Return the full candidate list per failing entry, where small enough.
@@ -123,7 +123,7 @@ def candidate_offers(
 
 def build_repair_messages(
     puzzle: Puzzle,
-    invalid: Sequence[Invalid],
+    invalid: Sequence[Violation],
     letters: Mapping[Tuple[int, int], str],
 ) -> List[Dict[str, str]]:
     """Build a focused retry message naming each violation.
@@ -189,7 +189,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 
 async def repair_puzzle(
     puzzle: Puzzle,
-    invalid: Sequence[Invalid],
+    invalid: Sequence[Violation],
     letters: Mapping[Tuple[int, int], str],
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, str]:
