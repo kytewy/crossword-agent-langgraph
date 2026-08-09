@@ -38,8 +38,14 @@ def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
             "repair_fixed": sum(r.get("repair_fixed", 0) for r in rows),
             "repair_broken": sum(r.get("repair_broken", 0) for r in rows),
             "nonword_wrong": sum(r.get("nonword_wrong", 0) for r in rows),
-            "candidate_lists_shown": sum(r.get("candidate_lists_shown", 0) for r in rows),
-            "answer_from_list": sum(r.get("answer_from_list", 0) for r in rows),
+            "candidates_generated": sum(r.get("candidates_generated", 0) for r in rows),
+            "deleted_length": sum(r.get("deleted_length", 0) for r in rows),
+            "deleted_tried": sum(r.get("deleted_tried", 0) for r in rows),
+            "deleted_pattern": sum(r.get("deleted_pattern", 0) for r in rows),
+            "committed_mechanical": sum(r.get("committed_mechanical", 0) for r in rows),
+            "committed_arbitrated": sum(r.get("committed_arbitrated", 0) for r in rows),
+            "outside_pool_answers": sum(r.get("outside_pool_answers", 0) for r in rows),
+            "arbitration_calls": sum(r.get("arbitration_calls", 0) for r in rows),
         }
 
     by: Dict[str, Dict[str, Any]] = {}
@@ -102,7 +108,8 @@ def render_report(
         "",
         f"- model: `{model}`",
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
-        f"- repair calls: {o['repair_calls']} (on top of {o['puzzles']} solve calls)",
+        f"- repair calls: {o['repair_calls']} propose + {o['arbitration_calls']} arbitrate "
+        f"(on top of {o['puzzles']} solve calls)",
         *[
             f"- tokens ({m}): {u['input_tokens']:,} in / {u['output_tokens']:,} out"
             for m, u in (usage or {}).items()
@@ -130,12 +137,17 @@ def render_report(
         "",
         render_round_gain(agg),
         "",
-        "## lexicon",
+        "## candidate pools",
         "",
         "```",
+        f"candidates generated    : {o['candidates_generated']}",
+        f"deleted: wrong length   : {o['deleted_length']}",
+        f"deleted: already tried  : {o['deleted_tried']}",
+        f"deleted: pattern clash  : {o['deleted_pattern']}",
+        f"committed mechanically  : {o['committed_mechanical']}",
+        f"committed by arbitration: {o['committed_arbitrated']} "
+        f"({o['arbitration_calls']} calls, {o['outside_pool_answers']} outside pool)",
         f"non-word wrong answers  : {o['nonword_wrong']}",
-        f"candidate lists shown   : {o['candidate_lists_shown']}",
-        f"final answer from list  : {o['answer_from_list']}",
         "```",
         "",
         "## failure modes (post-repair)",

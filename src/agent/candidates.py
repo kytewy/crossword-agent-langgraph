@@ -1,0 +1,178 @@
+"""Candidate pools for repair: filter mechanically, commit what is certain.
+
+The model proposes candidates wide (its strength: coverage); this module
+narrows them exactly (the machine's strength: rules). Two design points carry
+the history of the project:
+
+- Exclusion of already-invalidated answers is MECHANICAL. The earlier
+  rejected-answer memory asked the model not to repeat itself and was ignored
+  28-37 times per sweep; a deleted candidate cannot be chosen.
+- The lexicon RANKS and never vetoes. 17.6% of true answers are absent from
+  web2 (TACO, SCUBA, GUINEAPIG), so an is_word veto would make slots
+  unsolvable; an out-of-dictionary candidate merely ranks last.
+
+Pure functions over dataclasses -- no I/O, no model calls -- so every rule
+here is unit-testable offline.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Dict, Iterable, List, Mapping, Set, Tuple
+
+from agent.lexicon import Lexicon
+from agent.puzzle import Entry, Puzzle
+from agent.score import normalize
+from agent.validate import Cell, cells_for
+
+CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2}
+
+KEPT = "kept"
+DELETED_LENGTH = "deleted_length"
+DELETED_TRIED = "deleted_tried"
+DELETED_PATTERN = "deleted_pattern"
+
+
+@dataclass
+class Candidate:
+    """One proposed answer for a slot, with its filter verdict."""
+
+    answer: str
+    confidence: str
+    in_lexicon: bool = False
+    frequency: float = 0.0
+    status: str = KEPT
+    reason: str = ""
+
+
+@dataclass
+class Pool:
+    """All candidates proposed for one slot, viable and rejected alike."""
+
+    key: str
+    candidates: List[Candidate] = field(default_factory=list)
+
+    @property
+    def viable(self) -> List[Candidate]:
+        """Return the surviving candidates, best-ranked first."""
+        return [c for c in self.candidates if c.status == KEPT]
+
+
+def filter_pool(
+    entry: Entry,
+    proposals: Iterable[Tuple[str, str]],
+    tried: Iterable[str],
+    letters: Mapping[Cell, str],
+    lexicon: Lexicon,
+) -> Pool:
+    """Filter and rank one slot's proposals.
+
+    Hard deletions -- wrong length, previously invalidated, contradicting a
+    letter asserted by a validated crosser -- are certain rules, so they are
+    applied by code. Everything else is kept and ranked: confidence first, then
+    in-lexicon before out, then word frequency. Deleted candidates stay in the
+    pool with reasons, for the trace and for arbitration context.
+    """
+    tried_set: Set[str] = {normalize(t) for t in tried}
+    seen: Set[str] = set()
+    pool = Pool(key=entry.key)
+
+    pinned = {
+        i: letters[cell]
+        for i, cell in enumerate(cells_for(entry))
+        if cell in letters
+    }
+
+    for raw, confidence in proposals:
+        answer = normalize(raw)
+        if not answer or answer in seen:
+            continue
+        seen.add(answer)
+        cand = Candidate(
+            answer=answer,
+            confidence=confidence if confidence in CONFIDENCE_ORDER else "low",
+            in_lexicon=lexicon.is_word(answer),
+            frequency=lexicon.frequency(answer),
+        )
+        # Tried before length: banned answers are wrong-length by construction
+        # (only provably-wrong answers are banned), and "already invalidated"
+        # is the more specific verdict for the trace.
+        if answer in tried_set:
+            cand.status, cand.reason = DELETED_TRIED, "already invalidated in an earlier round"
+        elif len(answer) != entry.length:
+            cand.status, cand.reason = DELETED_LENGTH, f"{len(answer)} letters, need {entry.length}"
+        else:
+            clash = next(
+                (i for i, ch in pinned.items() if answer[i] != ch), None
+            )
+            if clash is not None:
+                cand.status = DELETED_PATTERN
+                cand.reason = f"position {clash} must be {pinned[clash]}"
+        pool.candidates.append(cand)
+
+    pool.candidates.sort(
+        key=lambda c: (
+            c.status != KEPT,
+            CONFIDENCE_ORDER.get(c.confidence, 2),
+            not c.in_lexicon,
+            -c.frequency,
+        )
+    )
+    return pool
+
+
+def _agrees(a_entry: Entry, a_answer: str, b_entry: Entry, b_answer: str) -> bool:
+    """Report whether two answers agree at every cell they share."""
+    a_cells = {cell: a_answer[i] for i, cell in enumerate(cells_for(a_entry))}
+    for i, cell in enumerate(cells_for(b_entry)):
+        if cell in a_cells and a_cells[cell] != b_answer[i]:
+            return False
+    return True
+
+
+def mechanical_commits(
+    puzzle: Puzzle,
+    pools: Mapping[str, Pool],
+) -> Tuple[Dict[str, str], List[str]]:
+    """Commit what is certain; return `(commits, contested_keys)`.
+
+    Two certain cases:
+    - a slot whose pool has exactly one viable candidate;
+    - two failing slots sharing a cell where exactly ONE cross-pool pairing
+      agrees on every shared cell.
+
+    Anything ambiguous -- zero viable candidates, several viable with no
+    unique agreement -- is contested and goes to arbitration.
+    """
+    commits: Dict[str, str] = {}
+    contested: List[str] = []
+    entries = {k: puzzle.entry(k) for k in pools}
+
+    # Single-survivor slots first: their letters then constrain the pairing.
+    for key, pool in pools.items():
+        if len(pool.viable) == 1:
+            commits[key] = pool.viable[0].answer
+
+    undecided = [k for k in pools if k not in commits]
+    cross = {
+        (a, b)
+        for i, a in enumerate(undecided)
+        for b in undecided[i + 1 :]
+        if entries[a] and entries[b]
+        and set(cells_for(entries[a])) & set(cells_for(entries[b]))
+    }
+
+    for a, b in cross:
+        pairs = [
+            (ca.answer, cb.answer)
+            for ca in pools[a].viable
+            for cb in pools[b].viable
+            if _agrees(entries[a], ca.answer, entries[b], cb.answer)
+        ]
+        if len(pairs) == 1:
+            commits[a], commits[b] = pairs[0]
+
+    for key, pool in pools.items():
+        if key not in commits:
+            contested.append(key)
+    return commits, sorted(contested)

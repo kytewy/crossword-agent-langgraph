@@ -8,13 +8,13 @@ regex territory.
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, List, Literal, Mapping, Sequence, Tuple
+from typing import Dict, List, Literal, Mapping, Sequence, Tuple
 
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
-from agent.lexicon import get_lexicon
-from agent.puzzle import Puzzle, render_prompt
+from agent.candidates import Pool
+from agent.puzzle import Entry, Puzzle, render_prompt
 from agent.validate import Violation, cells_for
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
@@ -65,112 +65,6 @@ def build_messages(puzzle: Puzzle) -> List[Dict[str, str]]:
     ]
 
 
-REPAIR_PROMPT = """Some of your answers broke a rule of the grid.
-
-Fix only the answers listed below. Keep the same rules: UPPERCASE A-Z only, no
-spaces or punctuation, and exactly the stated length. Where known letters from
-crossing answers are shown, your answer must match them in those positions.
-
-Critical: do NOT force your previous answer to fit. Truncating or padding a word
-is always wrong -- JALAPEN is not a word, and PICKLE is not the answer merely
-because PICKLES was one letter too long. Think again about what the clue means
-and name a different word that is naturally the required length. If your first
-answer was a synonym of the right idea but the wrong size, the correct answer is
-usually a different word for that same idea, not a mangled version of yours.
-
-A note that your previous answer is not in the dictionary is a strong sign it
-was invented; the correct answer is almost always a real word or a familiar
-name. Where a list of real words that fit is shown, it contains every common
-word matching the known letters -- but if none of them matches the clue, answer
-with the correct word anyway.
-"""
-
-# Candidates are offered only when the pattern narrows the lexicon to a list
-# this small. Looser patterns match thousands of words, and a 15-word sample of
-# those contains the true answer ~16% of the time (measured by
-# scripts/check_lexicon.py) -- a distractor, not a hint.
-CANDIDATE_LIST_CAP = 40
-
-
-def _entry_pattern(entry: Any, letters: Mapping[Tuple[int, int], str]) -> str:
-    """Render an entry's known crossing letters as `C _ _ E N _ E`."""
-    return " ".join(letters.get(cell, "_") for cell in cells_for(entry))
-
-
-def candidate_offers(
-    puzzle: Puzzle,
-    invalid: Sequence[Violation],
-    letters: Mapping[Tuple[int, int], str],
-) -> Dict[str, List[str]]:
-    """Return the full candidate list per failing entry, where small enough.
-
-    Entries whose pattern still matches more than CANDIDATE_LIST_CAP words are
-    omitted entirely -- an incomplete sample would be presented as if it were
-    the universe of options.
-    """
-    lex = get_lexicon()
-    offers: Dict[str, List[str]] = {}
-    for item in invalid:
-        entry = puzzle.entry(item.key)
-        if entry is None:
-            continue
-        pattern = _entry_pattern(entry, letters)
-        candidates = lex.candidates(entry.length, pattern)
-        if 0 < len(candidates) <= CANDIDATE_LIST_CAP:
-            offers[item.key] = candidates
-    return offers
-
-
-def build_repair_messages(
-    puzzle: Puzzle,
-    invalid: Sequence[Violation],
-    letters: Mapping[Tuple[int, int], str],
-) -> List[Dict[str, str]]:
-    """Build a focused retry message naming each violation.
-
-    Only the failing slots are sent. Restating the constraint concretely is the
-    point -- the baseline errors were near-misses like MARTEN for a 5-letter
-    STOAT. Two lexicon-backed additions, both advisory: a note when the failed
-    answer is not a dictionary word (the OREGA / JALAPEO / CLOVEB class), and
-    the full list of real words fitting the pattern when that list is small.
-    """
-    lex = get_lexicon()
-    offers = candidate_offers(puzzle, invalid, letters)
-
-    blocks = []
-    for item in invalid:
-        entry = puzzle.entry(item.key)
-        if entry is None:
-            continue
-        lines = [f"{item.key} (len {entry.length}): {item.reason}."]
-
-        if item.predicted and item.predicted.isalpha() and not lex.is_word(item.predicted):
-            lines.append(f"    note: {item.predicted} is not in the English dictionary")
-
-        pattern = _entry_pattern(entry, letters)
-        if any(ch != "_" for ch in pattern.split()):
-            lines.append(f"    known letters from crossings: {pattern}")
-
-        if item.key in offers:
-            shown = offers[item.key]
-            lines.append(
-                f"    real words that fit ({len(shown)} total): {', '.join(shown)}"
-            )
-
-        lines += [f"    clue: {clue}" for clue in entry.clues]
-        blocks.append("\n".join(lines))
-
-    return [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": render_prompt(puzzle)},
-        {
-            "role": "user",
-            "content": f"{REPAIR_PROMPT}\nFix these {len(blocks)} answers.\n\n"
-            + "\n\n".join(blocks),
-        },
-    ]
-
-
 def _to_predictions(solution: Solution) -> Dict[str, str]:
     """Convert structured answers into `A1`/`D2` keyed predictions."""
     predictions: Dict[str, str] = {}
@@ -187,19 +81,183 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
     return _to_predictions(solution)  # type: ignore[arg-type]
 
 
-async def repair_puzzle(
+# ---------------------------------------------------------------------------
+# Candidate-pool repair: propose wide (model), filter exactly (machine),
+# arbitrate only what stays contested. See agent/candidates.py for the rules.
+# ---------------------------------------------------------------------------
+
+def _entry_pattern(entry: Entry, letters: Mapping[Tuple[int, int], str]) -> str:
+    """Render an entry's known crossing letters as `C _ _ E N _ E`."""
+    return " ".join(letters.get(cell, "_") for cell in cells_for(entry))
+
+
+PROPOSE_PROMPT = """Some of your answers broke a rule of the grid. For EACH slot
+listed below, propose up to 10 DIFFERENT plausible answers, best ideas first,
+each tagged with your confidence (high, medium, or low).
+
+Rules for every proposal: UPPERCASE A-Z only, no spaces or punctuation, and
+exactly the stated length. Where known letters from crossing answers are shown,
+proposals must match them in those positions.
+
+Critical: do NOT force a previous answer to fit. Truncating or padding a word
+is always wrong -- JALAPEN is not a word, and PICKLE is not the answer merely
+because PICKLES was one letter too long. A wrong-size synonym means the correct
+answer is a different word for the same idea, not a mangled version of yours.
+
+Answers listed as already ruled out have failed before; they will be discarded
+automatically, so proposing them again only wastes one of your 10 slots.
+"""
+
+ARBITRATE_PROMPT = """Two or more of your answers fight over shared cells, or a
+slot has no surviving candidate. For each slot below you are given the clue,
+the surviving candidates in ranked order, and everything already ruled out and
+why. Choose the answer for each slot that makes the crossings agree.
+
+Prefer a listed candidate; if none of them can be right, give a better answer
+of exactly the stated length. Never repeat a ruled-out answer.
+"""
+
+
+class CandidateItem(BaseModel):
+    """One proposed answer with the model's confidence in it."""
+
+    entry: str = Field(description="Uppercase A-Z answer, no spaces or punctuation")
+    confidence: Literal["high", "medium", "low"] = Field(
+        description="How confident you are that this is the correct answer"
+    )
+
+
+class SlotCandidates(BaseModel):
+    """Up to 10 candidates for one slot."""
+
+    number: int = Field(description="The clue number")
+    direction: Literal["across", "down"] = Field(description="Which clue list")
+    candidates: List[CandidateItem] = Field(
+        description="Up to 10 different plausible answers, best first"
+    )
+
+
+class CandidateSet(BaseModel):
+    """Candidates for every slot that was asked about."""
+
+    slots: List[SlotCandidates] = Field(description="One item per requested slot")
+
+
+def _slot_block(
+    puzzle: Puzzle,
+    item: Violation,
+    letters: Mapping[Tuple[int, int], str],
+    tried: Mapping[str, Sequence[str]],
+) -> str:
+    """Render one failing slot for the propose prompt."""
+    entry = puzzle.entry(item.key)
+    assert entry is not None
+    lines = [f"{item.key} (len {entry.length}): {item.reason}."]
+    pattern = _entry_pattern(entry, letters)
+    if any(ch != "_" for ch in pattern.split()):
+        lines.append(f"    known letters from crossings: {pattern}")
+    ruled_out = tried.get(item.key) or []
+    if ruled_out:
+        lines.append(f"    already ruled out: {', '.join(ruled_out)}")
+    lines += [f"    clue: {clue}" for clue in entry.clues]
+    return "\n".join(lines)
+
+
+def build_propose_messages(
     puzzle: Puzzle,
     invalid: Sequence[Violation],
     letters: Mapping[Tuple[int, int], str],
+    tried: Mapping[str, Sequence[str]],
+) -> List[Dict[str, str]]:
+    """Build the batched candidate-expansion request for every failing slot."""
+    blocks = [
+        _slot_block(puzzle, item, letters, tried)
+        for item in invalid
+        if puzzle.entry(item.key) is not None
+    ]
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": render_prompt(puzzle)},
+        {
+            "role": "user",
+            "content": f"{PROPOSE_PROMPT}\nPropose candidates for these "
+            f"{len(blocks)} slots.\n\n" + "\n\n".join(blocks),
+        },
+    ]
+
+
+async def propose_candidates(
+    puzzle: Puzzle,
+    invalid: Sequence[Violation],
+    letters: Mapping[Tuple[int, int], str],
+    tried: Mapping[str, Sequence[str]],
+    model: str = DEFAULT_MODEL,
+) -> Dict[str, List[Tuple[str, str]]]:
+    """Return raw `(answer, confidence)` proposals per failing slot key."""
+    llm = ChatOpenAI(model=model).with_structured_output(CandidateSet)
+    result = await llm.ainvoke(build_propose_messages(puzzle, invalid, letters, tried))
+    asked = {i.key for i in invalid}
+    proposals: Dict[str, List[Tuple[str, str]]] = {}
+    for slot in result.slots:  # type: ignore[union-attr]
+        key = f"{'A' if slot.direction == 'across' else 'D'}{slot.number}"
+        if key in asked:
+            proposals[key] = [(c.entry, c.confidence) for c in slot.candidates[:10]]
+    return proposals
+
+
+def build_arbitrate_messages(
+    puzzle: Puzzle,
+    contested: Sequence[str],
+    pools: Mapping[str, Pool],
+    letters: Mapping[Tuple[int, int], str],
+) -> List[Dict[str, str]]:
+    """Build the arbitration request for slots the machine could not settle."""
+    blocks = []
+    for key in contested:
+        entry = puzzle.entry(key)
+        if entry is None:
+            continue
+        pool = pools[key]
+        lines = [f"{key} (len {entry.length}):"]
+        pattern = _entry_pattern(entry, letters)
+        if any(ch != "_" for ch in pattern.split()):
+            lines.append(f"    known letters from crossings: {pattern}")
+        viable = [c for c in pool.candidates if c.status == "kept"]
+        if viable:
+            ranked = ", ".join(c.answer for c in viable)
+            lines.append(f"    surviving candidates (ranked): {ranked}")
+        else:
+            lines.append("    surviving candidates: none")
+        rejected = [c for c in pool.candidates if c.status != "kept"]
+        if rejected:
+            why = ", ".join(f"{c.answer} ({c.reason})" for c in rejected)
+            lines.append(f"    ruled out: {why}")
+        lines += [f"    clue: {clue}" for clue in entry.clues]
+        blocks.append("\n".join(lines))
+
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": render_prompt(puzzle)},
+        {
+            "role": "user",
+            "content": f"{ARBITRATE_PROMPT}\nDecide these {len(blocks)} slots.\n\n"
+            + "\n\n".join(blocks),
+        },
+    ]
+
+
+async def arbitrate_cells(
+    puzzle: Puzzle,
+    contested: Sequence[str],
+    pools: Mapping[str, Pool],
+    letters: Mapping[Tuple[int, int], str],
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, str]:
-    """Re-ask the model for the failing answers only.
-
-    Returns just the revised entries; the caller merges them so answers the
-    model was not asked about are never disturbed.
-    """
+    """Ask the model to settle contested slots; returns answers per key."""
     llm = ChatOpenAI(model=model).with_structured_output(Solution)
-    solution = await llm.ainvoke(build_repair_messages(puzzle, invalid, letters))
+    solution = await llm.ainvoke(
+        build_arbitrate_messages(puzzle, contested, pools, letters)
+    )
     revised = _to_predictions(solution)  # type: ignore[arg-type]
-    asked = {i.key for i in invalid}
+    asked = set(contested)
     return {k: v for k, v in revised.items() if k in asked}
