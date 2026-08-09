@@ -17,7 +17,10 @@ from agent.lexicon import get_lexicon
 from agent.puzzle import Puzzle, render_prompt
 from agent.validate import Invalid, cells_for
 
-DEFAULT_MODEL = os.environ.get("SOLVER_MODEL", "gpt-5.4-mini")
+# gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
+# 0.867, solved 13-16/40 vs 5-6/40. Pre-repair accuracy had been frozen at
+# ~0.775 across six prompt/structure configs and moved only with the model.
+DEFAULT_MODEL = os.environ.get("SOLVER_MODEL", "gpt-5.4")
 
 SYSTEM_PROMPT = """You are a master puzzle solver.
 

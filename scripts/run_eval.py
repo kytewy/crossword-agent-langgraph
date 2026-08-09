@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from dotenv import load_dotenv
+from langchain_core.callbacks import get_usage_metadata_callback
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -211,6 +212,7 @@ def render_report(
     errors: int,
     failures: List[Dict[str, Any]],
     findings: str = "",
+    usage: Dict[str, Dict[str, int]] | None = None,
 ) -> str:
     """Render the markdown summary."""
     o = agg["overall"]
@@ -221,6 +223,10 @@ def render_report(
         f"- model: `{model}`",
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
         f"- repair calls: {o['repair_calls']} (on top of {o['puzzles']} solve calls)",
+        *[
+            f"- tokens ({m}): {u['input_tokens']:,} in / {u['output_tokens']:,} out"
+            for m, u in (usage or {}).items()
+        ],
         "",
         f"**overall exact-match: {o['exact_match']:.3f}** "
         f"({o['correct']}/{o['entries']} entries)",
@@ -292,7 +298,19 @@ async def main() -> None:
 
     print(f"running {len(puzzles)} puzzle(s) on {args.model} (concurrency {args.concurrency})")
     sem = asyncio.Semaphore(args.concurrency)
-    scores = await asyncio.gather(*(run_one(p, args.model, sem) for p in puzzles))
+    # Token totals for the whole sweep, so model comparisons can be judged on
+    # cost per point, not headline alone. Tokens only -- pricing changes and is
+    # the reader's multiplication to do.
+    with get_usage_metadata_callback() as usage_cb:
+        scores = await asyncio.gather(*(run_one(p, args.model, sem) for p in puzzles))
+    usage = {
+        model: {
+            "input_tokens": u.get("input_tokens", 0),
+            "output_tokens": u.get("output_tokens", 0),
+            "total_tokens": u.get("total_tokens", 0),
+        }
+        for model, u in (usage_cb.usage_metadata or {}).items()
+    }
 
     agg = _aggregate(list(scores))
     errors = sum(1 for s in scores if s.get("error"))
@@ -317,11 +335,14 @@ async def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     (out / "results.json").write_text(
-        json.dumps({"model": args.model, "aggregate": agg, "puzzles": list(scores)}, indent=2),
+        json.dumps(
+            {"model": args.model, "usage": usage, "aggregate": agg, "puzzles": list(scores)},
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (out / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
-    report = render_report(agg, args.model, errors, failures, findings)
+    report = render_report(agg, args.model, errors, failures, findings, usage)
     (out / "report.md").write_text(report, encoding="utf-8")
 
     print("\n" + report)
