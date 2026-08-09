@@ -162,5 +162,10 @@ cython_debug/
 #.idea/
 .langgraph_api/
 
-# Eval run outputs (regenerable)
-eval_results/
+# Eval run outputs are regenerable and ignored by default; the three
+# committed runs below are the story's evidence (baseline, model swap,
+# final architecture) and stay tracked.
+eval_results/*
+!eval_results/20260809T003742Z/
+!eval_results/20260809T015711Z/
+!eval_results/20260809T151020Z/

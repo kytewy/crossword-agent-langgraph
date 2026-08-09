@@ -1,0 +1,6276 @@
+{
+  "model": "gpt-5.4-mini",
+  "aggregate": {
+    "overall": {
+      "puzzles": 40,
+      "entries": 781,
+      "correct": 684,
+      "exact_match": 0.8758002560819462,
+      "pre_repair_correct": 608,
+      "pre_repair_exact_match": 0.7784891165172856,
+      "solved": 6,
+      "pre_repair_solved": 0,
+      "solve_rate": 0.15,
+      "repair_calls": 77
+    },
+    "by": {
+      "difficulty": {
+        "easy": {
+          "puzzles": 13,
+          "entries": 272,
+          "correct": 245,
+          "exact_match": 0.9007352941176471,
+          "pre_repair_correct": 226,
+          "pre_repair_exact_match": 0.8308823529411765,
+          "solved": 2,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.15384615384615385,
+          "repair_calls": 25
+        },
+        "hard": {
+          "puzzles": 13,
+          "entries": 237,
+          "correct": 195,
+          "exact_match": 0.8227848101265823,
+          "pre_repair_correct": 163,
+          "pre_repair_exact_match": 0.6877637130801688,
+          "solved": 0,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.0,
+          "repair_calls": 26
+        },
+        "medium": {
+          "puzzles": 14,
+          "entries": 272,
+          "correct": 244,
+          "exact_match": 0.8970588235294118,
+          "pre_repair_correct": 219,
+          "pre_repair_exact_match": 0.8051470588235294,
+          "solved": 4,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.2857142857142857,
+          "repair_calls": 26
+        }
+      },
+      "theme": {
+        "animals": {
+          "puzzles": 5,
+          "entries": 84,
+          "correct": 71,
+          "exact_match": 0.8452380952380952,
+          "pre_repair_correct": 64,
+          "pre_repair_exact_match": 0.7619047619047619,
+          "solved": 1,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.2,
+          "repair_calls": 9
+        },
+        "food": {
+          "puzzles": 3,
+          "entries": 67,
+          "correct": 61,
+          "exact_match": 0.9104477611940298,
+          "pre_repair_correct": 57,
+          "pre_repair_exact_match": 0.8507462686567164,
+          "solved": 1,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.3333333333333333,
+          "repair_calls": 6
+        },
+        "history": {
+          "puzzles": 2,
+          "entries": 46,
+          "correct": 41,
+          "exact_match": 0.8913043478260869,
+          "pre_repair_correct": 36,
+          "pre_repair_exact_match": 0.782608695652174,
+          "solved": 0,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.0,
+          "repair_calls": 4
+        },
+        "movies": {
+          "puzzles": 2,
+          "entries": 40,
+          "correct": 34,
+          "exact_match": 0.85,
+          "pre_repair_correct": 28,
+          "pre_repair_exact_match": 0.7,
+          "solved": 0,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.0,
+          "repair_calls": 4
+        },
+        "music": {
+          "puzzles": 6,
+          "entries": 124,
+          "correct": 102,
+          "exact_match": 0.8225806451612904,
+          "pre_repair_correct": 88,
+          "pre_repair_exact_match": 0.7096774193548387,
+          "solved": 0,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.0,
+          "repair_calls": 12
+        },
+        "nature": {
+          "puzzles": 6,
+          "entries": 127,
+          "correct": 113,
+          "exact_match": 0.889763779527559,
+          "pre_repair_correct": 100,
+          "pre_repair_exact_match": 0.7874015748031497,
+          "solved": 0,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.0,
+          "repair_calls": 12
+        },
+        "science": {
+          "puzzles": 6,
+          "entries": 103,
+          "correct": 95,
+          "exact_match": 0.9223300970873787,
+          "pre_repair_correct": 85,
+          "pre_repair_exact_match": 0.8252427184466019,
+          "solved": 2,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.3333333333333333,
+          "repair_calls": 11
+        },
+        "sports": {
+          "puzzles": 6,
+          "entries": 105,
+          "correct": 89,
+          "exact_match": 0.8476190476190476,
+          "pre_repair_correct": 78,
+          "pre_repair_exact_match": 0.7428571428571429,
+          "solved": 0,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.0,
+          "repair_calls": 12
+        },
+        "technology": {
+          "puzzles": 4,
+          "entries": 85,
+          "correct": 78,
+          "exact_match": 0.9176470588235294,
+          "pre_repair_correct": 72,
+          "pre_repair_exact_match": 0.8470588235294118,
+          "solved": 2,
+          "pre_repair_solved": 0,
+          "solve_rate": 0.5,
+          "repair_calls": 7
+        }
+      }
+    }
+  },
+  "puzzles": [
+    {
+      "puzzle_id": "easy__animals__000",
+      "theme": "animals",
+      "difficulty": "easy",
+      "interlock_density": 0.181,
+      "total": 17,
+      "correct": 17,
+      "exact_match": 1.0,
+      "solved": true,
+      "per_entry": {
+        "A1": {
+          "clue": "Small rodent with a pointed snout and long tail",
+          "predicted": "MOUSE",
+          "expected": "MOUSE",
+          "correct": true,
+          "missing": false
+        },
+        "A3": {
+          "clue": "Omnivorous domesticated mammal with a short snout",
+          "predicted": "PIG",
+          "expected": "PIG",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Nocturnal mammal with a masked face",
+          "predicted": "RACCOON",
+          "expected": "RACCOON",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Hoofed mammal used for riding or work",
+          "predicted": "HORSE",
+          "expected": "HORSE",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Large bird of prey with keen eyesight",
+          "predicted": "EAGLE",
+          "expected": "EAGLE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Large semi-aquatic reptile, related to a caiman",
+          "predicted": "ALLIGATOR",
+          "expected": "ALLIGATOR",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Small carnivorous mammal with a brown coat and white belly",
+          "predicted": "STOAT",
+          "expected": "STOAT",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Jumping insect with long hind legs",
+          "predicted": "GRASSHOPPER",
+          "expected": "GRASSHOPPER",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Intelligent African ape",
+          "predicted": "CHIMPANZEE",
+          "expected": "CHIMPANZEE",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Large mammal with one or two horns on its snout",
+          "predicted": "RHINOCEROS",
+          "expected": "RHINOCEROS",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Large predatory reptile with powerful jaws",
+          "predicted": "CROCODILE",
+          "expected": "CROCODILE",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Lizard-like amphibian",
+          "predicted": "SALAMANDER",
+          "expected": "SALAMANDER",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Rodent native to South America, often a pet",
+          "predicted": "GUINEAPIG",
+          "expected": "GUINEAPIG",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Large marine mammal",
+          "predicted": "WHALE",
+          "expected": "WHALE",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Venomous snake with hinged fangs",
+          "predicted": "VIPER",
+          "expected": "VIPER",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Marine mammal with flippers",
+          "predicted": "SEAL",
+          "expected": "SEAL",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.9411764705882353,
+      "pre_repair_correct": 16,
+      "pre_repair_solved": false,
+      "repair_rounds": 1
+    },
+    {
+      "puzzle_id": "easy__food__001",
+      "theme": "food",
+      "difficulty": "easy",
+      "interlock_density": 0.2542,
+      "total": 24,
+      "correct": 19,
+      "exact_match": 0.7916666666666666,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "A fragrant herb used in cooking",
+          "predicted": "OREGA",
+          "expected": "THYME",
+          "correct": false,
+          "missing": false
+        },
+        "A3": {
+          "clue": "Thin, crisp biscuit",
+          "predicted": "CRACKER",
+          "expected": "CRACKER",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Brain-shaped nuts with a bitter taste",
+          "predicted": "WALNUTS",
+          "expected": "WALNUTS",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Dry fruit with a hard shell",
+          "predicted": "FIG",
+          "expected": "NUT",
+          "correct": false,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Spicy salami often found on pizza",
+          "predicted": "PEPPERONI",
+          "expected": "PEPPERONI",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Small, red, sweet-tart berries",
+          "predicted": "RASPBERRIES",
+          "expected": "RASPBERRIES",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Sweet spread made from fruit and sugar",
+          "predicted": "JAM",
+          "expected": "JAM",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Cured pork from a pig's leg",
+          "predicted": "HAM",
+          "expected": "HAM",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Sweet treat made from cacao beans",
+          "predicted": "CHOCOLATE",
+          "expected": "CHOCOLATE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Liquid made by simmering bones or vegetables",
+          "predicted": "BROTH",
+          "expected": "BROTH",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Alcoholic spirit distilled from sugarcane byproducts",
+          "predicted": "RUM",
+          "expected": "RUM",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Yellow quick bread made with cornmeal",
+          "predicted": "CORNBREAD",
+          "expected": "CORNBREAD",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "An oval reproductive body laid by birds",
+          "predicted": "EGG",
+          "expected": "EGG",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Leafy green vegetable used in salads",
+          "predicted": "SPINACH",
+          "expected": "LETTUCE",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "To chop food into very small pieces",
+          "predicted": "MINCE",
+          "expected": "MINCE",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Hot red chili pepper",
+          "predicted": "JALAPEO",
+          "expected": "CAYENNE",
+          "correct": false,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Cooked and pickled chopped vegetables",
+          "predicted": "RELISH",
+          "expected": "RELISH",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Large, sweet fruit with a green rind",
+          "predicted": "WATERMEL",
+          "expected": "WATERMELON",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Fortified wine from Spain",
+          "predicted": "SHERRY",
+          "expected": "SHERRY",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "green nut often found in ice cream",
+          "predicted": "PISTACHIO",
+          "expected": "PISTACHIO",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Strips of cured pork, often fried for breakfast",
+          "predicted": "BACON",
+          "expected": "BACON",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Ground meat, typically seasoned and cased",
+          "predicted": "SAUSAGE",
+          "expected": "SAUSAGE",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "A plant used for flavor or scent",
+          "predicted": "HERB",
+          "expected": "HERB",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "Ring-shaped bread roll, often boiled then baked",
+          "predicted": "BAGEL",
+          "expected": "BAGEL",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7916666666666666,
+      "pre_repair_correct": 19,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__food__011",
+      "theme": "food",
+      "difficulty": "easy",
+      "interlock_density": 0.2054,
+      "total": 21,
+      "correct": 20,
+      "exact_match": 0.9523809523809523,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Another name for corn",
+          "predicted": "MAIZE",
+          "expected": "MAIZE",
+          "correct": true,
+          "missing": false
+        },
+        "A2": {
+          "clue": "Fragrant spice made from a seed",
+          "predicted": "CLOVEB",
+          "expected": "NUTMEG",
+          "correct": false,
+          "missing": false
+        },
+        "A6": {
+          "clue": "warmly spiced bark used in baking",
+          "predicted": "CINNAMON",
+          "expected": "CINNAMON",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Rich dairy product from milk",
+          "predicted": "CREAM",
+          "expected": "CREAM",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Small, red, sweet-tart berries",
+          "predicted": "RASPBERRIES",
+          "expected": "RASPBERRIES",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Meat from a young calf",
+          "predicted": "VEAL",
+          "expected": "VEAL",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Staple grain, often served with Asian dishes",
+          "predicted": "RICE",
+          "expected": "RICE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Thick Japanese noodle",
+          "predicted": "UDON",
+          "expected": "UDON",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Starch extracted from cassava root",
+          "predicted": "TAPIOCA",
+          "expected": "TAPIOCA",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Rendered pig fat used in cooking",
+          "predicted": "LARD",
+          "expected": "LARD",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "To chop food into very small pieces",
+          "predicted": "MINCE",
+          "expected": "MINCE",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Bread that has been browned by heat",
+          "predicted": "TOAST",
+          "expected": "TOAST",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Pungent root used as a spice",
+          "predicted": "GINGER",
+          "expected": "GINGER",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Large, sweet fruit with a green rind",
+          "predicted": "WATERMELON",
+          "expected": "WATERMELON",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Tart red berry often served with turkey",
+          "predicted": "CRANBERRY",
+          "expected": "CRANBERRY",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Fungi often used in cooking",
+          "predicted": "MUSHROOMS",
+          "expected": "MUSHROOMS",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Yellow quick bread made with cornmeal",
+          "predicted": "CORNBREAD",
+          "expected": "CORNBREAD",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Spicy salami often found on pizza",
+          "predicted": "PEPPERONI",
+          "expected": "PEPPERONI",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Sweet, sticky fruit",
+          "predicted": "DATE",
+          "expected": "DATE",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Brand of spicy pepper sauce",
+          "predicted": "TABASCO",
+          "expected": "TABASCO",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "Herb with delicate feathery leaves",
+          "predicted": "DILL",
+          "expected": "DILL",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.9047619047619048,
+      "pre_repair_correct": 19,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__food__021",
+      "theme": "food",
+      "difficulty": "easy",
+      "interlock_density": 0.2281,
+      "total": 22,
+      "correct": 22,
+      "exact_match": 1.0,
+      "solved": true,
+      "per_entry": {
+        "A3": {
+          "clue": "Strong black coffee brewed under pressure",
+          "predicted": "ESPRESSO",
+          "expected": "ESPRESSO",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "Sweet fleshy fruit with a smooth skin and a stone",
+          "predicted": "PLUM",
+          "expected": "PLUM",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Edible seeds enclosed in a shell",
+          "predicted": "NUTS",
+          "expected": "NUTS",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Small brown fruit with green flesh",
+          "predicted": "KIWI",
+          "expected": "KIWI",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Garlic-flavored mayonnaise",
+          "predicted": "AIOLI",
+          "expected": "AIOLI",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Sour yellow citrus fruit",
+          "predicted": "LEMON",
+          "expected": "LEMON",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Small, red, sweet-tart berries",
+          "predicted": "RASPBERRIES",
+          "expected": "RASPBERRIES",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Dish of meat and vegetables cooked slowly in liquid",
+          "predicted": "STEW",
+          "expected": "STEW",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Edible part of a plant, like roots, stems, or leaves",
+          "predicted": "VEGETABLE",
+          "expected": "VEGETABLE",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Italian appetizer plate",
+          "predicted": "ANTIPASTO",
+          "expected": "ANTIPASTO",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Sweet edible fruit of the palm tree",
+          "predicted": "DATES",
+          "expected": "DATES",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Fungi often used in cooking",
+          "predicted": "MUSHROOMS",
+          "expected": "MUSHROOMS",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Plant grown for its seeds and oil",
+          "predicted": "SUNFLOWER",
+          "expected": "SUNFLOWER",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "green nut often found in ice cream",
+          "predicted": "PISTACHIO",
+          "expected": "PISTACHIO",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Tropical fruit with a spiky skin",
+          "predicted": "PINEAPPLE",
+          "expected": "PINEAPPLE",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Spicy pepper or a stew containing it",
+          "predicted": "CHILI",
+          "expected": "CHILI",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Leafy green vegetable, often considered a superfood",
+          "predicted": "KALE",
+          "expected": "KALE",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Large, sweet fruit with a green rind",
+          "predicted": "WATERMELON",
+          "expected": "WATERMELON",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "Mexican dish in a folded tortilla",
+          "predicted": "TACO",
+          "expected": "TACO",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "A large elaborate meal, often for a celebration",
+          "predicted": "FEAST",
+          "expected": "FEAST",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "Sweet, bell-shaped fruit",
+          "predicted": "PEARS",
+          "expected": "PEARS",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8636363636363636,
+      "pre_repair_correct": 19,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__history__006",
+      "theme": "history",
+      "difficulty": "easy",
+      "interlock_density": 0.2296,
+      "total": 22,
+      "correct": 19,
+      "exact_match": 0.8636363636363636,
+      "solved": false,
+      "per_entry": {
+        "A2": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "Young sheep eaten as meat",
+          "predicted": "LAMB",
+          "expected": "LAMB",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Sweet treat made from cacao beans",
+          "predicted": "CHOCOLATE",
+          "expected": "CHOCOLATE",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "A structure like a spiral staircase",
+          "predicted": "SPIND",
+          "expected": "HELIX",
+          "correct": false,
+          "missing": false
+        },
+        "A11": {
+          "clue": "A long slender rod used in various sports",
+          "predicted": "POLE",
+          "expected": "POLE",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Instrument showing direction",
+          "predicted": "COMPASS",
+          "expected": "COMPASS",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Dish of raw vegetables, often with dressing",
+          "predicted": "SALAD",
+          "expected": "SALAD",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Outcome or consequence of an experiment",
+          "predicted": "RESULT",
+          "expected": "RESULT",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "A flat round object, like a discus",
+          "predicted": "DISK",
+          "expected": "DISK",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Tidal mouth of a large river, where the tide meets the stream",
+          "predicted": "ESTUARY",
+          "expected": "ESTUARY",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "Toxin or other foreign substance that induces an immune response",
+          "predicted": "ANTIGEN",
+          "expected": "ANTIGEN",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Deep inlet of the sea almost surrounded by land",
+          "predicted": "GULF",
+          "expected": "GULF",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMPLETEREST",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "An award given for excellence in competition",
+          "predicted": "PRIZE",
+          "expected": "MEDAL",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Organelle in plant cells where photosynthesis occurs",
+          "predicted": "CHLOROPLAST",
+          "expected": "CHLOROPLAST",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Sport combining elements of surfing and sailing",
+          "predicted": "WINDSURFING",
+          "expected": "WINDSURFING",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Simple sugar that is an important energy source",
+          "predicted": "GLUCOSE",
+          "expected": "GLUCOSE",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "Common poultry bird eaten as meat",
+          "predicted": "CHICKEN",
+          "expected": "CHICKEN",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7727272727272727,
+      "pre_repair_correct": 17,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__history__016",
+      "theme": "history",
+      "difficulty": "easy",
+      "interlock_density": 0.2576,
+      "total": 24,
+      "correct": 22,
+      "exact_match": 0.9166666666666666,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "A soft flat hat, often worn by players",
+          "predicted": "CAP",
+          "expected": "CAP",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Athletic exercises requiring strength, balance, and flexibility",
+          "predicted": "GYMNASTICS",
+          "expected": "GYMNASTICS",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Role and position a species has in its environment",
+          "predicted": "NICHE",
+          "expected": "NICHE",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Watery liquid secreted by glands in the mouth",
+          "predicted": "SALIVA",
+          "expected": "SALIVA",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Domesticated bovine mammal, source of milk",
+          "predicted": "COW",
+          "expected": "COW",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Small, active songbird",
+          "predicted": "WREN",
+          "expected": "WREN",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "ONEUPONEMIES",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Yellow grain that grows on a cob",
+          "predicted": "CORN",
+          "expected": "CORN",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Pungent root vegetable, often red",
+          "predicted": "RADISH",
+          "expected": "RADISH",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "A martial art characterized by striking techniques",
+          "predicted": "KARATE",
+          "expected": "KARATE",
+          "correct": true,
+          "missing": false
+        },
+        "A22": {
+          "clue": "Specialized cell transmitting nerve impulses",
+          "predicted": "NEURON",
+          "expected": "NEURON",
+          "correct": true,
+          "missing": false
+        },
+        "A23": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRATION",
+          "expected": "RESPIRATION",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Large flightless bird native to Australia",
+          "predicted": "EMU",
+          "expected": "EMU",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "One complete circuit of a track",
+          "predicted": "LAP",
+          "expected": "LAP",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Baked dish with a pastry crust",
+          "predicted": "PIE",
+          "expected": "PIE",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Solid part of the earth",
+          "predicted": "GROUNDING",
+          "expected": "GEOSPHERE",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "All the waters on the earth's surface",
+          "predicted": "HYDROSPHERE",
+          "expected": "HYDROSPHERE",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Lizard-like amphibian",
+          "predicted": "SALAMANDER",
+          "expected": "SALAMANDER",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Large predatory marine fish",
+          "predicted": "TUNA",
+          "expected": "TUNA",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "Grain-like crop with edible seeds",
+          "predicted": "QUINOA",
+          "expected": "QUINOA",
+          "correct": true,
+          "missing": false
+        },
+        "D20": {
+          "clue": "Pig-like mammal with a short proboscis",
+          "predicted": "TAPIR",
+          "expected": "TAPIR",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7916666666666666,
+      "pre_repair_correct": 19,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__nature__008",
+      "theme": "nature",
+      "difficulty": "easy",
+      "interlock_density": 0.2256,
+      "total": 22,
+      "correct": 20,
+      "exact_match": 0.9090909090909091,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Flow of electric charge",
+          "predicted": "ELECTRICITY",
+          "expected": "ELECTRICITY",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "bivalve mollusks, often steamed or baked",
+          "predicted": "CLAMS",
+          "expected": "CLAMS",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "A small group of trees",
+          "predicted": "GROVE",
+          "expected": "COPSE",
+          "correct": false,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Legume often roasted and salted",
+          "predicted": "PEANUTS",
+          "expected": "PEANUTS",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "A surface tilted at an angle",
+          "predicted": "SLOPE",
+          "expected": "SLOPE",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Flatbread, often used for sandwiches",
+          "predicted": "PITA",
+          "expected": "PITA",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Dried grape",
+          "predicted": "RAISIN",
+          "expected": "RAISIN",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Flying mammal, often nocturnal",
+          "predicted": "BAT",
+          "expected": "BAT",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Small brown fruit with green flesh",
+          "predicted": "KIWI",
+          "expected": "KIWI",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Study of the bodily structure of humans, animals, or other living organisms",
+          "predicted": "ANATOMY",
+          "expected": "ANATOMY",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Hypersensitivity of the immune system",
+          "predicted": "ALLERGY",
+          "expected": "ALLERGY",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Long, steep slope, especially one at the edge of a plateau",
+          "predicted": "ESCARPMENT",
+          "expected": "ESCARPMENT",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMPENSATES",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Venomous snake with hinged fangs",
+          "predicted": "VIPER",
+          "expected": "VIPER",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Organelle in plant cells where photosynthesis occurs",
+          "predicted": "CHLOROPLAST",
+          "expected": "CHLOROPLAST",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Mammal known for its pungent spray",
+          "predicted": "SKUNK",
+          "expected": "SKUNK",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "Gastropod mollusk with a coiled shell",
+          "predicted": "SNAIL",
+          "expected": "SNAIL",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8636363636363636,
+      "pre_repair_correct": 19,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__nature__018",
+      "theme": "nature",
+      "difficulty": "easy",
+      "interlock_density": 0.2774,
+      "total": 24,
+      "correct": 23,
+      "exact_match": 0.9583333333333334,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "A4": {
+          "clue": "To strike a ball or opponent",
+          "predicted": "HIT",
+          "expected": "HIT",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Part of a river where the current is very fast",
+          "predicted": "RAPIDS",
+          "expected": "RAPIDS",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Unstratified glacial deposit",
+          "predicted": "TILL",
+          "expected": "TILL",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Layers of rock",
+          "predicted": "STRATA",
+          "expected": "STRATA",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "One complete circuit of a track",
+          "predicted": "LAP",
+          "expected": "LAP",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "King of the jungle",
+          "predicted": "LION",
+          "expected": "LION",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Place of origin",
+          "predicted": "AUL",
+          "expected": "ATI",
+          "correct": false,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Nocturnal bird of prey with large eyes",
+          "predicted": "OWL",
+          "expected": "OWL",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "A period of the year for a particular sport",
+          "predicted": "SEASON",
+          "expected": "SEASON",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Edible seeds enclosed in a shell",
+          "predicted": "NUTS",
+          "expected": "NUTS",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Positively charged subatomic particle",
+          "predicted": "PROTON",
+          "expected": "PROTON",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Fermented soybean paste, a Japanese seasoning",
+          "predicted": "MISO",
+          "expected": "MISO",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "Small, red, sweet-tart berries",
+          "predicted": "RASPBERRIES",
+          "expected": "RASPBERRIES",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMMENSALISM",
+          "expected": "COMMENSALISM",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Italian food made from dough, like spaghetti",
+          "predicted": "PASTA",
+          "expected": "PASTA",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Organelle in plant cells where photosynthesis occurs",
+          "predicted": "CHLOROPLAST",
+          "expected": "CHLOROPLAST",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRATION",
+          "expected": "RESPIRATION",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "A recreational sport where a pilot flies a paraglider",
+          "predicted": "PARAGLIDING",
+          "expected": "PARAGLIDING",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Degree or intensity of heat present",
+          "predicted": "TEMPERATURE",
+          "expected": "TEMPERATURE",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.875,
+      "pre_repair_correct": 21,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__science__002",
+      "theme": "science",
+      "difficulty": "easy",
+      "interlock_density": 0.217,
+      "total": 18,
+      "correct": 16,
+      "exact_match": 0.8888888888888888,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "Band or bundle of fibrous tissue in a human or animal body",
+          "predicted": "TISSUE",
+          "expected": "MUSCLE",
+          "correct": false,
+          "missing": false
+        },
+        "A6": {
+          "clue": "A unit of illuminance",
+          "predicted": "LUX",
+          "expected": "LUX",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Group of living organisms consisting of similar individuals",
+          "predicted": "SPECIES",
+          "expected": "SPECIES",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Curved path of a celestial object or spacecraft around a star",
+          "predicted": "ORBIT",
+          "expected": "ORBIT",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "ONEUPONEWAY",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Atom or molecule with an electric charge",
+          "predicted": "ION",
+          "expected": "ION",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "A curved piece of glass used to refract light",
+          "predicted": "LENS",
+          "expected": "LENS",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "An imaginary line about which a body rotates",
+          "predicted": "AXIS",
+          "expected": "AXIS",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRATION",
+          "expected": "RESPIRATION",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Flow of electric charge",
+          "predicted": "ELECTRICITY",
+          "expected": "ELECTRICITY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Scientific procedure undertaken to make a discovery",
+          "predicted": "EXPERIMENT",
+          "expected": "EXPERIMENT",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Make something by combining different things",
+          "predicted": "SYNTHESIZE",
+          "expected": "SYNTHESIZE",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Study of the bodily structure of humans, animals, or other living organisms",
+          "predicted": "ANATOMY",
+          "expected": "ANATOMY",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "A unit of amount of substance in chemistry",
+          "predicted": "MOLE",
+          "expected": "MOLE",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Facts and statistics collected together for reference or analysis",
+          "predicted": "DATA",
+          "expected": "DATA",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "Measure of the amount of matter in an object",
+          "predicted": "MASS",
+          "expected": "MASS",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7777777777777778,
+      "pre_repair_correct": 14,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__science__012",
+      "theme": "science",
+      "difficulty": "easy",
+      "interlock_density": 0.2101,
+      "total": 20,
+      "correct": 19,
+      "exact_match": 0.95,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Biological community of interacting organisms and their physical environment",
+          "predicted": "ECOSYSTEM",
+          "expected": "ECOSYSTEM",
+          "correct": true,
+          "missing": false
+        },
+        "A4": {
+          "clue": "A sound or series of sounds caused by the reflection of sound waves",
+          "predicted": "ECHO",
+          "expected": "ECHO",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Power derived from physical or chemical resources",
+          "predicted": "ENERGY",
+          "expected": "ENERGY",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "A compound formed from the reaction of an acid with a base",
+          "predicted": "SALT",
+          "expected": "SALT",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Genetic material in living organisms",
+          "predicted": "DNA",
+          "expected": "DNA",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "The amount of product obtained in a chemical reaction",
+          "predicted": "YIELD",
+          "expected": "YIELD",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A surrounding substance within which something else exists",
+          "predicted": "MEDIUM",
+          "expected": "MATRIX",
+          "correct": false,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A unit of illuminance",
+          "predicted": "LUX",
+          "expected": "LUX",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Identification of the nature of an illness or other problem",
+          "predicted": "DIAGNOSIS",
+          "expected": "DIAGNOSIS",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "A state of matter with no fixed shape or volume",
+          "predicted": "GAS",
+          "expected": "GAS",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Set of connected things or parts forming a complex whole",
+          "predicted": "SYSTEM",
+          "expected": "SYSTEM",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Study of matter and its interactions",
+          "predicted": "CHEMISTRY",
+          "expected": "CHEMISTRY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Phenomenon of attraction or repulsion due to magnetic fields",
+          "predicted": "MAGNETISM",
+          "expected": "MAGNETISM",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMMENSALISM",
+          "expected": "COMMENSALISM",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRATION",
+          "expected": "RESPIRATION",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Flow of electric charge",
+          "predicted": "ELECTRICITY",
+          "expected": "ELECTRICITY",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Molten rock beneath the Earth's surface",
+          "predicted": "MAGMA",
+          "expected": "MAGMA",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "A statement accepted as true as the basis for argument",
+          "predicted": "AXIOM",
+          "expected": "AXIOM",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.75,
+      "pre_repair_correct": 15,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__science__022",
+      "theme": "science",
+      "difficulty": "easy",
+      "interlock_density": 0.1909,
+      "total": 16,
+      "correct": 13,
+      "exact_match": 0.8125,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Scientific study of plants",
+          "predicted": "BOTANY",
+          "expected": "BOTANY",
+          "correct": true,
+          "missing": false
+        },
+        "A2": {
+          "clue": "Regulatory substance produced in an organism and transported in tissue fluids",
+          "predicted": "HORMONE",
+          "expected": "HORMONE",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Basic structural unit of all organisms",
+          "predicted": "CELL",
+          "expected": "CELL",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Group of living organisms consisting of similar individuals",
+          "predicted": "SPECIESS",
+          "expected": "SPECIES",
+          "correct": false,
+          "missing": false
+        },
+        "A11": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMMENSALISM",
+          "expected": "COMMENSALISM",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "The SI base unit of luminous intensity",
+          "predicted": "CANDELA",
+          "expected": "CANDELA",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Atom or molecule with an electric charge",
+          "predicted": "CON",
+          "expected": "ION",
+          "correct": false,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Any of the distinct types of material of which animals or plants are made",
+          "predicted": "TISSUE",
+          "expected": "TISSUE",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Chemical processes in living organisms",
+          "predicted": "METABOLISM",
+          "expected": "METABOLISM",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Study of living organisms",
+          "predicted": "BIOLOGY",
+          "expected": "BIOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRATION",
+          "expected": "RESPIRATION",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Flow of electric charge",
+          "predicted": "CURRENTEOW",
+          "expected": "ELECTRICITY",
+          "correct": false,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Scientific procedure undertaken to make a discovery",
+          "predicted": "EXPERIMENT",
+          "expected": "EXPERIMENT",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "The degree of hotness or coldness",
+          "predicted": "TEMPERATURE",
+          "expected": "TEMPERATURE",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Simple sugar that is an important energy source",
+          "predicted": "GLUCOSE",
+          "expected": "GLUCOSE",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.875,
+      "pre_repair_correct": 14,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__technology__007",
+      "theme": "technology",
+      "difficulty": "easy",
+      "interlock_density": 0.2308,
+      "total": 20,
+      "correct": 18,
+      "exact_match": 0.9,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "A place where substitute players sit during a game",
+          "predicted": "BENCH",
+          "expected": "BENCH",
+          "correct": true,
+          "missing": false
+        },
+        "A3": {
+          "clue": "Treatment intended to relieve or heal a disorder",
+          "predicted": "THERAPY",
+          "expected": "THERAPY",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Resistance to change in motion",
+          "predicted": "INERTIA",
+          "expected": "INERTIA",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Starchy root vegetable",
+          "predicted": "PAPAYA",
+          "expected": "POTATO",
+          "correct": false,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Pungent bulb vegetable",
+          "predicted": "ONION",
+          "expected": "ONION",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "A hollow container used to give shape to molten material",
+          "predicted": "MOLD",
+          "expected": "MOLD",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Sour taste, like lemon juice",
+          "predicted": "ACIDIC",
+          "expected": "ACIDIC",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Spicy Italian cured sausage",
+          "predicted": "SALAMI",
+          "expected": "SALAMI",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Unit of heredity transferred from parent to offspring",
+          "predicted": "GENE",
+          "expected": "GENE",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Light wind",
+          "predicted": "BREEZE",
+          "expected": "BREEZE",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Action or process of mutating",
+          "predicted": "MUTATION",
+          "expected": "MUTATION",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Common poultry bird eaten as meat",
+          "predicted": "CHICKEN",
+          "expected": "CHICKEN",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRATION",
+          "expected": "RESPIRATION",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Large, sweet fruit with a green rind",
+          "predicted": "WATERMELON",
+          "expected": "WATERMELON",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "PANHARMONISM",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Sweet almond paste confection",
+          "predicted": "MARZIPAN",
+          "expected": "MARZIPAN",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.75,
+      "pre_repair_correct": 15,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "easy__technology__017",
+      "theme": "technology",
+      "difficulty": "easy",
+      "interlock_density": 0.2385,
+      "total": 22,
+      "correct": 17,
+      "exact_match": 0.7727272727272727,
+      "solved": false,
+      "per_entry": {
+        "A5": {
+          "clue": "A long piece of timber, used in gymnastics",
+          "predicted": "BEAM",
+          "expected": "BEAM",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Process of infecting or the state of being infected",
+          "predicted": "INFECTION",
+          "expected": "INFECTION",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "A building equipped for exercise",
+          "predicted": "GYM",
+          "expected": "GYM",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Process of breathing",
+          "predicted": "RESPIRAION",
+          "expected": "RESPIRATION",
+          "correct": false,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Sport combining elements of surfing and sailing",
+          "predicted": "WINDSURFING",
+          "expected": "WINDSURFING",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Baked dish with a pastry crust",
+          "predicted": "POT",
+          "expected": "PIE",
+          "correct": false,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Group of islands",
+          "predicted": "ARCHIPELAGO",
+          "expected": "ARCHIPELAGO",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Identification of the nature of an illness or other problem",
+          "predicted": "DIAGNOSIS",
+          "expected": "DIAGNOSIS",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "A piece of land almost surrounded by water",
+          "predicted": "ICE",
+          "expected": "PEN",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Semi-aquatic mammal known for playing in water",
+          "predicted": "OTTER",
+          "expected": "OTTER",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "The area of a baseball diamond enclosed by the bases",
+          "predicted": "INFIELD",
+          "expected": "INFIELD",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "The action of hitting a ball with a club",
+          "predicted": "BACKSWIN",
+          "expected": "BATTING",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "ONEWINSOTHER",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Mexican dish in a folded tortilla",
+          "predicted": "TACO",
+          "expected": "TACO",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Sauce made from basil, pine nuts, garlic, and cheese",
+          "predicted": "PESTO",
+          "expected": "PESTO",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "A beam of light",
+          "predicted": "RAY",
+          "expected": "RAY",
+          "correct": true,
+          "missing": false
+        },
+        "D18": {
+          "clue": "white fish common in fish and chips",
+          "predicted": "COD",
+          "expected": "COD",
+          "correct": true,
+          "missing": false
+        },
+        "D19": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8636363636363636,
+      "pre_repair_correct": 19,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__animals__000",
+      "theme": "animals",
+      "difficulty": "hard",
+      "interlock_density": 0.2049,
+      "total": 20,
+      "correct": 15,
+      "exact_match": 0.75,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Tibetan antelope, prized for its shahtoosh wool",
+          "predicted": "SAIGA",
+          "expected": "CHIRU",
+          "correct": false,
+          "missing": false
+        },
+        "A5": {
+          "clue": "Large, hairy social insect",
+          "predicted": "BUMBLEBEE",
+          "expected": "BUMBLEBEE",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Semi-aquatic mammal, valued for its fur",
+          "predicted": "MINK",
+          "expected": "MINK",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Large bovine often found in North America or Asia",
+          "predicted": "BISON",
+          "expected": "BUFFALO",
+          "correct": false,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Larval stage of a butterfly or moth",
+          "predicted": "CATERPILLAR",
+          "expected": "CATERPILLAR",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Constricting snake, non-venomous",
+          "predicted": "BOA",
+          "expected": "BOA",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Deep-sea fish with a bioluminescent lure",
+          "predicted": "ANGLERFISH",
+          "expected": "ANGLERFISH",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Venomous snake with a warning tail",
+          "predicted": "RATTLESNAKE",
+          "expected": "RATTLESNAKE",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Small North American bird with vibrant blue plumage",
+          "predicted": "BLUETAIL",
+          "expected": "BLUEBIRD",
+          "correct": false,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Spiny marine echinoderm",
+          "predicted": "URCHIN",
+          "expected": "URCHIN",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Wading bird with a long, downcurved bill",
+          "predicted": "IBIS",
+          "expected": "IBIS",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Bird that lays its eggs in the nests of other birds",
+          "predicted": "CUCKOO",
+          "expected": "COWBIRD",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Baleen whale known for its acrobatic breaches",
+          "predicted": "HUMPBACK",
+          "expected": "HUMPBACK",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "African antelope with magnificent spiral horns",
+          "predicted": "KUDU",
+          "expected": "KUDU",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Smallest canid with unusually large ears",
+          "predicted": "FENNECFOX",
+          "expected": "FENNECFOX",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Large North American freshwater fish",
+          "predicted": "BULLHEADCAT",
+          "expected": "BUFFALOFISH",
+          "correct": false,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Songbird famous for its beautiful evening song",
+          "predicted": "NIGHTINGALE",
+          "expected": "NIGHTINGALE",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "North American reindeer",
+          "predicted": "CARIBOU",
+          "expected": "CARIBOU",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Small brown bird, common in urban areas",
+          "predicted": "SPARROW",
+          "expected": "SPARROW",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "Slow-moving nocturnal primate of Asia",
+          "predicted": "LORIS",
+          "expected": "LORIS",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.65,
+      "pre_repair_correct": 13,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__animals__010",
+      "theme": "animals",
+      "difficulty": "hard",
+      "interlock_density": 0.18,
+      "total": 14,
+      "correct": 12,
+      "exact_match": 0.8571428571428571,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Large African antelope, also called a gnu",
+          "predicted": "WILDEBEEST",
+          "expected": "WILDEBEEST",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Largest living lemur, known for its loud song",
+          "predicted": "INDRI",
+          "expected": "INDRI",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Marsh-dwelling antelope with splayed hooves",
+          "predicted": "SITATUNGA",
+          "expected": "SITATUNGA",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Larval stage of a butterfly or moth",
+          "predicted": "CATERPILLAR",
+          "expected": "CATERPILLAR",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Wild sheep found in Central Asia",
+          "predicted": "ARGALI",
+          "expected": "ARGALI",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Goat-antelope found in the Himalayas",
+          "predicted": "TAKIN",
+          "expected": "GORAL",
+          "correct": false,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Bird that drums on trees to find food",
+          "predicted": "WOODPECKER",
+          "expected": "WOODPECKER",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "North American bovine, also known as a buffalo",
+          "predicted": "BISON",
+          "expected": "BISON",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Songbird famous for its beautiful evening song",
+          "predicted": "NIGHTINGALE",
+          "expected": "NIGHTINGALE",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Venomous snake with a warning tail",
+          "predicted": "RATTLESNAKE",
+          "expected": "RATTLESNAKE",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Large North American freshwater fish",
+          "predicted": "MOONEYEWORM",
+          "expected": "BUFFALOFISH",
+          "correct": false,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Delicate insect resembling a dragonfly",
+          "predicted": "DAMSELFLY",
+          "expected": "DAMSELFLY",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Toothed whale, known for its large head",
+          "predicted": "SPERMWHALE",
+          "expected": "SPERMWHALE",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Critically endangered antelope known for its proboscis-like nose",
+          "predicted": "SAIGA",
+          "expected": "SAIGA",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.6428571428571429,
+      "pre_repair_correct": 9,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__animals__020",
+      "theme": "animals",
+      "difficulty": "hard",
+      "interlock_density": 0.1402,
+      "total": 15,
+      "correct": 12,
+      "exact_match": 0.8,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "North American wild cat with a short tail",
+          "predicted": "BOBCAT",
+          "expected": "BOBCAT",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Small desert fox with enormous ears",
+          "predicted": "FENNEC",
+          "expected": "FENNEC",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Long-haired bovine found in the Himalayas",
+          "predicted": "YAK",
+          "expected": "YAK",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Tiny bird that hovers and drinks nectar",
+          "predicted": "HUMMINGBIRD",
+          "expected": "HUMMINGBIRD",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Long-necked antelope that stands on its hind legs to browse",
+          "predicted": "GERENUK",
+          "expected": "GERENUK",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Tiny arachnid, often a pest",
+          "predicted": "MITE",
+          "expected": "MITE",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "To make a humming sound, like a bee",
+          "predicted": "BUZZINGLY",
+          "expected": "BOMBILATE",
+          "correct": false,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Large North American freshwater fish",
+          "predicted": "MUSKELLUNGE",
+          "expected": "BUFFALOFISH",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Nocturnal lemur with a long middle finger",
+          "predicted": "AYEAYE",
+          "expected": "AYEAYE",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Songbird famous for its beautiful evening song",
+          "predicted": "NIGHTINGALE",
+          "expected": "NIGHTINGALE",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Shark with a distinctively shaped head",
+          "predicted": "HAMMERHEAD",
+          "expected": "HAMMERHEAD",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Larval stage of a butterfly or moth",
+          "predicted": "CATERPILLAR",
+          "expected": "CATERPILLAR",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Small, raccoon-like mammal of Central America",
+          "predicted": "COATI",
+          "expected": "CACOMISTLE",
+          "correct": false,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Large African antelope, also called a gnu",
+          "predicted": "WILDEBEEST",
+          "expected": "WILDEBEEST",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Large edible clam with a long siphon",
+          "predicted": "GEODUCK",
+          "expected": "GEODUCK",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8,
+      "pre_repair_correct": 12,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__movies__009",
+      "theme": "movies",
+      "difficulty": "hard",
+      "interlock_density": 0.229,
+      "total": 21,
+      "correct": 18,
+      "exact_match": 0.8571428571428571,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Branch of a river flowing away from the main stream",
+          "predicted": "DISTRIBUTION",
+          "expected": "DISTRIBUTARY",
+          "correct": false,
+          "missing": false
+        },
+        "A4": {
+          "clue": "A softly hit ball in baseball that stays in the infield",
+          "predicted": "BUNT",
+          "expected": "BUNT",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Scientific genus for a gluttonous mammal",
+          "predicted": "SUIS",
+          "expected": "GULO",
+          "correct": false,
+          "missing": false
+        },
+        "A12": {
+          "clue": "One who competes in fencing",
+          "predicted": "FENCER",
+          "expected": "FENCER",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Surgical treatment of the nervous system",
+          "predicted": "NEUROSURGERY",
+          "expected": "NEUROSURGERY",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A garment worn over the chest, often with a number",
+          "predicted": "BIB",
+          "expected": "BIB",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Gymnastics discipline involving apparatus like ribbons and hoops",
+          "predicted": "RHYTHMIC",
+          "expected": "RHYTHMIC",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Small rocky body orbiting the sun",
+          "predicted": "ASTEROID",
+          "expected": "ASTEROID",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "North American wild cat with a short tail",
+          "predicted": "BOBCAT",
+          "expected": "BOBCAT",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "A vast, flat, sandy region in a desert",
+          "predicted": "ERG",
+          "expected": "ERG",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "The offspring of two different species or varieties",
+          "predicted": "HYBRID",
+          "expected": "HYBRID",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Study of the distribution of species geographically",
+          "predicted": "BIOGEOGRAPHY",
+          "expected": "BIOGEOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Thunderstorm cloud",
+          "predicted": "CUMULONIMBUS",
+          "expected": "CUMULONIMBUS",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "A breed of horse typically used for racing",
+          "predicted": "THOROUGHBREED",
+          "expected": "THOROUGHBRED",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Rate of change of velocity",
+          "predicted": "ACCELERATION",
+          "expected": "ACCELERATION",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "The study of groundwater",
+          "predicted": "HYDROGEOLOGY",
+          "expected": "HYDROGEOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Referring to processes within the earth's crust causing large-scale structural deformation",
+          "predicted": "TECTONIC",
+          "expected": "TECTONIC",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "A winning serve that the opponent cannot touch",
+          "predicted": "ACE",
+          "expected": "ACE",
+          "correct": true,
+          "missing": false
+        },
+        "D18": {
+          "clue": "Abbreviation for teaspoon",
+          "predicted": "TSP",
+          "expected": "TSP",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7619047619047619,
+      "pre_repair_correct": 16,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__movies__019",
+      "theme": "movies",
+      "difficulty": "hard",
+      "interlock_density": 0.2093,
+      "total": 19,
+      "correct": 16,
+      "exact_match": 0.8421052631578947,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "Having or relating to rock strata that are parallel",
+          "predicted": "STRATIAL",
+          "expected": "ISOCLINAL",
+          "correct": false,
+          "missing": false
+        },
+        "A7": {
+          "clue": "A container for sports gear, or a legal matter",
+          "predicted": "CASE",
+          "expected": "CASE",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "sea bream, often grilled",
+          "predicted": "DORADE",
+          "expected": "DORADE",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Grain used to make dark bread",
+          "predicted": "RYE",
+          "expected": "RYE",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Ultimate goal for many competitive endeavors",
+          "predicted": "CHAMPIONSHIP",
+          "expected": "CHAMPIONSHIP",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A high, wispy cloud",
+          "predicted": "CIRRUS",
+          "expected": "CIRRUS",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A black powdery or powdery substance produced by incomplete combustion",
+          "predicted": "SOOT",
+          "expected": "SOOT",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Fried potato pancake, traditionally eaten during Hanukkah",
+          "predicted": "LATKE",
+          "expected": "LATKE",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "The combining power of an element",
+          "predicted": "VALENCE",
+          "expected": "VALENCE",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "The study of rock layers",
+          "predicted": "STRATIGRAPHY",
+          "expected": "STRATIGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "The study of chemical processes within living organisms",
+          "predicted": "BIOCHEMISTRY",
+          "expected": "BIOCHEMISTRY",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Study of bacteria",
+          "predicted": "BACTERIOLOGY",
+          "expected": "BACTERIOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A defensive player in volleyball or soccer, often with freedom of movement",
+          "predicted": "LIBERO",
+          "expected": "LIBERO",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "The process of restricting a set of values to a smaller set of discrete values",
+          "predicted": "QUANTIZATION",
+          "expected": "QUANTIZATION",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "High-level patchy cloud",
+          "predicted": "CIRROCUMULUS",
+          "expected": "CIRROCUMULUS",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Instrument measuring spectral distribution",
+          "predicted": "SPECTROMETER",
+          "expected": "SPECTROMETER",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Swiss cheese that melts well",
+          "predicted": "EMMENTA",
+          "expected": "GRUYERE",
+          "correct": false,
+          "missing": false
+        },
+        "D16": {
+          "clue": "Wet, spongy ground with high acidity, often a peat deposit",
+          "predicted": "MUG",
+          "expected": "BOG",
+          "correct": false,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.631578947368421,
+      "pre_repair_correct": 12,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__music__003",
+      "theme": "music",
+      "difficulty": "hard",
+      "interlock_density": 0.2222,
+      "total": 20,
+      "correct": 16,
+      "exact_match": 0.8,
+      "solved": false,
+      "per_entry": {
+        "A2": {
+          "clue": "A small, aggregate fruit, often red",
+          "predicted": "RASPBERRY",
+          "expected": "RASPBERRY",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "A type of chili pepper, a hybrid of poblano",
+          "predicted": "ANCHOE",
+          "expected": "MULATO",
+          "correct": false,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Variant of a chemical substance with a different number of neutrons",
+          "predicted": "ISOTOPE",
+          "expected": "ISOTOPE",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "A letter, or a golf ball stand",
+          "predicted": "TEE",
+          "expected": "TEE",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A long, narrow inlet of the sea, formed by the partial submergence of a river valley",
+          "predicted": "RIA",
+          "expected": "RIA",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Doctor specializing in the heart",
+          "predicted": "CARDIOLOGIST",
+          "expected": "CARDIOLOGIST",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A similar sport to bobsled but with a single sled",
+          "predicted": "LUGE",
+          "expected": "LUGE",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "A rounded hill shaped by glacial erosion",
+          "predicted": "DRUML",
+          "expected": "ROCHE",
+          "correct": false,
+          "missing": false
+        },
+        "A17": {
+          "clue": "A smooth, glossy coating",
+          "predicted": "GLAZE",
+          "expected": "GLAZE",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Abbreviation for teaspoon",
+          "predicted": "TSP",
+          "expected": "TSP",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "The study of pollen and spores",
+          "predicted": "PALYNOLOGY",
+          "expected": "PALYNOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "One who charts the world, often with a compass and ruler",
+          "predicted": "CARTOPRINTER",
+          "expected": "CARTOGRAPHER",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Instrument measuring spectral distribution",
+          "predicted": "SPECTROMETER",
+          "expected": "SPECTROMETER",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Study of bacteria",
+          "predicted": "BACTERIOLOGY",
+          "expected": "BACTERIOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "A streamlined rock ridge sculpted by wind erosion in arid environments",
+          "predicted": "YARDANG",
+          "expected": "YARDANG",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Surgical treatment of the nervous system",
+          "predicted": "NEUROSURGERY",
+          "expected": "NEUROSURGERY",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "The study of rock layers",
+          "predicted": "STRATIGRAPHY",
+          "expected": "STRATIGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Swimming performed in perfect unison",
+          "predicted": "SYNCHRONIED",
+          "expected": "SYNCHRONISED",
+          "correct": false,
+          "missing": false
+        },
+        "D16": {
+          "clue": "Slender, cat-like African carnivore",
+          "predicted": "GENET",
+          "expected": "GENET",
+          "correct": true,
+          "missing": false
+        },
+        "D19": {
+          "clue": "Noisy, colorful bird of the crow family",
+          "predicted": "JAY",
+          "expected": "JAY",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8,
+      "pre_repair_correct": 16,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__music__013",
+      "theme": "music",
+      "difficulty": "hard",
+      "interlock_density": 0.2205,
+      "total": 19,
+      "correct": 15,
+      "exact_match": 0.7894736842105263,
+      "solved": false,
+      "per_entry": {
+        "A3": {
+          "clue": "Rate of change of velocity",
+          "predicted": "ACCELERATION",
+          "expected": "ACCELERATION",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "One who charts the world, often with a compass and ruler",
+          "predicted": "CARTOGRAPHER",
+          "expected": "CARTOGRAPHER",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "snake-like fish, often grilled",
+          "predicted": "EEL",
+          "expected": "EEL",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Ultimate goal for many competitive endeavors",
+          "predicted": "PODIUMFINISH",
+          "expected": "CHAMPIONSHIP",
+          "correct": false,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Collection of objects, or a part of a tennis match",
+          "predicted": "SET",
+          "expected": "SET",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Surgical treatment of the nervous system",
+          "predicted": "NEUROSURGERY",
+          "expected": "NEUROSURGERY",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Force directed away from a fixed point",
+          "predicted": "OUTWARDFORCE",
+          "expected": "CENTRIFUGAL",
+          "correct": false,
+          "missing": false
+        },
+        "A18": {
+          "clue": "A dark, dense rye bread",
+          "predicted": "PUMPERNICKEL",
+          "expected": "PUMPERNICKEL",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Stinging insect, often predatory",
+          "predicted": "WASP",
+          "expected": "WASP",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Cat-like mammal known for its coffee beans",
+          "predicted": "CIVET",
+          "expected": "CIVET",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "High-level patchy cloud",
+          "predicted": "CIRROCUMULUS",
+          "expected": "CIRROCUMULUS",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "A similar sport to bobsled but with a single sled",
+          "predicted": "LUGE",
+          "expected": "LUGE",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "venomous marine fish, often used in stews",
+          "predicted": "SCORPIONFISH",
+          "expected": "SCORPIONFISH",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "A horse race over obstacles",
+          "predicted": "STEEPLECHASE",
+          "expected": "STEEPLECHASE",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Repetition of initial consonant sounds",
+          "predicted": "ALLITERATION",
+          "expected": "ALLITERATION",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "A type of arid or semi-arid landscape, especially in southern Africa",
+          "predicted": "SAVANNA",
+          "expected": "KAROO",
+          "correct": false,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Characterized by or requiring only a small amount of moisture",
+          "predicted": "DRYNESS",
+          "expected": "XERIC",
+          "correct": false,
+          "missing": false
+        },
+        "D17": {
+          "clue": "A small shot in golf",
+          "predicted": "CHIP",
+          "expected": "CHIP",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.5789473684210527,
+      "pre_repair_correct": 11,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__music__023",
+      "theme": "music",
+      "difficulty": "hard",
+      "interlock_density": 0.2188,
+      "total": 21,
+      "correct": 18,
+      "exact_match": 0.8571428571428571,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Spotted South American feline, a 'dwarf leopard'",
+          "predicted": "OCELOT",
+          "expected": "OCELOT",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "Originating from within",
+          "predicted": "ENDOGENIC",
+          "expected": "AUTOGENIC",
+          "correct": false,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Emission of light by a substance not resulting from heat",
+          "predicted": "LUMINESCENCE",
+          "expected": "LUMINESCENCE",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "A saddle or depression between two mountain peaks",
+          "predicted": "COL",
+          "expected": "COL",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "The process of restricting a set of values to a smaller set of discrete values",
+          "predicted": "QUANTIZATION",
+          "expected": "QUANTIZATION",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Line of items, or propelling a boat with oars",
+          "predicted": "ROW",
+          "expected": "ROW",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Study of ancient life forms through their remains",
+          "predicted": "PALEONTOLOGY",
+          "expected": "PALEONTOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Study of bacteria",
+          "predicted": "BACTERIOLOGY",
+          "expected": "BACTERIOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Long-haired bovine found in the Himalayas",
+          "predicted": "YAK",
+          "expected": "YAK",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "High-level patchy cloud",
+          "predicted": "CIRROCUMULUS",
+          "expected": "CIRROCUMULUS",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Puffy white cloud",
+          "predicted": "CUMULUS",
+          "expected": "CUMULUS",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A sharp, pyramid-shaped peak formed by glacial erosion",
+          "predicted": "CORN",
+          "expected": "HORN",
+          "correct": false,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Study of inland waters",
+          "predicted": "LIMNOLOGY",
+          "expected": "LIMNOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Sun-centered model of the solar system",
+          "predicted": "HELIOCENTRIC",
+          "expected": "HELIOCENTRIC",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Large black bird, known for intelligence",
+          "predicted": "CROW",
+          "expected": "CROW",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Study of reaction rates in chemistry",
+          "predicted": "KINETICS",
+          "expected": "KINETICS",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Fried squid, often served as an appetizer",
+          "predicted": "CALAMARI",
+          "expected": "CALAMARI",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Largest living lemur, known for its loud song",
+          "predicted": "INDRI",
+          "expected": "INDRI",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "Particle that transmits forces",
+          "predicted": "FORCE",
+          "expected": "BOSON",
+          "correct": false,
+          "missing": false
+        },
+        "D18": {
+          "clue": "The part of a seed plant that contains the female gamete",
+          "predicted": "OVULE",
+          "expected": "OVULE",
+          "correct": true,
+          "missing": false
+        },
+        "D19": {
+          "clue": "A single-celled fungus used in baking and brewing",
+          "predicted": "YEAST",
+          "expected": "YEAST",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.6190476190476191,
+      "pre_repair_correct": 13,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__nature__008",
+      "theme": "nature",
+      "difficulty": "hard",
+      "interlock_density": 0.2314,
+      "total": 19,
+      "correct": 17,
+      "exact_match": 0.8947368421052632,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "A curved sword used in fencing",
+          "predicted": "SABER",
+          "expected": "SABRE",
+          "correct": false,
+          "missing": false
+        },
+        "A6": {
+          "clue": "peppery green salad leaf",
+          "predicted": "ARUGULA",
+          "expected": "ARUGULA",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "snake-like fish, often grilled",
+          "predicted": "EEL",
+          "expected": "EEL",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Effect causing a change in frequency of a wave",
+          "predicted": "DOPPLER",
+          "expected": "DOPPLER",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Long-legged wading bird",
+          "predicted": "HERON",
+          "expected": "HERON",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A surface of erosion or non-deposition representing a gap in the geologic record",
+          "predicted": "UNCONFORMITY",
+          "expected": "UNCONFORMITY",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Referring to events after the contest",
+          "predicted": "POSTGAME",
+          "expected": "POSTGAME",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Rise and fall of sea levels due to gravity of moon and sun",
+          "predicted": "TIDE",
+          "expected": "TIDE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A name of a place, especially one derived from a topographical feature",
+          "predicted": "TOPONYM",
+          "expected": "TOPONYM",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Branch of astronomy dealing with physics",
+          "predicted": "ASTROPHYSICS",
+          "expected": "ASTROPHYSICS",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "fast-swimming pelagic fish",
+          "predicted": "TUNNY",
+          "expected": "WAHOO",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "A dark, dense rye bread",
+          "predicted": "PUMPERNICKEL",
+          "expected": "PUMPERNICKEL",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Ability of certain materials to conduct electric current with no resistance",
+          "predicted": "SUPERCONDUCT",
+          "expected": "SUPERCONDUCT",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "The study of chemical processes within living organisms",
+          "predicted": "BIOCHEMISTRY",
+          "expected": "BIOCHEMISTRY",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Study of ancient life forms through their remains",
+          "predicted": "PALEONTOLOGY",
+          "expected": "PALEONTOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "A hard, dark, glasslike volcanic rock formed by the rapid solidification of lava",
+          "predicted": "OBSIDIAN",
+          "expected": "OBSIDIAN",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "A vast, flat, sandy region in a desert",
+          "predicted": "ERG",
+          "expected": "ERG",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7894736842105263,
+      "pre_repair_correct": 15,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__nature__018",
+      "theme": "nature",
+      "difficulty": "hard",
+      "interlock_density": 0.1951,
+      "total": 17,
+      "correct": 15,
+      "exact_match": 0.8823529411764706,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Japanese herb with a unique minty-basil flavor",
+          "predicted": "SHISO",
+          "expected": "SHISO",
+          "correct": true,
+          "missing": false
+        },
+        "A4": {
+          "clue": "A player in the game of baseball",
+          "predicted": "BALLPLAYERS",
+          "expected": "BASEBALLER",
+          "correct": false,
+          "missing": false
+        },
+        "A10": {
+          "clue": "A letter, or a golf ball stand",
+          "predicted": "TEE",
+          "expected": "TEE",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Far away from inhabited regions",
+          "predicted": "REMOTE",
+          "expected": "REMOTE",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A South American tuber, related to the potato",
+          "predicted": "OCA",
+          "expected": "OCA",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "The study of the causes and distribution of disease",
+          "predicted": "EPIDEMIOLOGY",
+          "expected": "EPIDEMIOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "The physics of the Earth",
+          "predicted": "GEOPHYSICS",
+          "expected": "GEOPHYSICS",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "refreshing herb often in desserts or teas",
+          "predicted": "MINT",
+          "expected": "MINT",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A large room or building equipped for gymnastics and other physical exercise",
+          "predicted": "GYMNASIUM",
+          "expected": "GYMNASIUM",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Instrument measuring spectral distribution",
+          "predicted": "SPECTROMETER",
+          "expected": "SPECTROMETER",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Indian dish made of spiced pulses",
+          "predicted": "DAL",
+          "expected": "DAL",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A device that uses centrifugal force to separate substances",
+          "predicted": "CENTRIFUGE",
+          "expected": "CENTRIFUGE",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Study of bacteria",
+          "predicted": "BACTERIOLOGY",
+          "expected": "BACTERIOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "The study of groundwater",
+          "predicted": "HYDROGEOLOGY",
+          "expected": "HYDROGEOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARISATION",
+          "expected": "POLARIZATION",
+          "correct": false,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Study of the distribution of species geographically",
+          "predicted": "BIOGEOGRAPHY",
+          "expected": "BIOGEOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.6470588235294118,
+      "pre_repair_correct": 11,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__sports__004",
+      "theme": "sports",
+      "difficulty": "hard",
+      "interlock_density": 0.2034,
+      "total": 18,
+      "correct": 17,
+      "exact_match": 0.9444444444444444,
+      "solved": false,
+      "per_entry": {
+        "A3": {
+          "clue": "A return to a former state of success",
+          "predicted": "COMEBACK",
+          "expected": "COMEBACK",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "A contest in which people or teams compete against each other",
+          "predicted": "MATCH",
+          "expected": "MATCH",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "A letter, or a golf ball stand",
+          "predicted": "TEE",
+          "expected": "TEE",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Place of residence, or base in baseball",
+          "predicted": "HOME",
+          "expected": "HOME",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "A first-year player in a professional sport",
+          "predicted": "ROOKIE",
+          "expected": "ROOKIE",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A competitive form of ice skating",
+          "predicted": "SPEEDSKATING",
+          "expected": "SPEEDSKATING",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A photographic image, or a forceful strike in a game",
+          "predicted": "SHOT",
+          "expected": "SHOT",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "A softly hit ball in baseball that stays in the infield",
+          "predicted": "BUNT",
+          "expected": "BUNT",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A type of sword used in fencing",
+          "predicted": "EPEE",
+          "expected": "EPEE",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Adding heavy objects to adjust balance or performance",
+          "predicted": "WEIGHTING",
+          "expected": "WEIGHTING",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Ultimate goal for many competitive endeavors",
+          "predicted": "CHAMPIONSHIP",
+          "expected": "CHAMPIONSHIP",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Riding a board towed by a motorboat",
+          "predicted": "WAKESURFING",
+          "expected": "WAKEBOARDING",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "The arrangement of body movements, often seen in figure skating or dance sport",
+          "predicted": "CHOREOGRAPHY",
+          "expected": "CHOREOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "The person who steers a racing boat",
+          "predicted": "COXSWAIN",
+          "expected": "COXSWAIN",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "A horse race over obstacles",
+          "predicted": "STEEPLECHASE",
+          "expected": "STEEPLECHASE",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Strength sport involving squat, bench press, and deadlift",
+          "predicted": "POWERLIFTING",
+          "expected": "POWERLIFTING",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "A breed of horse typically used for racing",
+          "predicted": "THOROUGHBRED",
+          "expected": "THOROUGHBRED",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Collection of objects, or a part of a tennis match",
+          "predicted": "SET",
+          "expected": "SET",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7777777777777778,
+      "pre_repair_correct": 14,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__sports__014",
+      "theme": "sports",
+      "difficulty": "hard",
+      "interlock_density": 0.1842,
+      "total": 17,
+      "correct": 13,
+      "exact_match": 0.7647058823529411,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Ultimate goal for many competitive endeavors",
+          "predicted": "CHAMPIONSHIP",
+          "expected": "CHAMPIONSHIP",
+          "correct": true,
+          "missing": false
+        },
+        "A4": {
+          "clue": "Modern Chinese martial art and performance sport",
+          "predicted": "KARATE",
+          "expected": "WUSHU",
+          "correct": false,
+          "missing": false
+        },
+        "A7": {
+          "clue": "A training hall for martial arts",
+          "predicted": "DOJO",
+          "expected": "DOJO",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Line of items, or propelling a boat with oars",
+          "predicted": "ROW",
+          "expected": "ROW",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "A breed of horse typically used for racing",
+          "predicted": "THOROUGHBRED",
+          "expected": "THOROUGHBRED",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Collection of objects, or a part of a tennis match",
+          "predicted": "SET",
+          "expected": "SET",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Professional basketball association, for short",
+          "predicted": "NBA",
+          "expected": "NBA",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "The leader of a sports team",
+          "predicted": "CAPTAIN",
+          "expected": "CAPTAIN",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A type of sword used in fencing",
+          "predicted": "EPEE",
+          "expected": "EPEE",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Game played by pushing discs down a long court",
+          "predicted": "CURLINGBOARD",
+          "expected": "SHUFFLEBOARD",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "The arrangement of body movements, often seen in figure skating or dance sport",
+          "predicted": "CHOREOGRAPHY",
+          "expected": "CHOREOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Riding a board towed by a motorboat",
+          "predicted": "KITESURFINGS",
+          "expected": "WAKEBOARDING",
+          "correct": false,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Bicycle designed for off-road cycling",
+          "predicted": "MOUNTAINBIKE",
+          "expected": "MOUNTAINBIKE",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "A drag-flick in field hockey",
+          "predicted": "SCOOPSTROKE",
+          "expected": "DRAGONFLICK",
+          "correct": false,
+          "missing": false
+        },
+        "D11": {
+          "clue": "The power to sustain prolonged physical or mental effort",
+          "predicted": "STAMINA",
+          "expected": "STAMINA",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "Speed of movement, or a measurement of distance",
+          "predicted": "PACE",
+          "expected": "PACE",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7058823529411765,
+      "pre_repair_correct": 12,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "hard__sports__024",
+      "theme": "sports",
+      "difficulty": "hard",
+      "interlock_density": 0.1709,
+      "total": 17,
+      "correct": 11,
+      "exact_match": 0.6470588235294118,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "An equestrian event judged on the horse's obedience and grace",
+          "predicted": "DRESSAGE",
+          "expected": "DRESSAGE",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "A container for sports gear, or a legal matter",
+          "predicted": "CASE",
+          "expected": "CASE",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Professional basketball association, for short",
+          "predicted": "NBA",
+          "expected": "NBA",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROSOCCERPLAY",
+          "expected": "PROFESSIONAL",
+          "correct": false,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Japanese martial art focusing on blending with an opponent's movement",
+          "predicted": "AIKIDO",
+          "expected": "AIKIDO",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "The way a horse moves",
+          "predicted": "GAIT",
+          "expected": "GAIT",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A garment worn over the chest, often with a number",
+          "predicted": "JER",
+          "expected": "BIB",
+          "correct": false,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A common pattern in skating routines",
+          "predicted": "FIGUREEIGHTS",
+          "expected": "FIGUREEIGHT",
+          "correct": false,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Race combining running and cycling",
+          "predicted": "DUATHLON",
+          "expected": "DUATHLON",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Swimming performed in perfect unison",
+          "predicted": "SYNCHRONIZED",
+          "expected": "SYNCHRONISED",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Bicycle designed for off-road cycling",
+          "predicted": "MOUNTAINBIKE",
+          "expected": "MOUNTAINBIKE",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "A drag-flick in field hockey",
+          "predicted": "SLAPSHOTGO",
+          "expected": "DRAGONFLICK",
+          "correct": false,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Game played by pushing discs down a long court",
+          "predicted": "SHUFFLEBOARD",
+          "expected": "SHUFFLEBOARD",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Ultimate goal for many competitive endeavors",
+          "predicted": "CHAMPIONSHIP",
+          "expected": "CHAMPIONSHIP",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "A competitive form of ice skating",
+          "predicted": "SINGLESKATING",
+          "expected": "SPEEDSKATING",
+          "correct": false,
+          "missing": false
+        },
+        "D11": {
+          "clue": "National symbol, or a marker on a golf green",
+          "predicted": "FLAG",
+          "expected": "FLAG",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "A winning serve that the opponent cannot touch",
+          "predicted": "ACE",
+          "expected": "ACE",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.5294117647058824,
+      "pre_repair_correct": 9,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__animals__000",
+      "theme": "animals",
+      "difficulty": "medium",
+      "interlock_density": 0.1864,
+      "total": 18,
+      "correct": 15,
+      "exact_match": 0.8333333333333334,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Large, hairy social insect",
+          "predicted": "BUMBLEBEE",
+          "expected": "BUMBLEBEE",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Nocturnal beetle that produces light",
+          "predicted": "FIREFLY",
+          "expected": "FIREFLY",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Large social wasp",
+          "predicted": "HORNET",
+          "expected": "HORNET",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Large African semi-aquatic mammal",
+          "predicted": "HIPPOPOTAMUS",
+          "expected": "HIPPOPOTAMUS",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "North American burrowing rodent",
+          "predicted": "GROUND",
+          "expected": "GOPHER",
+          "correct": false,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Monkey with a striking red face",
+          "predicted": "MANDRIL",
+          "expected": "UAKARI",
+          "correct": false,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Sessile marine invertebrate with stinging tentacles",
+          "predicted": "ANEMONE",
+          "expected": "ANEMONE",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Large North American freshwater fish",
+          "predicted": "BUFFALO",
+          "expected": "BUFFALOFISH",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Flying insect known for producing honey",
+          "predicted": "BEE",
+          "expected": "BEE",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Snake-like fish",
+          "predicted": "EEL",
+          "expected": "EEL",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Large flightless bird native to Australia",
+          "predicted": "EMU",
+          "expected": "EMU",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Larval stage of a butterfly or moth",
+          "predicted": "CATERPILLAR",
+          "expected": "CATERPILLAR",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Songbird famous for its beautiful evening song",
+          "predicted": "NIGHTINGALE",
+          "expected": "NIGHTINGALE",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Jumping insect with long hind legs",
+          "predicted": "GRASSHOPPER",
+          "expected": "GRASSHOPPER",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Small to medium-sized hound dog",
+          "predicted": "BEAGLE",
+          "expected": "BEAGLE",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Venomous snake with a warning tail",
+          "predicted": "RATTLESNAKE",
+          "expected": "RATTLESNAKE",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Tiny bird that hovers and drinks nectar",
+          "predicted": "HUMMINGBIRD",
+          "expected": "HUMMINGBIRD",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "Stoat in its white winter coat",
+          "predicted": "ERMINE",
+          "expected": "ERMINE",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7777777777777778,
+      "pre_repair_correct": 14,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__music__003",
+      "theme": "music",
+      "difficulty": "medium",
+      "interlock_density": 0.2295,
+      "total": 20,
+      "correct": 17,
+      "exact_match": 0.85,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "A winning serve that the opponent cannot touch",
+          "predicted": "ACE",
+          "expected": "ACE",
+          "correct": true,
+          "missing": false
+        },
+        "A6": {
+          "clue": "Gaining possession of the ball after a missed shot",
+          "predicted": "REBOUNDED",
+          "expected": "REBOUND",
+          "correct": false,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Dried plums",
+          "predicted": "PRUNES",
+          "expected": "PRUNES",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Someone who competes in a speed event",
+          "predicted": "RACER",
+          "expected": "RACER",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Omnivorous domesticated mammal with a short snout",
+          "predicted": "PIG",
+          "expected": "PIG",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Study of the mechanics of living body",
+          "predicted": "BIOMECHANICS",
+          "expected": "BIOMECHANICS",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Indian dish made of spiced pulses",
+          "predicted": "DAL",
+          "expected": "DAL",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Mineral used to season food",
+          "predicted": "SALT",
+          "expected": "SALT",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Hard, granular Italian cheese",
+          "predicted": "PARMESAN",
+          "expected": "PARMESAN",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Strait or narrow sea between two landmasses",
+          "predicted": "CHANNEL",
+          "expected": "CHANNEL",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Italian whey cheese, used in lasagna",
+          "predicted": "RICOTTA",
+          "expected": "RICOTTA",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "An unearned point or advantage, usually not intended",
+          "predicted": "BONDOGAB",
+          "expected": "FREEBIE",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARIZATION",
+          "expected": "POLARIZATION",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Between mountains",
+          "predicted": "INTERMOUNTAI",
+          "expected": "INTERMONTANE",
+          "correct": false,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Quantum phenomenon where particles are linked",
+          "predicted": "ENTANGLEMENT",
+          "expected": "ENTANGLEMENT",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Study of the interaction between matter and electromagnetic radiation",
+          "predicted": "SPECTROSCOPY",
+          "expected": "SPECTROSCOPY",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "An oval reproductive body laid by birds",
+          "predicted": "EGG",
+          "expected": "EGG",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "A type of ski race that emphasizes speed",
+          "predicted": "DOWNHILL",
+          "expected": "DOWNHILL",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "The player behind home plate in baseball",
+          "predicted": "CATCHER",
+          "expected": "CATCHER",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.75,
+      "pre_repair_correct": 15,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__music__013",
+      "theme": "music",
+      "difficulty": "medium",
+      "interlock_density": 0.2331,
+      "total": 22,
+      "correct": 16,
+      "exact_match": 0.7272727272727273,
+      "solved": false,
+      "per_entry": {
+        "A1": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDRUN",
+          "expected": "SNOWBOARDING",
+          "correct": false,
+          "missing": false
+        },
+        "A5": {
+          "clue": "A martial art focused on throws and grappling",
+          "predicted": "JUDO",
+          "expected": "JUDO",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Elevated ground",
+          "predicted": "CRAGGY",
+          "expected": "UPLAND",
+          "correct": false,
+          "missing": false
+        },
+        "A11": {
+          "clue": "American whiskey made primarily from corn",
+          "predicted": "BOURBON",
+          "expected": "BOURBON",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Repetition of initial consonant sounds",
+          "predicted": "ALLITERATION",
+          "expected": "ALLITERATION",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Barrier constructed to hold back water and raise its level",
+          "predicted": "DAM",
+          "expected": "DAM",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Medium-sized tubular pasta",
+          "predicted": "ZITI",
+          "expected": "ZITI",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "A penalty for a player being in an illegal position",
+          "predicted": "OFFSIDE",
+          "expected": "OFFSIDES",
+          "correct": false,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Mexican dish in a folded tortilla",
+          "predicted": "TAMALE",
+          "expected": "TACO",
+          "correct": false,
+          "missing": false
+        },
+        "A20": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "The line where land meets sea or ocean",
+          "predicted": "SHORELINE",
+          "expected": "SHORELINE",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "The expanse of salt water that covers most of the earth's surface",
+          "predicted": "SEA",
+          "expected": "SEA",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Rodent larger than a mouse",
+          "predicted": "RAT",
+          "expected": "RAT",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "A decisive point that ends a contest immediately",
+          "predicted": "SUDDEN",
+          "expected": "SUDDEN",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Study of the interaction between matter and electromagnetic radiation",
+          "predicted": "PHOTOCHEMISTRY",
+          "expected": "SPECTROSCOPY",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Organic compound that serves as a source of energy for living organisms",
+          "predicted": "CARBOHYDRATE",
+          "expected": "CARBOHYDRATE",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARIZATION",
+          "expected": "POLARIZATION",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Between mountains",
+          "predicted": "INTERMOUNTA",
+          "expected": "INTERMONTANE",
+          "correct": false,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Interaction between two different organisms living in close physical association",
+          "predicted": "SYMBIOSIS",
+          "expected": "SYMBIOSIS",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "America's favorite pastime often involves hitting a ball with a bat",
+          "predicted": "BASEBALL",
+          "expected": "BASEBALL",
+          "correct": true,
+          "missing": false
+        },
+        "D19": {
+          "clue": "A mesh barrier in various games",
+          "predicted": "NET",
+          "expected": "NET",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.5909090909090909,
+      "pre_repair_correct": 13,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__music__023",
+      "theme": "music",
+      "difficulty": "medium",
+      "interlock_density": 0.265,
+      "total": 22,
+      "correct": 20,
+      "exact_match": 0.9090909090909091,
+      "solved": false,
+      "per_entry": {
+        "A2": {
+          "clue": "Equipment for underwater breathing, used in deep diving",
+          "predicted": "SNORK",
+          "expected": "SCUBA",
+          "correct": false,
+          "missing": false
+        },
+        "A4": {
+          "clue": "popular game fish, freshwater or saltwater",
+          "predicted": "BASS",
+          "expected": "BASS",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "The standard number of strokes for a hole or course in golf",
+          "predicted": "PAR",
+          "expected": "PAR",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Monastery or community of monks",
+          "predicted": "ABBEY",
+          "expected": "ABBEY",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A metallic chemical element, symbol Zn",
+          "predicted": "ZINC",
+          "expected": "ZINC",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Flying insect known for producing honey",
+          "predicted": "BEE",
+          "expected": "BEE",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Study of the nervous system",
+          "predicted": "NEUROSCIENCE",
+          "expected": "NEUROSCIENCE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "grain often eaten as porridge",
+          "predicted": "OATS",
+          "expected": "OATS",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "A shape of track for some races",
+          "predicted": "OVAL",
+          "expected": "OVAL",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Liquid dish, often served hot",
+          "predicted": "SOUP",
+          "expected": "SOUP",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "A tropical storm in the region of the Indian or western Pacific oceans",
+          "predicted": "TYPHOON",
+          "expected": "TYPHOON",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "A beam of light",
+          "predicted": "RAY",
+          "expected": "RAY",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A slow-moving stream or marshy area",
+          "predicted": "BRAEK",
+          "expected": "BAYOU",
+          "correct": false,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Repetition of initial consonant sounds",
+          "predicted": "ALLITERATION",
+          "expected": "ALLITERATION",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Study of the interaction between matter and electromagnetic radiation",
+          "predicted": "SPECTROSCOPY",
+          "expected": "SPECTROSCOPY",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Study of ancient life forms through their remains",
+          "predicted": "PALEONTOLOGY",
+          "expected": "PALEONTOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "The study of the distribution of species and ecosystems in space and time",
+          "predicted": "BIOGEOGRAPHY",
+          "expected": "BIOGEOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "Flow of electrical charge",
+          "predicted": "CURRENT",
+          "expected": "CURRENT",
+          "correct": true,
+          "missing": false
+        },
+        "D19": {
+          "clue": "A hot beverage made from dried leaves",
+          "predicted": "TEA",
+          "expected": "TEA",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.9090909090909091,
+      "pre_repair_correct": 20,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__nature__008",
+      "theme": "nature",
+      "difficulty": "medium",
+      "interlock_density": 0.2326,
+      "total": 22,
+      "correct": 18,
+      "exact_match": 0.8181818181818182,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "Baked dish with a pastry crust",
+          "predicted": "PIE",
+          "expected": "PIE",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "Organism that cannot produce its own food",
+          "predicted": "HETEROTROPH",
+          "expected": "HETEROTROPH",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Noisy, colorful bird of the crow family",
+          "predicted": "JAY",
+          "expected": "JAY",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Male fowl that crows",
+          "predicted": "ROOSTER",
+          "expected": "ROOSTER",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Small, pulpy, and often edible fruits",
+          "predicted": "BERRIES",
+          "expected": "BERRIES",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Quantum phenomenon where particles are linked",
+          "predicted": "ENTANGLEDMENT",
+          "expected": "ENTANGLEMENT",
+          "correct": false,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Mineral used to season food",
+          "predicted": "SALT",
+          "expected": "SALT",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Single-stranded nucleic acid",
+          "predicted": "RNA",
+          "expected": "RNA",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Piece of land surrounded by water",
+          "predicted": "ISLAND",
+          "expected": "ISLAND",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "To move quickly to avoid something",
+          "predicted": "FLEEQ",
+          "expected": "DODGE",
+          "correct": false,
+          "missing": false
+        },
+        "A19": {
+          "clue": "A moderate pace for a horse",
+          "predicted": "TROT",
+          "expected": "TROT",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "To estimate a value within a known range",
+          "predicted": "INTERPOLATE",
+          "expected": "INTERPOLATE",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "A piece of land almost surrounded by water",
+          "predicted": "KEY",
+          "expected": "PEN",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "ONECOINSTALL",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "All the waters on the earth's surface",
+          "predicted": "HYDROSPHERE",
+          "expected": "HYDROSPHERE",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Study of ancient life forms through their remains",
+          "predicted": "PALEONTOLOGY",
+          "expected": "PALEONTOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Protection of animals, plants, and natural resources",
+          "predicted": "CONSERVATION",
+          "expected": "CONSERVATION",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "Rodent larger than a mouse",
+          "predicted": "RAT",
+          "expected": "RAT",
+          "correct": true,
+          "missing": false
+        },
+        "D18": {
+          "clue": "Diagrammatic representation of an area of land or sea",
+          "predicted": "MAP",
+          "expected": "MAP",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7727272727272727,
+      "pre_repair_correct": 17,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__nature__018",
+      "theme": "nature",
+      "difficulty": "medium",
+      "interlock_density": 0.2574,
+      "total": 23,
+      "correct": 20,
+      "exact_match": 0.8695652173913043,
+      "solved": false,
+      "per_entry": {
+        "A3": {
+          "clue": "A pass that leads directly to a score",
+          "predicted": "ASSIST",
+          "expected": "ASSIST",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "Number of waves that pass a fixed point in unit time",
+          "predicted": "FREQUENCY",
+          "expected": "FREQUENCY",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "A close group of players consulting together",
+          "predicted": "HUDDLE",
+          "expected": "HUDDLE",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Spicy Indian stew with meat or vegetables",
+          "predicted": "CURRY",
+          "expected": "CURRY",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Small individual baked cake, often sweet",
+          "predicted": "MUFFIN",
+          "expected": "MUFFIN",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Coated with hardened sugar",
+          "predicted": "CANDIED",
+          "expected": "CANDIED",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Protection of animals, plants, and natural resources",
+          "predicted": "CONSERVATION",
+          "expected": "CONSERVATION",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Garlic-flavored mayonnaise",
+          "predicted": "AIOLI",
+          "expected": "AIOLI",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "A decisive point that ends a contest immediately",
+          "predicted": "MATCHP",
+          "expected": "SUDDEN",
+          "correct": false,
+          "missing": false
+        },
+        "A22": {
+          "clue": "Large flightless bird of South America",
+          "predicted": "RHEA",
+          "expected": "RHEA",
+          "correct": true,
+          "missing": false
+        },
+        "A23": {
+          "clue": "Organism that breaks down dead organic material",
+          "predicted": "DECOMPOSER",
+          "expected": "DECOMPOSER",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Snake-like fish",
+          "predicted": "EEL",
+          "expected": "EEL",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Dry fruit with a hard shell",
+          "predicted": "NUT",
+          "expected": "NUT",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Game played by pushing discs down a long court",
+          "predicted": "SHUFFLEBOARD",
+          "expected": "SHUFFLEBOARD",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "A chemical element, symbol I",
+          "predicted": "IODINE",
+          "expected": "IODINE",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Small pegs for resting golf balls",
+          "predicted": "TEES",
+          "expected": "TEES",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMPLIMENTS",
+          "expected": "COMMENSALISM",
+          "correct": false,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Study of oceans",
+          "predicted": "OCEANOGRAPHY",
+          "expected": "OCEANOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Swimming discipline performed in unison",
+          "predicted": "SYNCHRONIZED",
+          "expected": "SYNCHRONIZED",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "An athlete who competes in the shot put",
+          "predicted": "SHOTPUTTER",
+          "expected": "SHOTPUTTER",
+          "correct": true,
+          "missing": false
+        },
+        "D19": {
+          "clue": "Any of a group of eukaryotic organisms that include molds and mushrooms",
+          "predicted": "FUNGIY",
+          "expected": "FUNGUS",
+          "correct": false,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7391304347826086,
+      "pre_repair_correct": 17,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__science__002",
+      "theme": "science",
+      "difficulty": "medium",
+      "interlock_density": 0.1736,
+      "total": 16,
+      "correct": 14,
+      "exact_match": 0.875,
+      "solved": false,
+      "per_entry": {
+        "A4": {
+          "clue": "Study of humanity",
+          "predicted": "ANTHROPOLOGY",
+          "expected": "ANTHROPOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Muscular organ that pumps blood throughout the body",
+          "predicted": "HEART",
+          "expected": "HEART",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "A representation used to explain or predict phenomena",
+          "predicted": "MODEL",
+          "expected": "MODEL",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "A natural satellite of a planet",
+          "predicted": "MOON",
+          "expected": "MOON",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Quantum phenomenon where particles are linked",
+          "predicted": "ENTANGLEMENT",
+          "expected": "ENTANGLEMENT",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "To emerge from an egg",
+          "predicted": "HATCH",
+          "expected": "HATCH",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Number of waves that pass a fixed point in unit time",
+          "predicted": "FREQUENCY",
+          "expected": "FREQUENCY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Atom or molecule with an electric charge",
+          "predicted": "ION",
+          "expected": "ION",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Surgical treatment of the nervous system",
+          "predicted": "NEUROSURGERY",
+          "expected": "NEUROSURGERY",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARISATION",
+          "expected": "POLARIZATION",
+          "correct": false,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Study of the nervous system",
+          "predicted": "NEUROSCIENCE",
+          "expected": "NEUROSCIENCE",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Doctor specializing in the heart",
+          "predicted": "CARDIOLOGIST",
+          "expected": "CARDIOLOGIST",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "To estimate values beyond the known range",
+          "predicted": "EXTRAPOLATE",
+          "expected": "EXTRAPOLATE",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Organism that feeds on dead organic matter",
+          "predicted": "SAPROTROPH",
+          "expected": "DETRITIVORE",
+          "correct": false,
+          "missing": false
+        },
+        "D14": {
+          "clue": "A fixed share or number",
+          "predicted": "QUOTA",
+          "expected": "QUOTA",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8125,
+      "pre_repair_correct": 13,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__science__012",
+      "theme": "science",
+      "difficulty": "medium",
+      "interlock_density": 0.2034,
+      "total": 17,
+      "correct": 17,
+      "exact_match": 1.0,
+      "solved": true,
+      "per_entry": {
+        "A2": {
+          "clue": "The offspring of two different species or varieties",
+          "predicted": "HYBRID",
+          "expected": "HYBRID",
+          "correct": true,
+          "missing": false
+        },
+        "A4": {
+          "clue": "A chemical element, symbol I",
+          "predicted": "IODINE",
+          "expected": "IODINE",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Rate of change of velocity",
+          "predicted": "ACCELERATION",
+          "expected": "ACCELERATION",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Protection of animals, plants, and natural resources",
+          "predicted": "CONSERVATION",
+          "expected": "CONSERVATION",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Organisms like yeasts and molds",
+          "predicted": "FUNGI",
+          "expected": "FUNGI",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Large ball of gas that generates light and heat",
+          "predicted": "STAR",
+          "expected": "STAR",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A beam of light",
+          "predicted": "RAY",
+          "expected": "RAY",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Organism that cannot produce its own food",
+          "predicted": "HETEROTROPH",
+          "expected": "HETEROTROPH",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "A mixture of metals",
+          "predicted": "ALLOY",
+          "expected": "ALLOY",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "An unsaturated hydrocarbon containing one or more triple bonds",
+          "predicted": "ALKYNE",
+          "expected": "ALKYNE",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Large naturally occurring community of flora and fauna occupying a major habitat",
+          "predicted": "BIOME",
+          "expected": "BIOME",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "The study of chemical processes within living organisms",
+          "predicted": "BIOCHEMISTRY",
+          "expected": "BIOCHEMISTRY",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Study of oceans",
+          "predicted": "OCEANOGRAPHY",
+          "expected": "OCEANOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Surgical treatment of the nervous system",
+          "predicted": "NEUROSURGERY",
+          "expected": "NEUROSURGERY",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Study of the interaction between matter and electromagnetic radiation",
+          "predicted": "SPECTROSCOPY",
+          "expected": "SPECTROSCOPY",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARIZATION",
+          "expected": "POLARIZATION",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Study of the bodily structure of humans, animals, or other living organisms",
+          "predicted": "ANATOMY",
+          "expected": "ANATOMY",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8235294117647058,
+      "pre_repair_correct": 14,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__science__022",
+      "theme": "science",
+      "difficulty": "medium",
+      "interlock_density": 0.15,
+      "total": 16,
+      "correct": 16,
+      "exact_match": 1.0,
+      "solved": true,
+      "per_entry": {
+        "A1": {
+          "clue": "A type of tree known for its quivering leaves",
+          "predicted": "ASPEN",
+          "expected": "ASPEN",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "The base unit of thermodynamic temperature",
+          "predicted": "KELVIN",
+          "expected": "KELVIN",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "Rate at which someone or something is able to move",
+          "predicted": "SPEED",
+          "expected": "SPEED",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Doctor specializing in the heart",
+          "predicted": "CARDIOLOGIST",
+          "expected": "CARDIOLOGIST",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Single-stranded nucleic acid",
+          "predicted": "RNA",
+          "expected": "RNA",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "Study of ancient life forms through their remains",
+          "predicted": "PALEONTOLOGY",
+          "expected": "PALEONTOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Surgical treatment of the nervous system",
+          "predicted": "NEUROSURGERY",
+          "expected": "NEUROSURGERY",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "The study of chemical processes within living organisms",
+          "predicted": "BIOCHEMISTRY",
+          "expected": "BIOCHEMISTRY",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Emission of light by a substance not resulting from heat",
+          "predicted": "LUMINESCENCE",
+          "expected": "LUMINESCENCE",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Combination of waves resulting in a new wave pattern",
+          "predicted": "INTERFERENCE",
+          "expected": "INTERFERENCE",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "A region where a force can be detected",
+          "predicted": "FIELD",
+          "expected": "FIELD",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Organelle that generates most of the chemical energy needed to power a cell",
+          "predicted": "MITOCHONDRIA",
+          "expected": "MITOCHONDRIA",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARIZATION",
+          "expected": "POLARIZATION",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "A beam of light",
+          "predicted": "RAY",
+          "expected": "RAY",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "A state of matter with no fixed shape or volume",
+          "predicted": "GAS",
+          "expected": "GAS",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.9375,
+      "pre_repair_correct": 15,
+      "pre_repair_solved": false,
+      "repair_rounds": 1
+    },
+    {
+      "puzzle_id": "medium__sports__004",
+      "theme": "sports",
+      "difficulty": "medium",
+      "interlock_density": 0.2203,
+      "total": 19,
+      "correct": 18,
+      "exact_match": 0.9473684210526315,
+      "solved": false,
+      "per_entry": {
+        "A3": {
+          "clue": "A hit in baseball that allows the batter to reach second base",
+          "predicted": "DOUBLE",
+          "expected": "DOUBLE",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "To support or stabilize, perhaps a weak joint",
+          "predicted": "BRACE",
+          "expected": "BRACE",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Riding down a snow-covered slope on a single board",
+          "predicted": "SNOWBOARDING",
+          "expected": "SNOWBOARDING",
+          "correct": true,
+          "missing": false
+        },
+        "A10": {
+          "clue": "Short for game official",
+          "predicted": "REF",
+          "expected": "REF",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "The ability to bend easily without breaking",
+          "predicted": "FLEXIBILITY",
+          "expected": "FLEXIBILITY",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Swimming discipline performed in unison",
+          "predicted": "SYNCHRONIZED",
+          "expected": "SYNCHRONIZED",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "A game that ends with equal scores",
+          "predicted": "TIE",
+          "expected": "TIE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Strength sport involving squat, bench press, and deadlift",
+          "predicted": "POWERLIFTING",
+          "expected": "POWERLIFTING",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "A recreational sport where a pilot flies a paraglider",
+          "predicted": "PARAGLIDING",
+          "expected": "PARAGLIDING",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "To not win",
+          "predicted": "LOSE",
+          "expected": "LOSS",
+          "correct": false,
+          "missing": false
+        },
+        "D2": {
+          "clue": "A group of sports teams that compete against each other",
+          "predicted": "LEAGUE",
+          "expected": "LEAGUE",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "A medal for third place",
+          "predicted": "BRONZE",
+          "expected": "BRONZE",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "An obstacle course in rodeo racing",
+          "predicted": "BARREL",
+          "expected": "BARREL",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "The ability to move quickly and easily",
+          "predicted": "AGILITY",
+          "expected": "AGILITY",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D13": {
+          "clue": "A racket game played on a court",
+          "predicted": "TENNIS",
+          "expected": "TENNIS",
+          "correct": true,
+          "missing": false
+        },
+        "D14": {
+          "clue": "A hard-hit shot in volleyball or badminton",
+          "predicted": "SPIKE",
+          "expected": "SPIKE",
+          "correct": true,
+          "missing": false
+        },
+        "D15": {
+          "clue": "An award given for excellence in competition",
+          "predicted": "MEDAL",
+          "expected": "MEDAL",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.7894736842105263,
+      "pre_repair_correct": 15,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__sports__014",
+      "theme": "sports",
+      "difficulty": "medium",
+      "interlock_density": 0.2069,
+      "total": 19,
+      "correct": 17,
+      "exact_match": 0.8947368421052632,
+      "solved": false,
+      "per_entry": {
+        "A2": {
+          "clue": "A shot in basketball where the ball is gently thrown near the hoop",
+          "predicted": "LAYUP",
+          "expected": "LAYUP",
+          "correct": true,
+          "missing": false
+        },
+        "A7": {
+          "clue": "A prize given for winning a competition",
+          "predicted": "MEDALS",
+          "expected": "TROPHY",
+          "correct": false,
+          "missing": false
+        },
+        "A8": {
+          "clue": "An obstacle course in rodeo racing",
+          "predicted": "ARENAE",
+          "expected": "BARREL",
+          "correct": false,
+          "missing": false
+        },
+        "A10": {
+          "clue": "An enthusiastic follower of a sport",
+          "predicted": "FAN",
+          "expected": "FAN",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "A winning serve that the opponent cannot touch",
+          "predicted": "ACE",
+          "expected": "ACE",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Swimming discipline performed in unison",
+          "predicted": "SYNCHRONIZED",
+          "expected": "SYNCHRONIZED",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "The last game or contest in a series",
+          "predicted": "FINAL",
+          "expected": "FINAL",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Where cars race over a short, straight distance",
+          "predicted": "DRAGSTRIP",
+          "expected": "DRAGSTRIP",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "A recreational sport where a pilot flies a paraglider",
+          "predicted": "PARAGLIDING",
+          "expected": "PARAGLIDING",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "A garment worn over the chest, often with a number",
+          "predicted": "BIB",
+          "expected": "BIB",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "A disciplinary warning given by a referee in soccer",
+          "predicted": "YELLOWCARD",
+          "expected": "YELLOWCARD",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Game played by pushing discs down a long court",
+          "predicted": "SHUFFLEBOARD",
+          "expected": "SHUFFLEBOARD",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Someone who is paid to play a sport",
+          "predicted": "PROFESSIONAL",
+          "expected": "PROFESSIONAL",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Strength sport involving squat, bench press, and deadlift",
+          "predicted": "POWERLIFTING",
+          "expected": "POWERLIFTING",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "A Korean martial art with emphasis on kicks",
+          "predicted": "TAEKWONDO",
+          "expected": "TAEKWONDO",
+          "correct": true,
+          "missing": false
+        },
+        "D16": {
+          "clue": "A powerful hit or dunk in sports",
+          "predicted": "SLAM",
+          "expected": "SLAM",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "A game that ends with equal scores",
+          "predicted": "TIE",
+          "expected": "TIE",
+          "correct": true,
+          "missing": false
+        },
+        "D18": {
+          "clue": "An offer in an auction, like for hosting rights",
+          "predicted": "BID",
+          "expected": "BID",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8421052631578947,
+      "pre_repair_correct": 16,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__sports__024",
+      "theme": "sports",
+      "difficulty": "medium",
+      "interlock_density": 0.1776,
+      "total": 15,
+      "correct": 13,
+      "exact_match": 0.8666666666666667,
+      "solved": false,
+      "per_entry": {
+        "A2": {
+          "clue": "Swimming discipline performed in unison",
+          "predicted": "SYNCHRONIZED",
+          "expected": "SYNCHRONIZED",
+          "correct": true,
+          "missing": false
+        },
+        "A3": {
+          "clue": "Game played by pushing discs down a long court",
+          "predicted": "SHUFFLEBOARD",
+          "expected": "SHUFFLEBOARD",
+          "correct": true,
+          "missing": false
+        },
+        "A5": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "A sport similar to squash but with a larger ball",
+          "predicted": "RACQUETBALL",
+          "expected": "RACQUETBALL",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "A recreational sport where a pilot flies a paraglider",
+          "predicted": "PARAGLIDING",
+          "expected": "PARAGLIDING",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "A team sport similar to basketball, played mainly by women",
+          "predicted": "NETBALL",
+          "expected": "NETBALL",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A system used to decide a winner from a tied contest",
+          "predicted": "PLAYOFFS",
+          "expected": "TIEBREAK",
+          "correct": false,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Strength sport involving squat, bench press, and deadlift",
+          "predicted": "POWERLIFTING",
+          "expected": "POWERLIFTING",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Performed in the air, like some ski jumps",
+          "predicted": "AERIAL",
+          "expected": "AERIAL",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "A boxing or wrestling match",
+          "predicted": "BOUT",
+          "expected": "BOUT",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Referring to events after the contest",
+          "predicted": "POSTGAME",
+          "expected": "POSTGAME",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "Three goals scored by one player in a game",
+          "predicted": "HATTRICK",
+          "expected": "HATTRICK",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "A sequence of exercises",
+          "predicted": "WORKOUT",
+          "expected": "ROUTINE",
+          "correct": false,
+          "missing": false
+        },
+        "D10": {
+          "clue": "A small shot in golf",
+          "predicted": "CHIP",
+          "expected": "CHIP",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "To plunge headfirst into water",
+          "predicted": "DIVE",
+          "expected": "DIVE",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8,
+      "pre_repair_correct": 12,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    },
+    {
+      "puzzle_id": "medium__technology__007",
+      "theme": "technology",
+      "difficulty": "medium",
+      "interlock_density": 0.25,
+      "total": 22,
+      "correct": 22,
+      "exact_match": 1.0,
+      "solved": true,
+      "per_entry": {
+        "A6": {
+          "clue": "Dish of thinly sliced raw meat or fish",
+          "predicted": "CARPACCIO",
+          "expected": "CARPACCIO",
+          "correct": true,
+          "missing": false
+        },
+        "A9": {
+          "clue": "Nocturnal bird of prey with large eyes",
+          "predicted": "OWL",
+          "expected": "OWL",
+          "correct": true,
+          "missing": false
+        },
+        "A11": {
+          "clue": "To move through water",
+          "predicted": "SWIM",
+          "expected": "SWIM",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Tract of open uncultivated upland",
+          "predicted": "MOOR",
+          "expected": "MOOR",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "A moderate pace for a horse",
+          "predicted": "TROT",
+          "expected": "TROT",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Grain used to make dark bread",
+          "predicted": "RYE",
+          "expected": "RYE",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "Referring to tides occurring near the quarter moons",
+          "predicted": "NEAP",
+          "expected": "NEAP",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Branch of astronomy dealing with physics",
+          "predicted": "ASTROPHYSICS",
+          "expected": "ASTROPHYSICS",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "An imaginary line about which a body rotates",
+          "predicted": "AXIS",
+          "expected": "AXIS",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Small brown fruit with green flesh",
+          "predicted": "KIWI",
+          "expected": "KIWI",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "To throw or kick a ball to another player",
+          "predicted": "PASS",
+          "expected": "PASS",
+          "correct": true,
+          "missing": false
+        },
+        "A21": {
+          "clue": "A building equipped for exercise",
+          "predicted": "GYM",
+          "expected": "GYM",
+          "correct": true,
+          "missing": false
+        },
+        "A22": {
+          "clue": "Sport focused on muscular development",
+          "predicted": "BODYBUILDING",
+          "expected": "BODYBUILDING",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        },
+        "D2": {
+          "clue": "A padded surface used for gymnastics or wrestling",
+          "predicted": "MAT",
+          "expected": "MAT",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Bottom-dwelling marine fish",
+          "predicted": "COD",
+          "expected": "COD",
+          "correct": true,
+          "missing": false
+        },
+        "D4": {
+          "clue": "Study of ancient life forms through their remains",
+          "predicted": "PALEONTOLOGY",
+          "expected": "PALEONTOLOGY",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Study of the interaction between matter and electromagnetic radiation",
+          "predicted": "SPECTROSCOPY",
+          "expected": "SPECTROSCOPY",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Strength sport involving squat, bench press, and deadlift",
+          "predicted": "POWERLIFTING",
+          "expected": "POWERLIFTING",
+          "correct": true,
+          "missing": false
+        },
+        "D8": {
+          "clue": "One benefits, the other is unaffected",
+          "predicted": "COMMENSALISM",
+          "expected": "COMMENSALISM",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "The study of chemical processes within living organisms",
+          "predicted": "BIOCHEMISTRY",
+          "expected": "BIOCHEMISTRY",
+          "correct": true,
+          "missing": false
+        },
+        "D12": {
+          "clue": "Restricting vibration to a certain plane",
+          "predicted": "POLARIZATION",
+          "expected": "POLARIZATION",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.9090909090909091,
+      "pre_repair_correct": 20,
+      "pre_repair_solved": false,
+      "repair_rounds": 1
+    },
+    {
+      "puzzle_id": "medium__technology__017",
+      "theme": "technology",
+      "difficulty": "medium",
+      "interlock_density": 0.2712,
+      "total": 21,
+      "correct": 21,
+      "exact_match": 1.0,
+      "solved": true,
+      "per_entry": {
+        "A2": {
+          "clue": "Fine particles of matter found in space",
+          "predicted": "DUST",
+          "expected": "DUST",
+          "correct": true,
+          "missing": false
+        },
+        "A4": {
+          "clue": "Bell-shaped fruit, often green or yellow",
+          "predicted": "PEAR",
+          "expected": "PEAR",
+          "correct": true,
+          "missing": false
+        },
+        "A8": {
+          "clue": "Italian salted pork belly, similar to bacon",
+          "predicted": "PANCETTA",
+          "expected": "PANCETTA",
+          "correct": true,
+          "missing": false
+        },
+        "A12": {
+          "clue": "Dish of meat and vegetables cooked slowly in liquid",
+          "predicted": "STEW",
+          "expected": "STEW",
+          "correct": true,
+          "missing": false
+        },
+        "A13": {
+          "clue": "Shoes with studs for grip",
+          "predicted": "CLEATS",
+          "expected": "CLEATS",
+          "correct": true,
+          "missing": false
+        },
+        "A14": {
+          "clue": "Small arm of the sea, lake, or river that extends into the land",
+          "predicted": "INLET",
+          "expected": "INLET",
+          "correct": true,
+          "missing": false
+        },
+        "A15": {
+          "clue": "Projectile shot from a bow",
+          "predicted": "ARROW",
+          "expected": "ARROW",
+          "correct": true,
+          "missing": false
+        },
+        "A16": {
+          "clue": "The study of the distribution of species and ecosystems in space and time",
+          "predicted": "BIOGEOGRAPHY",
+          "expected": "BIOGEOGRAPHY",
+          "correct": true,
+          "missing": false
+        },
+        "A17": {
+          "clue": "Vietnamese noodle soup",
+          "predicted": "PHO",
+          "expected": "PHO",
+          "correct": true,
+          "missing": false
+        },
+        "A18": {
+          "clue": "Rain-bearing cloud",
+          "predicted": "NIMBUS",
+          "expected": "NIMBUS",
+          "correct": true,
+          "missing": false
+        },
+        "A19": {
+          "clue": "Wading bird with a long, downcurved bill",
+          "predicted": "IBIS",
+          "expected": "IBIS",
+          "correct": true,
+          "missing": false
+        },
+        "A20": {
+          "clue": "Book of maps or charts",
+          "predicted": "ATLAS",
+          "expected": "ATLAS",
+          "correct": true,
+          "missing": false
+        },
+        "D1": {
+          "clue": "A compound formed from the reaction of an acid with a base",
+          "predicted": "SALT",
+          "expected": "SALT",
+          "correct": true,
+          "missing": false
+        },
+        "D3": {
+          "clue": "Game played by pushing discs down a long court",
+          "predicted": "SHUFFLEBOARD",
+          "expected": "SHUFFLEBOARD",
+          "correct": true,
+          "missing": false
+        },
+        "D5": {
+          "clue": "Study of the interaction between matter and electromagnetic radiation",
+          "predicted": "SPECTROSCOPY",
+          "expected": "SPECTROSCOPY",
+          "correct": true,
+          "missing": false
+        },
+        "D6": {
+          "clue": "Combination of waves resulting in a new wave pattern",
+          "predicted": "INTERFERENCE",
+          "expected": "INTERFERENCE",
+          "correct": true,
+          "missing": false
+        },
+        "D7": {
+          "clue": "Small plant-sucking insect",
+          "predicted": "APHID",
+          "expected": "APHID",
+          "correct": true,
+          "missing": false
+        },
+        "D9": {
+          "clue": "Quantum phenomenon where particles are linked",
+          "predicted": "ENTANGLEMENT",
+          "expected": "ENTANGLEMENT",
+          "correct": true,
+          "missing": false
+        },
+        "D10": {
+          "clue": "Branch of astronomy dealing with physics",
+          "predicted": "ASTROPHYSICS",
+          "expected": "ASTROPHYSICS",
+          "correct": true,
+          "missing": false
+        },
+        "D11": {
+          "clue": "Study of the motion of air and its effects on bodies",
+          "predicted": "AERODYNAMICS",
+          "expected": "AERODYNAMICS",
+          "correct": true,
+          "missing": false
+        },
+        "D17": {
+          "clue": "Omnivorous domesticated mammal with a short snout",
+          "predicted": "PIG",
+          "expected": "PIG",
+          "correct": true,
+          "missing": false
+        }
+      },
+      "pre_repair_exact_match": 0.8571428571428571,
+      "pre_repair_correct": 18,
+      "pre_repair_solved": false,
+      "repair_rounds": 2
+    }
+  ]
+}

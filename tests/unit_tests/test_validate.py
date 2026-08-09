@@ -151,19 +151,19 @@ def test_correct_entries_are_not_classified():
 def test_classifier_reproduces_committed_baseline():
     """Replay the classifier over the committed baseline run.
 
-    Pins the promoted logic to the numbers this work was designed against.
-    Deduping duplicate slots moved the wrong-length count from 146 to 141 by
-    removing double-counted entries; the share is essentially unchanged.
+    The run is committed to the repo (eval_results/20260809T003742Z, the
+    mini + plain-repair baseline), so this pin holds for any clone: a change
+    to the classifier that shifts these counts is a behavior change, not a
+    refactor.
     """
-    import glob
     import json
+    from pathlib import Path
 
-    runs = sorted(glob.glob("eval_results/*/results.json"))
-    baseline = next((r for r in runs if "20260808T182605Z" in r), None)
-    if baseline is None:
+    baseline = Path("eval_results/20260809T003742Z/results.json")
+    if not baseline.exists():
         pytest.skip("committed baseline run not present")
 
-    res = {p["puzzle_id"]: p for p in json.load(open(baseline, encoding="utf-8"))["puzzles"]}
+    res = {p["puzzle_id"]: p for p in json.loads(baseline.read_text(encoding="utf-8"))["puzzles"]}
     rows = []
     for puzzle_id in list_puzzle_ids():
         puzzle = load_puzzle(puzzle_id)
@@ -171,7 +171,7 @@ def test_classifier_reproduces_committed_baseline():
             rows += classify_failures(puzzle, res[puzzle.id]["per_entry"])
 
     counts = collections.Counter(r["category"] for r in rows)
-    assert counts[WRONG_LENGTH] == 141
-    assert counts[CROSSING_CONFLICT] == 32
-    assert counts[UNDETECTABLE] == 6
+    assert counts[WRONG_LENGTH] == 34
+    assert counts[CROSSING_CONFLICT] == 47
+    assert counts[UNDETECTABLE] == 16
     assert counts[MISSING] == 0

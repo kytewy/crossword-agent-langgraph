@@ -64,9 +64,17 @@ uv run python scripts/run_eval.py --limit 3     # smoke test, ~9 API calls
 uv run python scripts/run_eval.py               # full 40-puzzle sweep
 ```
 
-Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables), `results.json`
-(per-entry detail), and `failures.json` (classified wrong answers). Useful flags: `--model`,
-`--difficulty easy|medium|hard`, `--theme`, `--concurrency`, `--no-reflect`.
+Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables + an LLM-written
+findings section), `results.json` (per-entry detail, candidate-pool traces), and `failures.json`
+(classified wrong answers). Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`,
+`--concurrency`, `--no-reflect`.
+
+Three representative runs are committed as the story's evidence — baseline
+([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
+model swap ([`20260809T015711Z`](eval_results/20260809T015711Z/report.md), gpt-5.4 + plain
+repair, 0.936), and the final architecture
+([`20260809T151020Z`](eval_results/20260809T151020Z/report.md), gpt-5.4 + candidate pools,
+0.949). New runs stay untracked.
 
 Run the agent interactively in LangGraph Studio:
 

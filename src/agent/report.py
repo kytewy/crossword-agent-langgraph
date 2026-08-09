@@ -108,8 +108,13 @@ def render_report(
         "",
         f"- model: `{model}`",
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
-        f"- repair calls: {o['repair_calls']} propose + {o['arbitration_calls']} arbitrate "
-        f"(on top of {o['puzzles']} solve calls)",
+        f"- repair calls: {o['repair_calls']} propose"
+        + (
+            f" + {o['arbitration_calls']} arbitrate"
+            if o.get("arbitration_calls")
+            else ""
+        )
+        + f" (on top of {o['puzzles']} solve calls)",
         *[
             f"- tokens ({m}): {u['input_tokens']:,} in / {u['output_tokens']:,} out"
             for m, u in (usage or {}).items()
@@ -137,19 +142,27 @@ def render_report(
         "",
         render_round_gain(agg),
         "",
-        "## candidate pools",
-        "",
-        "```",
-        f"candidates generated    : {o['candidates_generated']}",
-        f"deleted: wrong length   : {o['deleted_length']}",
-        f"deleted: already tried  : {o['deleted_tried']}",
-        f"deleted: pattern clash  : {o['deleted_pattern']}",
-        f"committed mechanically  : {o['committed_mechanical']}",
-        f"committed by arbitration: {o['committed_arbitrated']} "
-        f"({o['arbitration_calls']} calls, {o['outside_pool_answers']} outside pool)",
-        f"non-word wrong answers  : {o['nonword_wrong']}",
-        "```",
-        "",
+        # Candidate-pool telemetry only exists for runs of that architecture;
+        # replaying an older run's results must not render a block of zeros.
+        *(
+            [
+                "## candidate pools",
+                "",
+                "```",
+                f"candidates generated    : {o['candidates_generated']}",
+                f"deleted: wrong length   : {o['deleted_length']}",
+                f"deleted: already tried  : {o['deleted_tried']}",
+                f"deleted: pattern clash  : {o['deleted_pattern']}",
+                f"committed mechanically  : {o['committed_mechanical']}",
+                f"committed by arbitration: {o['committed_arbitrated']} "
+                f"({o['arbitration_calls']} calls, {o['outside_pool_answers']} outside pool)",
+                f"non-word wrong answers  : {o['nonword_wrong']}",
+                "```",
+                "",
+            ]
+            if o.get("candidates_generated") or o.get("arbitration_calls")
+            else []
+        ),
         "## failure modes (post-repair)",
         "",
         render_table(failures),
