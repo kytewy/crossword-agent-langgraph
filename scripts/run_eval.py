@@ -29,13 +29,12 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 # bare script run -- so do it here, before anything reads OPENAI_API_KEY.
 load_dotenv(REPO_ROOT / ".env")
 
-from agent.candidates import KEPT  # noqa: E402
 from agent.failures import classify_failures  # noqa: E402
 from agent.graph import graph  # noqa: E402
 from agent.lexicon import get_lexicon  # noqa: E402
 from agent.puzzle import list_puzzle_ids, load_puzzle  # noqa: E402
 from agent.reflect import reflect  # noqa: E402
-from agent.report import aggregate, render_report  # noqa: E402
+from agent.report import aggregate, annotate_row, render_report  # noqa: E402
 from agent.solve import DEFAULT_MODEL  # noqa: E402
 from agent.tracing import trace_config  # noqa: E402
 
@@ -67,62 +66,6 @@ def select_puzzles(args: argparse.Namespace) -> List[Any]:
     return puzzles
 
 
-def _annotate(score: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
-    """Fold graph output into the score row the aggregator expects."""
-    pre = result.get("initial_score") or {}
-    score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
-    score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
-    score["pre_repair_solved"] = pre.get("solved", score.get("solved", False))
-    # Full pre-repair detail: without per_entry there is no way to tell which
-    # answers repair fixed and which it broke.
-    score["pre_repair_per_entry"] = pre.get("per_entry", {})
-    score["round_scores"] = result.get("scores_by_round", [])
-    score["repair_rounds"] = result.get("repair_rounds", 0)
-
-    post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
-    score["repair_fixed"] = sum(
-        1
-        for k, v in post_e.items()
-        if v["correct"] and not (pre_e.get(k) or {}).get("correct", False)
-    )
-    score["repair_broken"] = sum(
-        1
-        for k, v in post_e.items()
-        if not v["correct"] and (pre_e.get(k) or {}).get("correct", False)
-    )
-
-    # Candidate-pool counters: is the propose/filter/commit mechanism firing,
-    # and how often does a decision need the arbitration call?
-    lex = get_lexicon()
-    score["nonword_wrong"] = sum(
-        1
-        for v in post_e.values()
-        if not v["correct"] and v["predicted"] and not lex.is_word(v["predicted"])
-    )
-    trace = result.get("repair_log") or []
-    score["trace"] = trace
-    score["candidates_generated"] = sum(
-        len(cands) for t in trace for cands in (t.get("pools") or {}).values()
-    )
-    deleted: Dict[str, int] = {}
-    for t in trace:
-        for cands in (t.get("pools") or {}).values():
-            for c in cands:
-                if c["verdict"] != KEPT:
-                    deleted[c["status"]] = deleted.get(c["status"], 0) + 1
-    score["deleted_length"] = deleted.get("deleted_length", 0)
-    score["deleted_tried"] = deleted.get("deleted_tried", 0)
-    score["deleted_pattern"] = deleted.get("deleted_pattern", 0)
-    score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in trace)
-    arb = [t.get("arbitrated") or {} for t in trace]
-    score["committed_arbitrated"] = sum(len(a) for a in arb)
-    score["outside_pool_answers"] = sum(
-        1 for a in arb for v in a.values() if not v.get("from_pool")
-    )
-    score["arbitration_calls"] = result.get("arbitration_calls", 0)
-    return score
-
-
 async def run_one(puzzle: Any, model: str, sem: asyncio.Semaphore) -> Dict[str, Any]:
     """Run the graph for one puzzle, converting failures into a recorded error."""
     async with sem:
@@ -131,7 +74,7 @@ async def run_one(puzzle: Any, model: str, sem: asyncio.Semaphore) -> Dict[str, 
                 {"puzzle_id": puzzle.id, "model": model},
                 config=trace_config(puzzle, model),
             )
-            score = _annotate(result.get("score") or {}, result)
+            score = annotate_row(result.get("score") or {}, result, get_lexicon())
             delta = score["exact_match"] - score["pre_repair_exact_match"]
             print(
                 f"  {puzzle.id:<32} em={score.get('exact_match', 0):.2f} "

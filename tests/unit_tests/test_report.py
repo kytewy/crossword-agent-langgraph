@@ -1,6 +1,85 @@
-"""Report rendering over both current and legacy result shapes."""
+"""Report rendering and row annotation over current and legacy result shapes."""
 
-from agent.report import aggregate, render_report
+from agent.report import aggregate, annotate_row, render_report
+
+
+class StubLexicon:
+    """Two-word lexicon so annotation tests stay offline."""
+
+    def is_word(self, word):
+        return word.upper() in {"CAT", "COW"}
+
+
+def test_annotate_row_counts_deleted_candidates_by_verdict():
+    """Pins the KeyError: 'status' crash from a partial field rename.
+
+    The repair log's candidates carry `verdict` (Candidate.to_log); a counter
+    still reading `status` shipped green because this logic lived in the
+    runner script, then crashed every repair puzzle in a live sweep.
+    """
+    score = {
+        "exact_match": 0.5,
+        "correct": 1,
+        "solved": False,
+        "per_entry": {
+            "A1": {"correct": True, "predicted": "CAT"},
+            "D1": {"correct": False, "predicted": "CVX"},
+        },
+    }
+    result = {
+        "initial_score": {
+            "exact_match": 0.0,
+            "correct": 0,
+            "solved": False,
+            "per_entry": {
+                "A1": {"correct": False, "predicted": "CATS"},
+                "D1": {"correct": False, "predicted": "CVX"},
+            },
+        },
+        "scores_by_round": [0.0, 0.5],
+        "repair_rounds": 1,
+        "arbitration_calls": 1,
+        "repair_log": [
+            {
+                "round": 1,
+                "pools": {
+                    "A1": [
+                        {"answer": "CAT", "confidence": "high", "verdict": "kept"},
+                        {"answer": "CATS", "confidence": "low", "verdict": "deleted_length",
+                         "reason": "4 letters, need 3"},
+                        {"answer": "BAT", "confidence": "low", "verdict": "deleted_pattern",
+                         "reason": "position 0 must be C"},
+                    ]
+                },
+                "committed": {"A1": {"answer": "CAT", "mechanism": "mechanical"}},
+                "arbitrated": {"D1": {"answer": "CVX", "from_pool": False}},
+            }
+        ],
+    }
+
+    row = annotate_row(score, result, StubLexicon())
+
+    assert row["candidates_generated"] == 3
+    assert row["deleted_length"] == 1
+    assert row["deleted_pattern"] == 1
+    assert row["deleted_tried"] == 0
+    assert row["committed_mechanical"] == 1
+    assert row["committed_arbitrated"] == 1
+    assert row["outside_pool_answers"] == 1
+    assert row["arbitration_calls"] == 1
+    assert row["repair_fixed"] == 1          # A1 wrong -> right
+    assert row["repair_broken"] == 0
+    assert row["nonword_wrong"] == 1         # CVX wrong and not a word
+    assert row["pre_repair_exact_match"] == 0.0
+
+
+def test_annotate_row_tolerates_missing_repair_fields():
+    """A puzzle solved on the first attempt has no repair log at all."""
+    score = {"exact_match": 1.0, "correct": 2, "solved": True, "per_entry": {}}
+    row = annotate_row(score, {}, StubLexicon())
+    assert row["candidates_generated"] == 0
+    assert row["repair_fixed"] == 0
+    assert row["arbitration_calls"] == 0
 
 
 def _row(**overrides):

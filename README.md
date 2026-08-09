@@ -30,13 +30,13 @@ truth ever flows back into solving.
 
 ## Results
 
-40 puzzles / 781 entries, **2–3 full sweeps per cell** (run-to-run noise on identical config was
+40 puzzles / 781 entries, **2–4 full sweeps per cell** (run-to-run noise on identical config was
 measured first, so single runs are never trusted). Exact-match means, with fully-solved counts:
 
 | | plain repair | candidate pools |
 |---|---:|---:|
 | gpt-5.4-mini | 0.867 · solved 5–6/40 | **0.916** · solved 8–12/40 |
-| **gpt-5.4** (default) | 0.939 · solved 13–16/40 | **0.949** · solved 16–19/40 |
+| **gpt-5.4** (default) | 0.939 · solved 13–16/40 | **0.952** · solved 16–19/40 |
 
 The matrix is the finding: **structure substitutes for capability.** On the small model the
 candidate-pool architecture repairs +0.14 with a fixed:broken ratio of 116:5, recovering most of
@@ -127,7 +127,7 @@ src/agent/
 scripts/
   run_eval.py        the sweep runner
   check_lexicon.py   lexicon coverage gate (the tool that killed a rebuild)
-tests/unit_tests/    153 offline tests — no API key required
+tests/unit_tests/    156 offline tests — no API key required
 docs/JOURNEY.md      the experiment log: what was tried, measured, kept, reverted
 ```
 

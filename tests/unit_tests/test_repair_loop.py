@@ -191,6 +191,18 @@ async def test_snapshots_track_rounds_for_gain_attribution(stub):
     assert res["initial_score"]["correct"] == 1
 
 
+async def test_entry_results_are_human_readable(stub):
+    """grade publishes a flat per-entry map for Studio."""
+    calls, scripted = stub
+    scripted["solve"] = {"A1": "BAT", "D1": "COW"}     # conflict at (0,0)
+    scripted["propose"] = [{"A1": [("CUB", "high")]}]  # wrong but consistent
+
+    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
+
+    assert res["entry_results"]["D1"] == "COW ✓"
+    assert res["entry_results"]["A1"] == "CUB ✗ expected CAT"
+
+
 # --- prompt shape -----------------------------------------------------------
 
 

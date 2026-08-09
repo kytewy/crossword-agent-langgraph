@@ -78,6 +78,8 @@ class State:
     repair_rounds: int = 0
     arbitration_calls: int = 0
     score: Dict[str, Any] | None = None
+    # Flat "A1: MOUSE ✓ / D2: MARTEN ✗ expected STOAT" map for reading in Studio.
+    entry_results: Dict[str, str] = field(default_factory=dict)
     initial_score: Dict[str, Any] | None = None
     scores_by_round: List[float] = field(default_factory=list)
 
@@ -271,8 +273,19 @@ def needs_arbitration(
 async def score(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Grade the answers against ground truth, before and after repair."""
     puzzle = load_puzzle(state.puzzle_id)
+    final = score_puzzle(puzzle, state.answers)
     return {
-        "score": score_puzzle(puzzle, state.answers),
+        "score": final,
+        # Human-scannable per-entry results for Studio; score.per_entry stays
+        # the machine-read source for the runner and results.json.
+        "entry_results": {
+            key: (
+                f"{e['predicted']} ✓"
+                if e["correct"]
+                else f"{e['predicted'] or '(blank)'} ✗ expected {e['expected']}"
+            )
+            for key, e in final["per_entry"].items()
+        },
         "initial_score": score_puzzle(puzzle, state.initial_answers),
         # One score per snapshot, so the report can attribute gain per round.
         "scores_by_round": [

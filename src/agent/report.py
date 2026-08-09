@@ -13,7 +13,70 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from typing import Any, Dict, List
 
+from agent.candidates import KEPT
 from agent.failures import cross_tab, render_table
+
+
+def annotate_row(
+    score: Dict[str, Any], result: Dict[str, Any], lexicon: Any
+) -> Dict[str, Any]:
+    """Fold one puzzle's graph output into the score row the aggregator expects.
+
+    Lives here rather than in the runner so it is unit-tested: a repair-log
+    field rename once shipped green because this logic had no test reach, then
+    crashed every repair puzzle in a live sweep (KeyError: 'status').
+    """
+    pre = result.get("initial_score") or {}
+    score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
+    score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
+    score["pre_repair_solved"] = pre.get("solved", score.get("solved", False))
+    # Full pre-repair detail: without per_entry there is no way to tell which
+    # answers repair fixed and which it broke.
+    score["pre_repair_per_entry"] = pre.get("per_entry", {})
+    score["round_scores"] = result.get("scores_by_round", [])
+    score["repair_rounds"] = result.get("repair_rounds", 0)
+
+    post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
+    score["repair_fixed"] = sum(
+        1
+        for k, v in post_e.items()
+        if v["correct"] and not (pre_e.get(k) or {}).get("correct", False)
+    )
+    score["repair_broken"] = sum(
+        1
+        for k, v in post_e.items()
+        if not v["correct"] and (pre_e.get(k) or {}).get("correct", False)
+    )
+
+    # Candidate-pool counters: is the propose/filter/commit mechanism firing,
+    # and how often does a decision need the arbitration call?
+    score["nonword_wrong"] = sum(
+        1
+        for v in post_e.values()
+        if not v["correct"] and v["predicted"] and not lexicon.is_word(v["predicted"])
+    )
+    repair_log = result.get("repair_log") or []
+    score["trace"] = repair_log
+    score["candidates_generated"] = sum(
+        len(cands) for t in repair_log for cands in (t.get("pools") or {}).values()
+    )
+    deleted: Dict[str, int] = {}
+    for t in repair_log:
+        for cands in (t.get("pools") or {}).values():
+            for c in cands:
+                if c["verdict"] != KEPT:
+                    deleted[c["verdict"]] = deleted.get(c["verdict"], 0) + 1
+    score["deleted_length"] = deleted.get("deleted_length", 0)
+    score["deleted_tried"] = deleted.get("deleted_tried", 0)
+    score["deleted_pattern"] = deleted.get("deleted_pattern", 0)
+    score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in repair_log)
+    arb = [t.get("arbitrated") or {} for t in repair_log]
+    score["committed_arbitrated"] = sum(len(a) for a in arb)
+    score["outside_pool_answers"] = sum(
+        1 for a in arb for v in a.values() if not v.get("from_pool")
+    )
+    score["arbitration_calls"] = result.get("arbitration_calls", 0)
+    return score
 
 
 def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
