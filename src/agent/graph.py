@@ -1,9 +1,10 @@
 """Crossword eval graph: solve, validate, then candidate-pool repair.
 
-    START -> solve -> validate ──invalid & rounds left──> propose ──contested──> arbitrate
-                        │  ▲                                 │ (none contested)      │
-                        │  └─────────────────────────────────┴───────────────────────┘
-                        └──clean or capped──> score -> END
+    START -> solve -> check_answers ──violations & rounds left──> propose_candidates
+                        │  ▲                                          │ (contested)
+                        │  └──────(none contested)──────┬─── arbitrate_conflicts
+                        │  ▲────────────────────────────┘
+                        └──clean or capped──> grade -> END
 
 Repair works on candidate pools: `propose` asks the model for up to 10 options
 per failing slot (generation is the model's strength), a mechanical filter
@@ -14,7 +15,7 @@ contested slots cost a second call. Exclusion of invalidated answers is
 mechanical because asking the model to avoid repeats was measured to fail.
 
 Validation never sees ground truth, so the loop is legal inside the eval.
-Every pool, filter verdict, and commit decision is recorded in `trace` and
+Every pool, filter verdict, and commit decision is recorded in `repair_log` and
 persisted by the runner -- each node is also its own LangSmith span.
 
 Input is a puzzle id; the graph loads it from the corpus so callers (Studio,
@@ -23,7 +24,8 @@ the API, the batch runner) only pass a short string.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+import asyncio
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Literal
 
 from langgraph.graph import StateGraph
@@ -56,28 +58,28 @@ class Context(TypedDict, total=False):
 
 @dataclass
 class State:
-    """Graph state: a puzzle id in, predictions, pools, and a score out."""
+    """Graph state: a puzzle id in, answers, pools, and a score out."""
 
     puzzle_id: str = ""
     model: str = ""
-    predictions: Dict[str, str] = field(default_factory=dict)
+    answers: Dict[str, str] = field(default_factory=dict)
     # Snapshot of the first attempt, kept so the report can show what the repair
     # loop actually bought rather than only the final number.
-    first_predictions: Dict[str, str] = field(default_factory=dict)
+    initial_answers: Dict[str, str] = field(default_factory=dict)
     # Predictions after the initial solve and after each repair round.
-    snapshots: List[Dict[str, str]] = field(default_factory=list)
-    invalid: List[Dict[str, Any]] = field(default_factory=list)
+    answers_by_round: List[Dict[str, str]] = field(default_factory=list)
+    violations: List[Dict[str, Any]] = field(default_factory=list)
     # Every answer that has ever failed validation, per slot. Candidates
     # matching these are deleted mechanically -- never merely discouraged.
-    tried: Dict[str, List[str]] = field(default_factory=dict)
+    ruled_out: Dict[str, List[str]] = field(default_factory=dict)
     contested: List[str] = field(default_factory=list)
     # Per-round record of pools, filter verdicts, commits, and arbitrations.
-    trace: List[Dict[str, Any]] = field(default_factory=list)
+    repair_log: List[Dict[str, Any]] = field(default_factory=list)
     repair_rounds: int = 0
     arbitration_calls: int = 0
     score: Dict[str, Any] | None = None
-    score_pre_repair: Dict[str, Any] | None = None
-    round_scores: List[float] = field(default_factory=list)
+    initial_score: Dict[str, Any] | None = None
+    scores_by_round: List[float] = field(default_factory=list)
 
 
 def _model_for(runtime: Runtime[Context], state: State) -> str:
@@ -98,15 +100,15 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     puzzle = load_puzzle(state.puzzle_id)
     model = _model_for(runtime, state)
 
-    # Tag the trace for runs that did not come from the batch runner (Studio,
-    # the raw API), which cannot know the slices until the puzzle is loaded.
+    # Tag the LangSmith trace for runs that did not come from the batch runner
+    # (Studio, the raw API), which cannot know the slices until the puzzle loads.
     annotate_current_run(puzzle, model)
 
-    predictions = await solve_puzzle(puzzle, model=model)
+    answers = await solve_puzzle(puzzle, model=model)
     return {
-        "predictions": predictions,
-        "first_predictions": dict(predictions),
-        "snapshots": [dict(predictions)],
+        "answers": answers,
+        "initial_answers": dict(answers),
+        "answers_by_round": [dict(answers)],
         "model": model,
     }
 
@@ -114,28 +116,28 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
 async def validate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Check the current answers against the grid's own constraints.
 
-    Also accumulates `tried`: every prediction that fails here is recorded for
+    Also accumulates `ruled_out`: every prediction that fails here is recorded for
     its slot, so later candidate pools can delete it mechanically.
     """
     puzzle = load_puzzle(state.puzzle_id)
-    result = validate_predictions(puzzle, state.predictions)
+    result = validate_predictions(puzzle, state.answers)
 
     # Ban only answers that are provably wrong IN THEMSELVES (wrong length).
     # A crossing conflict flags both sides but condemns the pair, not either
     # word -- banning conflict participants would ban the correct answer on
     # the innocent side, permanently.
-    tried = {k: list(v) for k, v in state.tried.items()}
+    ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
         entry = puzzle.entry(violation.key)
         if not violation.predicted or entry is None:
             continue
         if len(violation.predicted) != entry.length:
-            slot = tried.setdefault(violation.key, [])
+            slot = ruled_out.setdefault(violation.key, [])
             if violation.predicted not in slot:
                 slot.append(violation.predicted)
 
     return {
-        "invalid": [
+        "violations": [
             {
                 "key": i.key,
                 "reason": i.reason,
@@ -144,76 +146,89 @@ async def validate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
             }
             for i in result.invalid
         ],
-        "tried": tried,
+        "ruled_out": ruled_out,
     }
 
 
-async def propose(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
-    """Expand candidates for failing slots, filter, and commit what is certain."""
-    puzzle = load_puzzle(state.puzzle_id)
-    result = validate_predictions(puzzle, state.predictions)
-    letters = working_letters(puzzle, state.predictions, result)
+def _build_pools(puzzle, violations, proposals, ruled_out, letters):
+    """Filter every failing slot's proposals into ranked pools.
+
+    Runs via asyncio.to_thread: the first call loads the 234k-word lexicon and
+    wordfreq's frequency tables from disk, and `langgraph dev` (correctly)
+    rejects blocking I/O on the event loop.
+    """
     lexicon = get_lexicon()
-
-    proposals = await propose_candidates(
-        puzzle, result.invalid, letters, state.tried, model=_model_for(runtime, state)
-    )
-
     pools = {}
-    for violation in result.invalid:
+    for violation in violations:
         entry = puzzle.entry(violation.key)
         if entry is None:
             continue
         pools[violation.key] = filter_pool(
             entry,
             proposals.get(violation.key, []),
-            state.tried.get(violation.key, []),
+            ruled_out.get(violation.key, []),
             letters,
             lexicon,
         )
+    return pools
+
+
+async def propose(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
+    """Expand candidates for failing slots, filter, and commit what is certain."""
+    puzzle = load_puzzle(state.puzzle_id)
+    result = validate_predictions(puzzle, state.answers)
+    letters = working_letters(puzzle, state.answers, result)
+
+    proposals = await propose_candidates(
+        puzzle, result.invalid, letters, state.ruled_out, model=_model_for(runtime, state)
+    )
+
+    pools = await asyncio.to_thread(
+        _build_pools, puzzle, result.invalid, proposals, state.ruled_out, letters
+    )
 
     commits, contested = mechanical_commits(puzzle, pools)
-    predictions = {**state.predictions, **commits}
+    answers = {**state.answers, **commits}
 
-    trace_round = {
+    round_log = {
         "round": state.repair_rounds + 1,
-        "pools": {k: [asdict(c) for c in p.candidates] for k, p in pools.items()},
+        "pools": {k: [c.to_log() for c in p.candidates] for k, p in pools.items()},
         "committed": {k: {"answer": v, "mechanism": "mechanical"} for k, v in commits.items()},
         "contested": list(contested),
     }
 
     return {
-        "predictions": predictions,
+        "answers": answers,
         "contested": contested,
-        "trace": [*state.trace, trace_round],
-        # Pools travel via trace; arbitrate rebuilds them from there.
+        "repair_log": [*state.repair_log, round_log],
+        # Pools travel via repair_log; arbitrate rebuilds them from there.
         "repair_rounds": state.repair_rounds + 1,
-        "snapshots": [*state.snapshots, dict(predictions)],
+        "answers_by_round": [*state.answers_by_round, dict(answers)],
     }
 
 
 async def arbitrate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Ask the model to settle the slots the machine could not."""
     puzzle = load_puzzle(state.puzzle_id)
-    result = validate_predictions(puzzle, state.predictions)
-    letters = working_letters(puzzle, state.predictions, result)
+    result = validate_predictions(puzzle, state.answers)
+    letters = working_letters(puzzle, state.answers, result)
 
-    # Rebuild the round's pools from the trace written by propose.
-    last = state.trace[-1] if state.trace else {"pools": {}}
+    # Rebuild the round's pools from the repair_log written by propose.
+    last = state.repair_log[-1] if state.repair_log else {"pools": {}}
     pools: Dict[str, Pool] = {}
     for key in state.contested:
-        cands = [Candidate(**c) for c in last["pools"].get(key, [])]
+        cands = [Candidate.from_log(c) for c in last["pools"].get(key, [])]
         pools[key] = Pool(key=key, candidates=cands)
 
     decided = await arbitrate_cells(
         puzzle, state.contested, pools, letters, model=_model_for(runtime, state)
     )
-    predictions = {**state.predictions, **decided}
+    answers = {**state.answers, **decided}
 
-    trace = [t.copy() for t in state.trace]
-    if trace:
-        trace[-1] = {
-            **trace[-1],
+    repair_log = [t.copy() for t in state.repair_log]
+    if repair_log:
+        repair_log[-1] = {
+            **repair_log[-1],
             "arbitrated": {
                 # decided keys are a subset of contested, so each has a pool.
                 k: {
@@ -224,56 +239,64 @@ async def arbitrate(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
             },
         }
 
-    snapshots = [*state.snapshots]
-    if snapshots:
-        snapshots[-1] = dict(predictions)
+    answers_by_round = [*state.answers_by_round]
+    if answers_by_round:
+        answers_by_round[-1] = dict(answers)
 
     return {
-        "predictions": predictions,
-        "snapshots": snapshots,
-        "trace": trace,
+        "answers": answers,
+        "answers_by_round": answers_by_round,
+        "repair_log": repair_log,
         "contested": [],
         "arbitration_calls": state.arbitration_calls + 1,
     }
 
 
-def needs_repair(state: State, runtime: Runtime[Context]) -> Literal["propose", "score"]:
+def needs_repair(
+    state: State, runtime: Runtime[Context]
+) -> Literal["propose_candidates", "grade"]:
     """Route back into repair while answers still fail and rounds remain."""
-    if state.invalid and state.repair_rounds < _max_rounds(runtime):
-        return "propose"
-    return "score"
+    if state.violations and state.repair_rounds < _max_rounds(runtime):
+        return "propose_candidates"
+    return "grade"
 
 
-def needs_arbitration(state: State, runtime: Runtime[Context]) -> Literal["arbitrate", "validate"]:
+def needs_arbitration(
+    state: State, runtime: Runtime[Context]
+) -> Literal["arbitrate_conflicts", "check_answers"]:
     """Route to arbitration only when the machine left slots contested."""
-    return "arbitrate" if state.contested else "validate"
+    return "arbitrate_conflicts" if state.contested else "check_answers"
 
 
 async def score(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
-    """Grade the predictions against ground truth, before and after repair."""
+    """Grade the answers against ground truth, before and after repair."""
     puzzle = load_puzzle(state.puzzle_id)
     return {
-        "score": score_puzzle(puzzle, state.predictions),
-        "score_pre_repair": score_puzzle(puzzle, state.first_predictions),
+        "score": score_puzzle(puzzle, state.answers),
+        "initial_score": score_puzzle(puzzle, state.initial_answers),
         # One score per snapshot, so the report can attribute gain per round.
-        "round_scores": [
-            score_puzzle(puzzle, snap)["exact_match"] for snap in state.snapshots
+        "scores_by_round": [
+            score_puzzle(puzzle, snap)["exact_match"] for snap in state.answers_by_round
         ],
         "repair_rounds": state.repair_rounds,
     }
 
 
+# Display names describe what each step does in Studio; the functions keep
+# shorter names so they don't collide with the solve.py helpers they call.
 graph = (
     StateGraph(State, context_schema=Context)
-    .add_node(solve)
-    .add_node(validate)
-    .add_node(propose)
-    .add_node(arbitrate)
-    .add_node(score)
+    .add_node("solve", solve)
+    .add_node("check_answers", validate)
+    .add_node("propose_candidates", propose)
+    .add_node("arbitrate_conflicts", arbitrate)
+    .add_node("grade", score)
     .add_edge("__start__", "solve")
-    .add_edge("solve", "validate")
-    .add_conditional_edges("validate", needs_repair, ["propose", "score"])
-    .add_conditional_edges("propose", needs_arbitration, ["arbitrate", "validate"])
-    .add_edge("arbitrate", "validate")
+    .add_edge("solve", "check_answers")
+    .add_conditional_edges("check_answers", needs_repair, ["propose_candidates", "grade"])
+    .add_conditional_edges(
+        "propose_candidates", needs_arbitration, ["arbitrate_conflicts", "check_answers"]
+    )
+    .add_edge("arbitrate_conflicts", "check_answers")
     .compile(name="Crossword Eval")
 )

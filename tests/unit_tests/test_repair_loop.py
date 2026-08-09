@@ -84,7 +84,7 @@ async def test_single_survivor_commits_without_arbitration(stub):
     assert calls["propose"] == 1
     assert calls["arbitrate"] == 0
     assert res["score"]["solved"] is True
-    assert res["trace"][0]["committed"]["A1"]["answer"] == "CAT"
+    assert res["repair_log"][0]["committed"]["A1"]["answer"] == "CAT"
 
 
 async def test_contested_pool_goes_to_arbitration(stub):
@@ -99,7 +99,7 @@ async def test_contested_pool_goes_to_arbitration(stub):
 
     assert calls["arbitrate"] == 1
     assert res["score"]["solved"] is True
-    assert res["trace"][0]["arbitrated"]["A1"]["from_pool"] is True
+    assert res["repair_log"][0]["arbitrated"]["A1"]["from_pool"] is True
 
 
 async def test_invalidated_answers_are_filtered_from_later_pools(stub):
@@ -119,10 +119,10 @@ async def test_invalidated_answers_are_filtered_from_later_pools(stub):
 
     res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
 
-    round2 = res["trace"][1]
-    statuses = {c["answer"]: c["status"] for c in round2["pools"]["A1"]}
+    round2 = res["repair_log"][1]
+    statuses = {c["answer"]: c["verdict"] for c in round2["pools"]["A1"]}
     assert statuses["CATS"] == "deleted_tried"
-    assert res["predictions"]["A1"] == "CAT"
+    assert res["answers"]["A1"] == "CAT"
     assert res["score"]["solved"] is True
 
 
@@ -143,9 +143,9 @@ async def test_conflict_participants_are_never_banned(stub):
 
     res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
 
-    assert "CATS" in res["tried"]["A1"]          # wrong length: banned
-    assert "BAT" not in res["tried"].get("A1", [])   # conflict: not banned
-    assert "COW" not in res["tried"].get("D1", [])   # innocent side: not banned
+    assert "CATS" in res["ruled_out"]["A1"]          # wrong length: banned
+    assert "BAT" not in res["ruled_out"].get("A1", [])   # conflict: not banned
+    assert "COW" not in res["ruled_out"].get("D1", [])   # innocent side: not banned
     assert res["score"]["solved"] is True
 
 
@@ -185,10 +185,10 @@ async def test_snapshots_track_rounds_for_gain_attribution(stub):
 
     res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
 
-    assert len(res["snapshots"]) == 2
-    assert len(res["round_scores"]) == 2
-    assert res["round_scores"][0] < res["round_scores"][-1]
-    assert res["score_pre_repair"]["correct"] == 1
+    assert len(res["answers_by_round"]) == 2
+    assert len(res["scores_by_round"]) == 2
+    assert res["scores_by_round"][0] < res["scores_by_round"][-1]
+    assert res["initial_score"]["correct"] == 1
 
 
 # --- prompt shape -----------------------------------------------------------

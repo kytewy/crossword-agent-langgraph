@@ -44,6 +44,28 @@ class Candidate:
     status: str = KEPT
     reason: str = ""
 
+    def to_log(self) -> dict:
+        """Serialize for the repair log: what a human checks, nothing else.
+
+        Ranking internals (`in_lexicon`, `frequency`) are omitted -- they only
+        influence order, and the log list preserves rank order. `reason`
+        appears only when the candidate was deleted.
+        """
+        entry = {"answer": self.answer, "confidence": self.confidence, "verdict": self.status}
+        if self.reason:
+            entry["reason"] = self.reason
+        return entry
+
+    @classmethod
+    def from_log(cls, entry: dict) -> Candidate:
+        """Rebuild from a log entry; ranking internals default harmlessly."""
+        return cls(
+            answer=entry["answer"],
+            confidence=entry.get("confidence", "low"),
+            status=entry.get("verdict", KEPT),
+            reason=entry.get("reason", ""),
+        )
+
 
 @dataclass
 class Pool:

@@ -69,14 +69,14 @@ def select_puzzles(args: argparse.Namespace) -> List[Any]:
 
 def _annotate(score: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
     """Fold graph output into the score row the aggregator expects."""
-    pre = result.get("score_pre_repair") or {}
+    pre = result.get("initial_score") or {}
     score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
     score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
     score["pre_repair_solved"] = pre.get("solved", score.get("solved", False))
     # Full pre-repair detail: without per_entry there is no way to tell which
     # answers repair fixed and which it broke.
     score["pre_repair_per_entry"] = pre.get("per_entry", {})
-    score["round_scores"] = result.get("round_scores", [])
+    score["round_scores"] = result.get("scores_by_round", [])
     score["repair_rounds"] = result.get("repair_rounds", 0)
 
     post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
@@ -99,7 +99,7 @@ def _annotate(score: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
         for v in post_e.values()
         if not v["correct"] and v["predicted"] and not lex.is_word(v["predicted"])
     )
-    trace = result.get("trace") or []
+    trace = result.get("repair_log") or []
     score["trace"] = trace
     score["candidates_generated"] = sum(
         len(cands) for t in trace for cands in (t.get("pools") or {}).values()
@@ -108,7 +108,7 @@ def _annotate(score: Dict[str, Any], result: Dict[str, Any]) -> Dict[str, Any]:
     for t in trace:
         for cands in (t.get("pools") or {}).values():
             for c in cands:
-                if c["status"] != KEPT:
+                if c["verdict"] != KEPT:
                     deleted[c["status"]] = deleted.get(c["status"], 0) + 1
     score["deleted_length"] = deleted.get("deleted_length", 0)
     score["deleted_tried"] = deleted.get("deleted_tried", 0)

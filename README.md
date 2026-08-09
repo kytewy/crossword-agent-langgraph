@@ -8,35 +8,35 @@ back for bounded repair; only the scorer sees ground truth.
 ```mermaid
 flowchart LR
     S([puzzle_id]) --> solve
-    solve -- predictions --> validate
-    validate -- "invalid (≤2 rounds)" --> propose
-    propose -- "machine-committed" --> validate
-    propose -- contested --> arbitrate
-    arbitrate --> validate
-    validate -- clean, or cap hit --> score
-    score --> R([report])
+    solve -- answers --> check_answers
+    check_answers -- "violations (≤2 rounds)" --> propose_candidates
+    propose_candidates -- "machine-committed" --> check_answers
+    propose_candidates -- contested --> arbitrate_conflicts
+    arbitrate_conflicts --> check_answers
+    check_answers -- clean, or cap hit --> grade
+    grade --> R([report])
     solve:::llm
-    propose:::llm
-    arbitrate:::llm
+    propose_candidates:::llm
+    arbitrate_conflicts:::llm
     classDef llm stroke:#2f52e0,stroke-width:2px
 ```
 
-Blue nodes are LLM calls — at most 5 per puzzle. `propose` returns up to 10 candidates per
-failing slot; a mechanical filter deletes what is provably wrong (wrong length, previously
-invalidated, contradicting a validated crosser) and commits certain cases without a call; only
-contested slots reach `arbitrate`. `validate` checks charset, length, and crossing agreement
-only, which is what makes the repair loop legal inside an eval: no ground truth ever flows back
-into solving.
+Blue nodes are LLM calls — at most 5 per puzzle. `propose_candidates` returns up to 10 options
+per failing slot; a mechanical filter deletes what is provably wrong (wrong length, previously
+ruled out, contradicting a validated crosser) and commits certain cases without a call; only
+contested slots reach `arbitrate_conflicts`. `check_answers` checks charset, length, and
+crossing agreement only, which is what makes the repair loop legal inside an eval: no ground
+truth ever flows back into solving.
 
 ## Results
 
-40 puzzles / 781 entries, **two full sweeps per cell** (run-to-run noise on identical config was
+40 puzzles / 781 entries, **2–3 full sweeps per cell** (run-to-run noise on identical config was
 measured first, so single runs are never trusted). Exact-match means, with fully-solved counts:
 
 | | plain repair | candidate pools |
 |---|---:|---:|
 | gpt-5.4-mini | 0.867 · solved 5–6/40 | **0.916** · solved 8–12/40 |
-| **gpt-5.4** (default) | 0.939 · solved 13–16/40 | **0.947** · solved 16–17/40 |
+| **gpt-5.4** (default) | 0.939 · solved 13–16/40 | **0.949** · solved 16–19/40 |
 
 The matrix is the finding: **structure substitutes for capability.** On the small model the
 candidate-pool architecture repairs +0.14 with a fixed:broken ratio of 116:5, recovering most of
@@ -73,8 +73,8 @@ Three representative runs are committed as the story's evidence — baseline
 ([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
 model swap ([`20260809T015711Z`](eval_results/20260809T015711Z/report.md), gpt-5.4 + plain
 repair, 0.936), and the final architecture
-([`20260809T151020Z`](eval_results/20260809T151020Z/report.md), gpt-5.4 + candidate pools,
-0.949). New runs stay untracked.
+([`20260809T221708Z`](eval_results/20260809T221708Z/report.md), gpt-5.4 + candidate pools,
+0.954). New runs stay untracked.
 
 Run the agent interactively in LangGraph Studio:
 
@@ -127,7 +127,7 @@ src/agent/
 scripts/
   run_eval.py        the sweep runner
   check_lexicon.py   lexicon coverage gate (the tool that killed a rebuild)
-tests/unit_tests/    143 offline tests — no API key required
+tests/unit_tests/    153 offline tests — no API key required
 docs/JOURNEY.md      the experiment log: what was tried, measured, kept, reverted
 ```
 

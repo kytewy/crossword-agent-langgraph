@@ -1,7 +1,7 @@
 # The Journey: Four Evals from 0.77 to 0.95
 
 An agent that solves crossword puzzles — and the evaluation harness that made every decision
-for it. Final numbers: **0.944–0.949 exact-match, 16–17 of 40 puzzles solved perfectly** on the
+for it. Final numbers: **0.944–0.954 exact-match, up to 19 of 40 puzzles solved perfectly** on the
 strong model, and a budget configuration that reaches 0.905–0.926 on a small model.
 
 The setup, in one paragraph: 40 puzzles (15×15, 9 themes × 3 difficulties), 781 entries with
@@ -13,12 +13,12 @@ failure mode, and every report shows what repair fixed *and broke*.
 
 ```mermaid
 flowchart LR
-    solve --> validate
-    validate -- "invalid (≤2 rounds)" --> propose
-    propose -- contested --> arbitrate
-    propose -- committed --> validate
-    arbitrate --> validate
-    validate -- clean or capped --> score
+    solve --> check_answers
+    check_answers -- "violations (≤2 rounds)" --> propose_candidates
+    propose_candidates -- contested --> arbitrate_conflicts
+    propose_candidates -- committed --> check_answers
+    arbitrate_conflicts --> check_answers
+    check_answers -- clean or capped --> grade
 ```
 
 ---
@@ -87,7 +87,7 @@ rule registered before the small-model results were read:
 | | plain repair | candidate pools | |
 |---|---:|---:|---|
 | gpt-5.4-mini | 0.867 | **0.916** (solved 0 → 8–12) | **+0.049 — 2.4× the band** |
-| gpt-5.4 | 0.939 | 0.947 (solved 16–17) | +0.008 — within noise |
+| gpt-5.4 | 0.939 | 0.949 (solved 16–19) | +0.010 — within noise |
 
 The finding the matrix was built to expose: **structure substitutes for capability.** On the
 weak model the architecture repairs +0.14 with a fixed:broken ratio of **116:5**, closing most
