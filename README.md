@@ -28,6 +28,30 @@ contested slots reach `arbitrate_conflicts`. `check_answers` checks charset, len
 crossing agreement only, which is what makes the repair loop legal inside an eval: no ground
 truth ever flows back into solving.
 
+## Architecture
+
+The graph nodes, in execution order — node names are identical in this diagram, in
+[`graph.py`](src/agent/graph.py), and in LangGraph Studio traces:
+
+| node | what it does | LLM call |
+|---|---|---|
+| `solve` | one call for the whole masked puzzle — every clue at once so the model can reason about crossings; with `--alternates N` it instead lists N ranked candidates per slot | yes |
+| `check_answers` | validates against the grid's own rules only (charset, length, crossing agreement); bans answers that are provably wrong in themselves | no |
+| `propose_candidates` | builds a candidate pool per failing slot (seeded by alternates when enabled), asks the model only for slots whose seeds all failed, mechanically deletes provable wrongs, commits certain cases (single survivor, unique agreeing pair) | sometimes |
+| `arbitrate_conflicts` | asks the model to settle only the slots the machine could not | yes |
+| `grade` | scores against ground truth, with per-round gain attribution | no |
+
+The package mirrors that split into three layers: the top of `src/agent/` is the
+model-facing story (`graph` orchestration, `prompts` — every word any model reads,
+`llm` — the only module that talks to a model, `tracing`); `domain/` is deterministic
+crossword rules with no LLM anywhere; `evals/` is post-hoc analysis that may see ground
+truth and never feeds the solver.
+
+The candidate-pool **repair** above is always on. The candidates-**first solve**
+(`--alternates N`) is implemented but **off by default**: it was gated by the recall
+measurements in [`scripts/probe_candidates.py`](scripts/probe_candidates.py), which shares
+its prompt verbatim and re-validates it after any edit.
+
 ## Results
 
 40 puzzles / 781 entries, **2–4 full sweeps per cell** (run-to-run noise on identical config was
@@ -68,7 +92,8 @@ Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables + a
 findings section), `results.json` (per-entry detail, candidate-pool traces), and `failures.json`
 (classified wrong answers). Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`,
 `--concurrency`, `--no-reflect`, `--alternates N` (candidates-first solve seeding the repair
-pools), `--max-repair-rounds`.
+pools), `--max-repair-rounds`. `--alternates` is off by default — the Results table above is
+the default configuration.
 
 Three representative runs are committed as the story's evidence — baseline
 ([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
@@ -94,6 +119,23 @@ uv run ruff check .
 uv run xenon --max-absolute B src scripts   # radon backstop
 ```
 
+## Key design decisions
+
+Every one of these was decided by a measurement, not an argument — the full stories are in
+[docs/JOURNEY.md](docs/JOURNEY.md):
+
+| decision | why | evidence |
+|---|---|---|
+| One whole-puzzle solve call, not per-clue | crossings need global reasoning | pre-repair froze at ~0.775 across six prompt/structure configs; only the model swap moved it (+0.072) |
+| Validation uses the grid's own rules, never the answer key | makes the repair loop legal inside an eval | leak guards are tests: masked grid asserted letter-free; ground truth validates clean on all 40 |
+| Repair splits roles: model proposes wide, machine filters exactly and commits what is certain, model arbitrates the rest | generation is the model's strength; rules are the machine's | +0.049 on the small model (2.4× its noise band), fixed:broken 116:5 |
+| Bans and exclusions are mechanical, never instructional | asking the model to comply is unreliable | "don't repeat rejected answers" was ignored 28–37×/sweep; a deleted candidate cannot be chosen |
+| Only provably-wrong answers get banned | a crossing conflict condemns the *pair*, not either word | a test caught the alternative permanently banning the correct side of every conflict |
+| The lexicon ranks candidates, never vetoes them | 17.6% of true answers are not in the dictionary | a choose-from-list architecture was killed for $0 by `check_lexicon.py` (82.4% coverage) |
+| Prompt text is frozen against its measurements | prompts earned their numbers as written | the anti-truncation paragraph is worth +0.09 and is pinned by a test; `CANDIDATES_PROMPT` is shared verbatim with the probe |
+| Two-run noise protocol, per-model bands | single runs lie | identical configs differ by up to 0.022 (mini) / ~0.006 (gpt-5.4); three plausible ideas were rejected by the band |
+| Complexity is gated by the test suite | the bar survives without discipline | every function ≤ lizard CCN 8, enforced by `tests/unit_tests/test_complexity.py` |
+
 ## Evaluation methodology
 
 - **Primary metrics** — per-entry exact match against gold answers (normalized to bare A–Z, since
@@ -115,29 +157,37 @@ uv run xenon --max-absolute B src scripts   # radon backstop
 ## Project layout
 
 ```
-data/raw/            40 puzzle JSONs (15×15; 9 themes × 3 difficulties; gold answers)
+data/raw/              40 puzzle JSONs (15×15; 9 themes × 3 difficulties; gold answers)
 src/agent/
-  graph.py           the LangGraph state machine wiring it together
-  prompts.py         every prompt any model reads, in one reviewable file
-  llm.py             every LLM call: solve, propose, arbitrate; structured output
-  tracing.py         LangSmith slice tags (theme/difficulty/model)
-  domain/            deterministic crossword rules — pure logic, no LLM anywhere
-    puzzle.py        parsing, coordinate recovery, masked-grid + prompt rendering
-    validate.py      charset/length/crossing checks; crossing-letter patterns
-    candidates.py    candidate pools: mechanical filter, ranking, certain commits
-    lexicon.py       234k-word dictionary; soft ranking signal + non-word counters
-    score.py         exact-match scoring vs gold answers (grade node + evals only)
-  evals/             post-hoc analysis — sees ground truth, never feeds the solver
-    report.py        aggregation + report.md rendering
-    failures.py      deterministic failure classification
-    reflect.py       post-sweep LLM analyst
+  __init__.py          package docstring: the module map
+  graph.py             the LangGraph state machine — langgraph.json points here
+  prompts.py           every prompt any model reads, in one reviewable file
+  llm.py               every LLM call: solve, propose, arbitrate; structured output
+  tracing.py           LangSmith slice tags (theme/difficulty/model)
+  domain/              deterministic crossword rules — pure logic, no LLM anywhere
+    puzzle.py          parsing, coordinate recovery, masked-grid + prompt rendering
+    validate.py        charset/length/crossing checks; crossing-letter patterns
+    candidates.py      candidate pools: mechanical filter, ranking, certain commits
+    lexicon.py         234k-word dictionary; soft ranking signal + non-word counters
+    score.py           exact-match scoring vs gold answers (grade node + evals only)
+  evals/               post-hoc analysis — sees ground truth, never feeds the solver
+    report.py          aggregation + report.md rendering
+    failures.py        deterministic failure classification
+    reflect.py         post-sweep LLM analyst
 scripts/
-  run_eval.py        the sweep runner
-  probe_candidates.py  recall probe that gated the candidates-first architecture
-  check_lexicon.py   lexicon coverage gate (the tool that killed a rebuild)
-  common.py          shared script scaffolding (paths, .env, usage, run dirs)
-tests/unit_tests/    169 offline tests — no API key required
-docs/JOURNEY.md      the experiment log: what was tried, measured, kept, reverted
+  run_eval.py          the sweep runner (the only script an eval needs)
+  probe_candidates.py  recall probe that gated --alternates; standalone, not used by run_eval
+  check_lexicon.py     lexicon coverage gate (the tool that killed a rebuild)
+  common.py            shared script scaffolding (paths, .env, usage, run dirs)
+tests/
+  unit_tests/          169 offline tests, no API key — incl. the complexity gate
+  integration_tests/   live graph run, uploads a LangSmith experiment; run deliberately
+eval_results/          committed: three evidence runs quoted in Results; new runs untracked
+docs/JOURNEY.md        the experiment log: what was tried, measured, kept, reverted
+langgraph.json         Studio/deploy entry point → src/agent/graph.py:graph
+CLAUDE.md              agent onboarding: commands, map, the non-negotiables
+pyproject.toml         deps, ruff config, complexity tooling, pytest defaults
+.env.example           template for OPENAI_API_KEY (+ optional LangSmith tracing)
 ```
 
 ### How to read this codebase
