@@ -133,6 +133,7 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
 
     # Grow the ban list; the why-only-kind-2 rationale lives on Violation.banable.
     # Copy before growing: LangGraph state must not be mutated in place.
+    # ruled_out is from previous runs
     ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
         if not violation.banable:

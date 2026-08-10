@@ -125,13 +125,13 @@ def working_letters(
     return letters
 
 
-def _placement_violation(entry: Entry, raw: str | None) -> Violation | None:
+def _placement_violation(entry: Entry, raw_answer: str | None) -> Violation | None:
     """Return the kind-1/kind-2 violation for one entry, or None if placeable."""
     # normalize strips non-A-Z, so charset problems arrive below as kind 1 or 2.
-    answer = normalize(raw or "")
+    answer = normalize(raw_answer or "")
     # 1. no answer: slot skipped, or nothing left after normalization.
     if not answer:
-        return Violation(entry.key, "no answer given", raw or "", entry.length)
+        return Violation(entry.key, "no answer given", raw_answer or "", entry.length)
     # 2. wrong length: provably wrong in itself -- the only kind check_answers bans.
     if len(answer) != entry.length:
         return Violation(
@@ -181,12 +181,12 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
 
     # Kinds 1 and 2: can the answer be placed at all?
     for entry in puzzle.entries:
-        raw = predictions.get(entry.key)
-        violation = _placement_violation(entry, raw)
+        raw_answer = predictions.get(entry.key)
+        violation = _placement_violation(entry, raw_answer)
         if violation is not None:
             result.invalid.append(violation)
         else:
-            placed[entry.key] = normalize(raw or "")
+            placed[entry.key] = normalize(raw_answer or "")
 
     # Kind 3: crossings, only among placed answers -- an unplaceable answer
     # must not smear letters onto innocent crossers.
