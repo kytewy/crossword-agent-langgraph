@@ -47,6 +47,18 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--difficulty", help="only puzzles with this difficulty")
     p.add_argument("--model", default=DEFAULT_MODEL, help=f"model id (default {DEFAULT_MODEL})")
     p.add_argument("--concurrency", type=int, default=5, help="parallel puzzles (default 5)")
+    p.add_argument(
+        "--alternates",
+        type=int,
+        default=0,
+        help="candidates per slot in the initial solve; they seed repair pools (default 0 = off)",
+    )
+    p.add_argument(
+        "--max-repair-rounds",
+        type=int,
+        default=None,
+        help="repair round cap (default: the graph's own cap of 2)",
+    )
     p.add_argument("--out", type=Path, default=REPO_ROOT / "eval_results")
     p.add_argument(
         "--no-reflect", action="store_true", help="skip the post-sweep analyst LLM call"
@@ -66,13 +78,16 @@ def select_puzzles(args: argparse.Namespace) -> List[Any]:
     return puzzles
 
 
-async def run_one(puzzle: Any, model: str, sem: asyncio.Semaphore) -> Dict[str, Any]:
+async def run_one(
+    puzzle: Any, model: str, alternates: int, rounds: int | None, sem: asyncio.Semaphore
+) -> Dict[str, Any]:
     """Run the graph for one puzzle, converting failures into a recorded error."""
     async with sem:
         try:
             result = await graph.ainvoke(
-                {"puzzle_id": puzzle.id, "model": model},
+                {"puzzle_id": puzzle.id, "model": model, "solve_alternates": alternates},
                 config=trace_config(puzzle, model),
+                context={"max_repair_rounds": rounds} if rounds is not None else None,
             )
             score = annotate_row(result.get("score") or {}, result, get_lexicon())
             delta = score["exact_match"] - score["pre_repair_exact_match"]
@@ -115,7 +130,9 @@ async def main() -> None:
     # cost per point, not headline alone. Tokens only -- pricing changes and is
     # the reader's multiplication to do.
     with get_usage_metadata_callback() as usage_cb:
-        scores = await asyncio.gather(*(run_one(p, args.model, sem) for p in puzzles))
+        scores = await asyncio.gather(
+            *(run_one(p, args.model, args.alternates, args.max_repair_rounds, sem) for p in puzzles)
+        )
     usage = {
         model: {
             "input_tokens": u.get("input_tokens", 0),
@@ -149,13 +166,22 @@ async def main() -> None:
 
     (out / "results.json").write_text(
         json.dumps(
-            {"model": args.model, "usage": usage, "aggregate": agg, "puzzles": list(scores)},
+            {
+                "model": args.model,
+                "alternates": args.alternates,
+                "max_repair_rounds": args.max_repair_rounds,
+                "usage": usage,
+                "aggregate": agg,
+                "puzzles": list(scores),
+            },
             indent=2,
         ),
         encoding="utf-8",
     )
     (out / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
-    report = render_report(agg, args.model, errors, failures, findings, usage)
+    report = render_report(
+        agg, args.model, errors, failures, findings, usage, alternates=args.alternates
+    )
     (out / "report.md").write_text(report, encoding="utf-8")
 
     print("\n" + report)

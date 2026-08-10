@@ -11,7 +11,7 @@ regex territory throughout.
 from __future__ import annotations
 
 import os
-from typing import Dict, List, Literal, Mapping, Sequence, Tuple
+from typing import Dict, List, Literal, Mapping, Sequence, Set, Tuple
 
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
@@ -129,6 +129,10 @@ slot has no surviving candidate. For each slot below you are given the clue,
 the surviving candidates in ranked order, and everything already ruled out and
 why. Choose the answer for each slot that makes the crossings agree.
 
+Where crossings are listed, the two slots must share that letter. A crosser
+marked "also being decided" is in this same list: no letter is pinned for it
+yet, so choose the two answers jointly to agree at the shared cell.
+
 Prefer a listed candidate; if none of them can be right, give a better answer
 of exactly the stated length. Never repeat a ruled-out answer.
 """
@@ -159,17 +163,45 @@ class CandidateSet(BaseModel):
     slots: List[SlotCandidates] = Field(description="One item per requested slot")
 
 
+def _crossing_lines(puzzle: Puzzle, entry: Entry, unsettled: Set[str]) -> List[str]:
+    """Render an entry's intersections as explicit letter-equality facts.
+
+    The grid coordinates imply these, but the model has to derive them from
+    ASCII geometry; stating them outright is free. Crossers that are being
+    decided in the same call are flagged -- their letters are pinned nowhere,
+    so the two answers must be chosen to agree.
+    """
+    cells = {cell: i for i, cell in enumerate(cells_for(entry))}
+    facts = []
+    for other in puzzle.entries:
+        if other.direction == entry.direction:
+            continue
+        for j, cell in enumerate(cells_for(other)):
+            if cell in cells:
+                note = " (also being decided)" if other.key in unsettled else ""
+                facts.append(
+                    (cells[cell], f"your letter {cells[cell] + 1} = {other.key} letter {j + 1}{note}")
+                )
+    if not facts:
+        return []
+    facts.sort()
+    return ["    crossings: " + "; ".join(f for _, f in facts)]
+
+
 def _slot_block(
+    puzzle: Puzzle,
     entry: Entry,
     item: Violation,
     letters: Mapping[Cell, str],
     tried: Mapping[str, Sequence[str]],
+    unsettled: Set[str],
 ) -> str:
     """Render one failing slot for the propose prompt."""
     lines = [f"{item.key} (len {entry.length}): {item.reason}."]
     pattern = _entry_pattern(entry, letters)
     if any(ch != "_" for ch in pattern.split()):
         lines.append(f"    known letters from crossings: {pattern}")
+    lines += _crossing_lines(puzzle, entry, unsettled)
     ruled_out = tried.get(item.key) or []
     if ruled_out:
         lines.append(f"    already ruled out: {', '.join(ruled_out)}")
@@ -184,8 +216,9 @@ def build_propose_messages(
     tried: Mapping[str, Sequence[str]],
 ) -> List[Dict[str, str]]:
     """Build the batched candidate-expansion request for every failing slot."""
+    unsettled = {i.key for i in invalid}
     blocks = [
-        _slot_block(entry, item, letters, tried)
+        _slot_block(puzzle, entry, item, letters, tried, unsettled)
         for item in invalid
         if (entry := puzzle.entry(item.key)) is not None
     ]
@@ -239,6 +272,7 @@ def build_arbitrate_messages(
         pattern = _entry_pattern(entry, letters)
         if any(ch != "_" for ch in pattern.split()):
             lines.append(f"    known letters from crossings: {pattern}")
+        lines += _crossing_lines(puzzle, entry, set(contested))
         viable = pool.viable
         if viable:
             ranked = ", ".join(c.answer for c in viable)
@@ -278,3 +312,62 @@ async def arbitrate_cells(
     revised = _to_predictions(_parsed(solution, "arbitrate"))
     asked = set(contested)
     return {k: v for k, v in revised.items() if k in asked}
+
+
+# ---------------------------------------------------------------------------
+# Candidates-first solve: the initial call lists ranked fallbacks per slot,
+# which later seed the repair pools so round-1 propose calls become rare.
+# Gated on the recall probe in scripts/probe_candidates.py, which shares this
+# exact prompt -- its measurements only transfer if the text stays identical.
+# ---------------------------------------------------------------------------
+
+CANDIDATES_PROMPT = """For EACH slot in the puzzle, propose up to {n} DIFFERENT plausible
+answers, best ideas first, each tagged with your confidence (high, medium, or low).
+
+Your FIRST candidate for each slot is your committed answer: taken together, the
+first candidates must form a consistent solution, with crossing answers agreeing
+on every shared letter. Later candidates are fallbacks -- the answers you would
+try next if your first choice proved wrong.
+
+Rules for every candidate: UPPERCASE letters A-Z only, no spaces, hyphens, or
+punctuation, and exactly the stated length. A two-word answer like "guinea pig"
+is GUINEAPIG.
+"""
+
+
+def build_candidates_messages(puzzle: Puzzle, per_slot: int) -> List[Dict[str, str]]:
+    """Build the candidates-first request covering every slot."""
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": (
+                f"{render_prompt(puzzle)}\n\n"
+                f"{CANDIDATES_PROMPT.format(n=per_slot)}\n"
+                f"Cover all {len(puzzle.across)} across and {len(puzzle.down)} down clues."
+            ),
+        },
+    ]
+
+
+async def solve_with_candidates(
+    puzzle: Puzzle, per_slot: int, model: str = DEFAULT_MODEL
+) -> Tuple[Dict[str, str], Dict[str, List[Tuple[str, str]]]]:
+    """Solve while listing ranked fallbacks; returns `(predictions, alternates)`.
+
+    Predictions are each slot's first candidate -- the committed answer.
+    Alternates keep the full ranked `(answer, confidence)` list, committed
+    answer included: a crossing conflict condemns a pair rather than a word,
+    so the committed answer stays a legitimate candidate for its own slot.
+    """
+    llm = ChatOpenAI(model=model).with_structured_output(CandidateSet)
+    result = _parsed(await llm.ainvoke(build_candidates_messages(puzzle, per_slot)), "solve")
+    predictions: Dict[str, str] = {}
+    alternates: Dict[str, List[Tuple[str, str]]] = {}
+    for slot in result.slots:
+        key = f"{'A' if slot.direction == 'across' else 'D'}{slot.number}"
+        cands = [(c.entry, c.confidence) for c in slot.candidates[:per_slot]]
+        if cands:
+            predictions[key] = cands[0][0]
+            alternates[key] = cands
+    return predictions, alternates

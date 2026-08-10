@@ -9,10 +9,14 @@ from agent.puzzle import parse_puzzle
 # `agent/__init__.py` re-exports the compiled graph as `agent.graph`, which
 # shadows the submodule of the same name -- import it explicitly to patch it.
 graph_module = importlib.import_module("agent.graph")
+solve_module = importlib.import_module("agent.solve")
+from agent.candidates import DELETED_LENGTH, Candidate, Pool  # noqa: E402
 from agent.solve import (  # noqa: E402
     PROPOSE_PROMPT,
     Answer,
     Solution,
+    arbitrate_cells,
+    build_arbitrate_messages,
     build_propose_messages,
 )
 from agent.validate import validate, working_letters  # noqa: E402
@@ -35,12 +39,23 @@ TINY = {
 @pytest.fixture
 def stub(monkeypatch):
     """Script solve/propose/arbitrate; record how often each was called."""
-    calls = {"solve": 0, "propose": 0, "arbitrate": 0, "propose_prompts": []}
-    scripted = {"propose": [], "arbitrate": []}
+    calls = {
+        "solve": 0,
+        "solve_candidates": 0,
+        "propose": 0,
+        "arbitrate": 0,
+        "propose_prompts": [],
+    }
+    scripted = {"propose": [], "arbitrate": [], "solve_candidates": ({}, {})}
 
     async def fake_solve(puzzle, model="stub"):
         calls["solve"] += 1
         return dict(scripted["solve"])
+
+    async def fake_solve_candidates(puzzle, per_slot, model="stub"):
+        calls["solve_candidates"] += 1
+        answers, alternates = scripted["solve_candidates"]
+        return dict(answers), {k: list(v) for k, v in alternates.items()}
 
     async def fake_propose(puzzle, invalid, letters, tried, model="stub"):
         calls["propose"] += 1
@@ -58,6 +73,7 @@ def stub(monkeypatch):
 
     monkeypatch.setattr(graph_module, "load_puzzle", lambda _id: parse_puzzle(TINY))
     monkeypatch.setattr(graph_module, "solve_puzzle", fake_solve)
+    monkeypatch.setattr(graph_module, "solve_with_candidates", fake_solve_candidates)
     monkeypatch.setattr(graph_module, "propose_candidates", fake_propose)
     monkeypatch.setattr(graph_module, "arbitrate_cells", fake_arbitrate)
     return calls, scripted
@@ -163,6 +179,21 @@ async def test_round_cap_holds(stub):
     assert res["score"]["solved"] is False
 
 
+async def test_round_cap_is_configurable_via_context(stub):
+    """`max_repair_rounds` in the runtime context overrides the default cap."""
+    calls, scripted = stub
+    scripted["solve"] = {"A1": "CATS", "D1": "COW"}
+    scripted["propose"] = [{"A1": [("CATTS", "high")]}]   # always wrong length
+    scripted["arbitrate"] = [{}]
+
+    res = await graph_module.graph.ainvoke(
+        {"puzzle_id": "tiny"}, context={"max_repair_rounds": 3}
+    )
+
+    assert calls["propose"] == 3
+    assert res["repair_rounds"] == 3
+
+
 async def test_ruled_out_list_reaches_the_propose_prompt(stub):
     calls, scripted = stub
     scripted["solve"] = {"A1": "CATS", "D1": "COW"}
@@ -203,6 +234,57 @@ async def test_entry_results_are_human_readable(stub):
     assert res["entry_results"]["A1"] == "CUB ✗ expected CAT"
 
 
+# --- candidates-first solve: alternates seed the pools ----------------------
+
+
+async def test_alternates_cover_failing_slot_without_a_propose_call(stub):
+    """A viable seed -> the pool is built free and committed mechanically."""
+    calls, scripted = stub
+    scripted["solve_candidates"] = (
+        {"A1": "CATS", "D1": "COW"},
+        {"A1": [("CATS", "high"), ("CAT", "medium")], "D1": [("COW", "high")]},
+    )
+
+    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny", "solve_alternates": 2})
+
+    assert calls["solve_candidates"] == 1 and calls["solve"] == 0
+    assert calls["propose"] == 0
+    assert res["propose_calls"] == 0
+    assert res["repair_log"][0]["proposed"] == []
+    assert res["repair_log"][0]["committed"]["A1"]["answer"] == "CAT"
+    assert res["score"]["solved"] is True
+
+
+async def test_exhausted_seeds_fall_back_to_a_propose_call(stub):
+    """Every seed fails the filter -> the model is asked about that slot."""
+    calls, scripted = stub
+    scripted["solve_candidates"] = (
+        {"A1": "CATS", "D1": "COW"},
+        # The only seed is the failed answer itself, banned by validate.
+        {"A1": [("CATS", "high")], "D1": [("COW", "high")]},
+    )
+    scripted["propose"] = [{"A1": [("CAT", "high")]}]
+
+    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny", "solve_alternates": 2})
+
+    assert calls["propose"] == 1
+    assert res["propose_calls"] == 1
+    assert res["repair_log"][0]["proposed"] == ["A1"]
+    assert res["score"]["solved"] is True
+
+
+async def test_alternates_off_keeps_the_single_answer_solve(stub):
+    """Without the knob the candidates-first path must never run."""
+    calls, scripted = stub
+    scripted["solve"] = {"A1": "CAT", "D1": "COW"}
+
+    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
+
+    assert calls["solve"] == 1 and calls["solve_candidates"] == 0
+    assert res["alternates"] == {}
+    assert res["score"]["solved"] is True
+
+
 # --- prompt shape -----------------------------------------------------------
 
 
@@ -225,3 +307,71 @@ def test_propose_message_shows_pattern_from_passing_crossers_only():
 def test_solution_schema_round_trips():
     sol = Solution(answers=[Answer(number=1, direction="across", answer="CAT")])
     assert sol.answers[0].answer == "CAT"
+
+
+def test_propose_block_states_crossing_equalities():
+    """Intersections are spelled out; a passing crosser carries no flag."""
+    puzzle = parse_puzzle(TINY)
+    preds = {"A1": "CATS", "D1": "COW"}
+    result = validate(puzzle, preds)
+    letters = working_letters(puzzle, preds, result)
+    body = build_propose_messages(puzzle, result.invalid, letters, {})[-1]["content"]
+    assert "crossings: your letter 1 = D1 letter 1" in body
+    assert "also being decided" not in body
+
+
+def test_arbitrate_block_flags_crossers_decided_in_the_same_call():
+    puzzle = parse_puzzle(TINY)
+    pools = {"A1": Pool(key="A1"), "D1": Pool(key="D1")}
+    body = build_arbitrate_messages(puzzle, ["A1", "D1"], pools, {})[-1]["content"]
+    assert "your letter 1 = D1 letter 1 (also being decided)" in body
+    assert "your letter 1 = A1 letter 1 (also being decided)" in body
+
+
+# --- arbitration ------------------------------------------------------------
+
+
+def test_arbitrate_message_shows_pool_rulings_and_clue():
+    puzzle = parse_puzzle(TINY)
+    pool = Pool(
+        key="A1",
+        candidates=[
+            Candidate(answer="CAT", confidence="high"),
+            Candidate(
+                answer="CATS",
+                confidence="low",
+                status=DELETED_LENGTH,
+                reason="4 letters, need 3",
+            ),
+        ],
+    )
+    body = build_arbitrate_messages(puzzle, ["A1"], {"A1": pool}, {})[-1]["content"]
+    assert "surviving candidates (ranked): CAT" in body
+    assert "ruled out: CATS (4 letters, need 3)" in body
+    assert "feline" in body
+
+
+async def test_arbitrate_cells_filters_to_contested(monkeypatch):
+    """Answers for slots that were not asked about are dropped."""
+    scripted = Solution(
+        answers=[
+            Answer(number=1, direction="across", answer="CAT"),
+            Answer(number=1, direction="down", answer="COW"),
+        ]
+    )
+
+    class FakeLLM:
+        def with_structured_output(self, schema):
+            assert schema is Solution
+            return self
+
+        async def ainvoke(self, messages):
+            return scripted
+
+    monkeypatch.setattr(solve_module, "ChatOpenAI", lambda model: FakeLLM())
+    puzzle = parse_puzzle(TINY)
+    pools = {"A1": Pool(key="A1", candidates=[Candidate(answer="CAT", confidence="high")])}
+
+    decided = await arbitrate_cells(puzzle, ["A1"], pools, {}, model="stub")
+
+    assert decided == {"A1": "CAT"}

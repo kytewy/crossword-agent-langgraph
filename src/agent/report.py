@@ -35,6 +35,8 @@ def annotate_row(
     score["pre_repair_per_entry"] = pre.get("per_entry", {})
     score["round_scores"] = result.get("scores_by_round", [])
     score["repair_rounds"] = result.get("repair_rounds", 0)
+    # Real propose-call count; before pool seeding, every round made exactly one.
+    score["propose_calls"] = result.get("propose_calls", result.get("repair_rounds", 0))
 
     post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
     score["repair_fixed"] = sum(
@@ -98,6 +100,9 @@ def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
             "pre_repair_solved": sum(1 for r in rows if r.get("pre_repair_solved")),
             "solve_rate": (solved / len(rows)) if rows else 0.0,
             "repair_calls": sum(r.get("repair_rounds", 0) for r in rows),
+            "propose_calls": sum(
+                r.get("propose_calls", r.get("repair_rounds", 0)) for r in rows
+            ),
             "repair_fixed": sum(r.get("repair_fixed", 0) for r in rows),
             "repair_broken": sum(r.get("repair_broken", 0) for r in rows),
             "nonword_wrong": sum(r.get("nonword_wrong", 0) for r in rows),
@@ -187,6 +192,7 @@ def render_report(
     failures: List[Dict[str, Any]],
     findings: str = "",
     usage: Dict[str, Dict[str, int]] | None = None,
+    alternates: int = 0,
 ) -> str:
     """Render the markdown summary."""
     o = agg["overall"]
@@ -195,8 +201,9 @@ def render_report(
         "# Crossword eval",
         "",
         f"- model: `{model}`",
+        *([f"- solve alternates: {alternates} candidates per slot"] if alternates else []),
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
-        f"- repair calls: {o['repair_calls']} propose"
+        f"- repair calls: {o.get('propose_calls', o['repair_calls'])} propose"
         + (
             f" + {o['arbitration_calls']} arbitrate"
             if o.get("arbitration_calls")

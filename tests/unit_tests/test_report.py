@@ -113,6 +113,29 @@ def test_render_report_tolerates_legacy_rows():
     assert "arbitrate" not in report.splitlines()[4]
 
 
+def test_propose_calls_prefers_the_real_counter_with_round_fallback():
+    """Old runs made one propose call per round; seeded runs record the truth."""
+    score = {"exact_match": 1.0, "correct": 2, "solved": True, "per_entry": {}}
+
+    old = annotate_row(dict(score), {"repair_rounds": 2}, StubLexicon())
+    assert old["propose_calls"] == 2
+
+    seeded = annotate_row(dict(score), {"repair_rounds": 2, "propose_calls": 0}, StubLexicon())
+    assert seeded["propose_calls"] == 0
+
+
+def test_render_report_shows_real_propose_calls_and_alternates_mode():
+    row = _row(
+        repair_rounds=2, propose_calls=0, arbitration_calls=1, candidates_generated=5
+    )
+    report = render_report(
+        aggregate([row]), "some-model", errors=0, failures=[], alternates=5
+    )
+
+    assert "0 propose + 1 arbitrate" in report
+    assert "solve alternates: 5 candidates per slot" in report
+
+
 def test_render_report_shows_candidate_pools_when_recorded():
     row = _row(
         candidates_generated=20,
