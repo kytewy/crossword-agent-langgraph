@@ -23,7 +23,7 @@ from agent.prompts import (
     PROPOSE_PROMPT,
     SYSTEM_PROMPT,
 )
-from agent.puzzle import Entry, Puzzle, render_prompt, slot_key
+from agent.puzzle import Direction, Entry, Puzzle, render_prompt, slot_key
 from agent.validate import Cell, Violation, cells_for, entry_pattern
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
@@ -36,7 +36,7 @@ class Answer(BaseModel):
     """One filled-in slot."""
 
     number: int = Field(description="The clue number")
-    direction: Literal["across", "down"] = Field(description="Which clue list this belongs to")
+    direction: Direction = Field(description="Which clue list this belongs to")
     answer: str = Field(description="Uppercase A-Z answer, no spaces or punctuation")
 
 
@@ -96,6 +96,10 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 # arbitrate only what stays contested. See agent/candidates.py for the rules.
 # ---------------------------------------------------------------------------
 
+# Must agree with the "up to 10" wording in PROPOSE_PROMPT (agent/prompts.py),
+# whose text is frozen against the probe's measurements.
+MAX_PROPOSALS_PER_SLOT = 10
+
 def _entry_pattern(entry: Entry, letters: Mapping[Cell, str]) -> str:
     """Render an entry's known crossing letters as `C _ _ E N _ E`."""
     return " ".join(entry_pattern(entry, letters, unknown="_"))
@@ -114,7 +118,7 @@ class SlotCandidates(BaseModel):
     """Up to 10 candidates for one slot."""
 
     number: int = Field(description="The clue number")
-    direction: Literal["across", "down"] = Field(description="Which clue list")
+    direction: Direction = Field(description="Which clue list")
     candidates: List[CandidateItem] = Field(
         description="Up to 10 different plausible answers, best first"
     )
@@ -216,7 +220,8 @@ async def propose_candidates(
         model, CandidateSet, build_propose_messages(puzzle, invalid, letters, tried), "propose"
     )
     asked = {i.key for i in invalid}
-    return {k: v for k, v in slot_proposals(result, 10).items() if k in asked}
+    proposals = slot_proposals(result, MAX_PROPOSALS_PER_SLOT)
+    return {k: v for k, v in proposals.items() if k in asked}
 
 
 def _arbitrate_block(

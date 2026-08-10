@@ -111,6 +111,19 @@ def _read_run(grid: List[List[str | None]], row: int, col: int, drow: int, dcol:
     return word
 
 
+def _run_starts(grid: List[List[str | None]], row: int, col: int) -> Tuple[bool, bool]:
+    """Report whether the cell starts an across run and/or a down run.
+
+    A run starts where the cell is filled, the previous cell in that direction
+    is not, and the next one is -- the standard crossword numbering rule.
+    """
+    if not _filled(grid, row, col):
+        return False, False
+    starts_across = not _filled(grid, row, col - 1) and _filled(grid, row, col + 1)
+    starts_down = not _filled(grid, row - 1, col) and _filled(grid, row + 1, col)
+    return starts_across, starts_down
+
+
 def _derive_runs(
     grid: List[List[str | None]],
 ) -> Tuple[Dict[int, Tuple[str, int, int]], Dict[int, Tuple[str, int, int]]]:
@@ -124,10 +137,7 @@ def _derive_runs(
 
     for row in range(len(grid)):
         for col in range(len(grid[row])):
-            if not _filled(grid, row, col):
-                continue
-            starts_across = not _filled(grid, row, col - 1) and _filled(grid, row, col + 1)
-            starts_down = not _filled(grid, row - 1, col) and _filled(grid, row + 1, col)
+            starts_across, starts_down = _run_starts(grid, row, col)
             if not (starts_across or starts_down):
                 continue
 
@@ -140,14 +150,38 @@ def _derive_runs(
     return across, down
 
 
+def _matched_run(
+    puzzle_id: str,
+    direction: str,
+    number: int,
+    declared_answer: str,
+    derived: Dict[str, Dict[int, Tuple[str, int, int]]],
+) -> Tuple[int, int]:
+    """Return the `(row, col)` of a declared entry's grid run, failing loudly.
+
+    Raises:
+        ValueError: if the declared entry has no matching run in the grid, or
+            the run's letters disagree with the declared answer. A silent
+            mismatch would score every entry against the wrong position.
+    """
+    found = derived[direction].get(number)
+    if found is None:
+        raise ValueError(f"{puzzle_id}: {direction} {number} has no run in the grid")
+    word, row, col = found
+    if word != declared_answer:
+        raise ValueError(
+            f"{puzzle_id}: {direction} {number} grid spells {word!r} "
+            f"but the answer is {declared_answer!r}"
+        )
+    return row, col
+
+
 def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
     """Build a `Puzzle` from one raw corpus record.
 
     Raises:
-        ValueError: if a declared entry has no matching run in the grid, or the
-            run's letters disagree with the declared answer. Failing loudly here
-            is deliberate -- a silent mismatch would score every entry against
-            the wrong position.
+        ValueError: if a declared entry disagrees with the grid; see
+            `_matched_run`.
     """
     data = raw["data"]
     grid: List[List[str | None]] = data["grid"]
@@ -161,15 +195,9 @@ def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
     for direction in ("across", "down"):
         for declared in data.get(direction, []):
             number = declared["number"]
-            found = derived[direction].get(number)
-            if found is None:
-                raise ValueError(f"{raw['id']}: {direction} {number} has no run in the grid")
-            word, row, col = found
-            if word != declared["answer"]:
-                raise ValueError(
-                    f"{raw['id']}: {direction} {number} grid spells {word!r} "
-                    f"but the answer is {declared['answer']!r}"
-                )
+            row, col = _matched_run(
+                raw["id"], direction, number, declared["answer"], derived
+            )
 
             slot = (direction, number)
             existing = merged.get(slot)

@@ -84,12 +84,14 @@ uv run langgraph dev
 # open the printed Studio URL, then invoke with: {"puzzle_id": "easy__animals__000"}
 ```
 
-Offline unit tests (no API key needed), lint, and the complexity gate:
+Offline unit tests (no API key needed) and lint. Complexity thresholds for
+`src/agent` (cyclomatic < 11, cognitive ≤ 15) are enforced by the test suite
+itself, so `pytest` alone is the gate:
 
 ```bash
 uv run pytest
 uv run ruff check .
-uv run xenon --max-absolute C src scripts   # no function above cyclomatic rank C
+uv run xenon --max-absolute C src scripts   # backstop for scripts/
 ```
 
 ## Evaluation methodology
@@ -133,7 +135,7 @@ scripts/
   probe_candidates.py  recall probe that gated the candidates-first architecture
   check_lexicon.py   lexicon coverage gate (the tool that killed a rebuild)
   common.py          shared script scaffolding (paths, .env, usage, run dirs)
-tests/unit_tests/    166 offline tests — no API key required
+tests/unit_tests/    169 offline tests — no API key required
 docs/JOURNEY.md      the experiment log: what was tried, measured, kept, reverted
 ```
 

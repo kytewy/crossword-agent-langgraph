@@ -7,15 +7,19 @@ past ideas were kept/reverted: docs/JOURNEY.md.
 ## Commands
 
 ```bash
-uv run pytest                                # 166 offline tests, no API key
+uv run pytest                                # 169 offline tests incl. the complexity gate, no API key
 uv run ruff check .                          # lint (pydocstyle + isort enabled)
-uv run xenon --max-absolute C src scripts    # complexity gate: nothing above rank C
+uv run xenon --max-absolute C src scripts    # scripts backstop; src/agent is gated by pytest
 uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY
 uv run langgraph dev                         # Studio; invoke with {"puzzle_id": "easy__animals__000"}
 ```
 
-Complexity detail when the gate fails: `uv run radon cc src scripts -n C` and
-`uv run lizard -C 15 src scripts`.
+Complexity thresholds for `src/agent` are enforced by
+`tests/unit_tests/test_complexity.py`: cyclomatic < 11 (below radon rank C),
+cognitive <= 15 (SonarSource metric), lizard CCN <= 15 — so `uv run pytest`
+fails the moment new code breaches them. Detail when that happens:
+`uv run radon cc src -n C` and `uv run lizard -C 15 src`. Trend tracking:
+one-time `uv run wily build src`, then `uv run wily diff HEAD~10`.
 
 ## Map
 

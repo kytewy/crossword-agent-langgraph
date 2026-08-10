@@ -20,9 +20,10 @@ from agent.evals.failures import cross_tab, render_table
 def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
     """Copy the pre-repair snapshot and per-round call counts onto the row."""
     pre = result.get("initial_score") or {}
-    score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
-    score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
-    score["pre_repair_solved"] = pre.get("solved", score.get("solved", False))
+    # Legacy fallback: rows from before the repair loop carry no initial_score,
+    # so the post-repair value stands in for the pre-repair one.
+    for name, default in (("exact_match", 0.0), ("correct", 0), ("solved", False)):
+        score[f"pre_repair_{name}"] = pre.get(name, score.get(name, default))
     # Full pre-repair detail: without per_entry there is no way to tell which
     # answers repair fixed and which it broke.
     score["pre_repair_per_entry"] = pre.get("per_entry", {})
@@ -70,6 +71,15 @@ def _arbitration_fields(
     score["arbitration_calls"] = result.get("arbitration_calls", 0)
 
 
+def _nonword_wrong(per_entry: Dict[str, Any], lexicon: Any) -> int:
+    """Count wrong answers that are not real words -- invented under length pressure."""
+    return sum(
+        1
+        for v in per_entry.values()
+        if not v["correct"] and v["predicted"] and not lexicon.is_word(v["predicted"])
+    )
+
+
 def _pool_telemetry_fields(
     score: Dict[str, Any], result: Dict[str, Any], lexicon: Any
 ) -> None:
@@ -78,11 +88,7 @@ def _pool_telemetry_fields(
     They answer: is the propose/filter/commit mechanism firing, and how often
     does a decision need the arbitration call?
     """
-    score["nonword_wrong"] = sum(
-        1
-        for v in score.get("per_entry", {}).values()
-        if not v["correct"] and v["predicted"] and not lexicon.is_word(v["predicted"])
-    )
+    score["nonword_wrong"] = _nonword_wrong(score.get("per_entry", {}), lexicon)
     repair_log = result.get("repair_log") or []
     score["trace"] = repair_log
     score["candidates_generated"] = sum(
@@ -129,40 +135,63 @@ _SUMMED_KEYS = (
 )
 
 
-def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Roll per-puzzle scores into overall and per-slice summaries."""
+def _rate(numerator: float, denominator: float) -> float:
+    """Return the ratio, or 0.0 for an empty denominator."""
+    return numerator / denominator if denominator else 0.0
 
-    def summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
-        entries = sum(r["total"] for r in rows)
-        correct = sum(r["correct"] for r in rows)
-        pre_correct = sum(r.get("pre_repair_correct", r["correct"]) for r in rows)
-        solved = sum(1 for r in rows if r["solved"])
-        return {
-            "puzzles": len(rows),
-            "entries": entries,
-            "correct": correct,
-            "exact_match": (correct / entries) if entries else 0.0,
-            "pre_repair_correct": pre_correct,
-            "pre_repair_exact_match": (pre_correct / entries) if entries else 0.0,
-            "solved": solved,
-            "pre_repair_solved": sum(1 for r in rows if r.get("pre_repair_solved")),
-            "solve_rate": (solved / len(rows)) if rows else 0.0,
-            "repair_calls": sum(r.get("repair_rounds", 0) for r in rows),
-            "propose_calls": sum(
-                r.get("propose_calls", r.get("repair_rounds", 0)) for r in rows
-            ),
-            **{key: sum(r.get(key, 0) for r in rows) for key in _SUMMED_KEYS},
-        }
 
+def _headline(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Compute the accuracy headline: entry and puzzle rates, pre- and post-repair."""
+    entries = sum(r["total"] for r in rows)
+    correct = sum(r["correct"] for r in rows)
+    pre_correct = sum(r.get("pre_repair_correct", r["correct"]) for r in rows)
+    solved = sum(1 for r in rows if r["solved"])
+    return {
+        "puzzles": len(rows),
+        "entries": entries,
+        "correct": correct,
+        "exact_match": _rate(correct, entries),
+        "pre_repair_correct": pre_correct,
+        "pre_repair_exact_match": _rate(pre_correct, entries),
+        "solved": solved,
+        "pre_repair_solved": sum(1 for r in rows if r.get("pre_repair_solved")),
+        "solve_rate": _rate(solved, len(rows)),
+    }
+
+
+def _call_counts(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Sum the repair-call counters, with their legacy fallbacks."""
+    return {
+        "repair_calls": sum(r.get("repair_rounds", 0) for r in rows),
+        "propose_calls": sum(
+            r.get("propose_calls", r.get("repair_rounds", 0)) for r in rows
+        ),
+        **{key: sum(r.get(key, 0) for r in rows) for key in _SUMMED_KEYS},
+    }
+
+
+def _summarize(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Roll a set of per-puzzle rows into one summary dict."""
+    return {**_headline(rows), **_call_counts(rows)}
+
+
+def _by_slice(scores: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """Summarize the scores bucketed by each slice dimension."""
     by: Dict[str, Dict[str, Any]] = {}
     for dimension in ("difficulty", "theme"):
         buckets: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
         for row in scores:
             buckets[row.get(dimension, "unknown")].append(row)
-        by[dimension] = {k: summarize(v) for k, v in sorted(buckets.items())}
+        by[dimension] = {k: _summarize(v) for k, v in sorted(buckets.items())}
+    return by
 
-    # Entry-weighted exact-match after each round. A puzzle that converged early
-    # carries its final value forward, so the curve compares like with like.
+
+def _round_curve(scores: List[Dict[str, Any]]) -> List[float]:
+    """Entry-weighted exact-match after each round.
+
+    A puzzle that converged early carries its final value forward, so the
+    curve compares like with like.
+    """
     max_rounds = max((len(r.get("round_scores") or []) for r in scores), default=0)
     curve: List[float] = []
     for i in range(max_rounds):
@@ -174,8 +203,16 @@ def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
             correct += rs[min(i, len(rs) - 1)] * row["total"]
             entries += row["total"]
         curve.append(correct / entries if entries else 0.0)
+    return curve
 
-    return {"overall": summarize(scores), "by": by, "round_curve": curve}
+
+def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Roll per-puzzle scores into overall and per-slice summaries."""
+    return {
+        "overall": _summarize(scores),
+        "by": _by_slice(scores),
+        "round_curve": _round_curve(scores),
+    }
 
 
 def render_round_gain(agg: Dict[str, Any]) -> str:

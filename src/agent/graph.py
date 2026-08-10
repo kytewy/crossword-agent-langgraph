@@ -189,6 +189,24 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     return pools
 
 
+async def _repropose(puzzle, needing, letters, state: State, model: str) -> Dict[str, Pool]:
+    """Ask the model about slots whose seeds all failed, and re-filter them.
+
+    Seeds stay in the merged proposal list: a crossing conflict condemns a pair
+    rather than a word, so an original answer remains legitimate for its slot.
+    """
+    proposals = await llm.propose_candidates(
+        puzzle, needing, letters, state.ruled_out, model=model
+    )
+    merged = {
+        v.key: [*state.alternates.get(v.key, []), *proposals.get(v.key, [])]
+        for v in needing
+    }
+    return await asyncio.to_thread(
+        _build_pools, puzzle, needing, merged, state.ruled_out, letters
+    )
+
+
 async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Expand candidates for failing slots, filter, and commit what is certain.
 
@@ -204,19 +222,9 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
         _build_pools, puzzle, result.invalid, state.alternates, state.ruled_out, letters
     )
     needing = [v for v in result.invalid if v.key in pools and not pools[v.key].viable]
-
     if needing:
-        proposals = await llm.propose_candidates(
-            puzzle, needing, letters, state.ruled_out, model=_model_for(runtime, state)
-        )
-        merged = {
-            v.key: [*state.alternates.get(v.key, []), *proposals.get(v.key, [])]
-            for v in needing
-        }
         pools.update(
-            await asyncio.to_thread(
-                _build_pools, puzzle, needing, merged, state.ruled_out, letters
-            )
+            await _repropose(puzzle, needing, letters, state, _model_for(runtime, state))
         )
 
     commits, contested = mechanical_commits(puzzle, pools)

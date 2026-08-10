@@ -80,6 +80,25 @@ class Pool:
         return [c for c in self.candidates if c.status == KEPT]
 
 
+def _verdict(
+    answer: str, entry: Entry, tried_set: Set[str], pinned: Mapping[int, str]
+) -> Tuple[str, str]:
+    """Return one candidate's `(status, reason)` under the certain rules.
+
+    Tried before length: banned answers are wrong-length by construction
+    (only provably-wrong answers are banned), and "already invalidated"
+    is the more specific verdict for the trace.
+    """
+    if answer in tried_set:
+        return DELETED_TRIED, "already invalidated in an earlier round"
+    if len(answer) != entry.length:
+        return DELETED_LENGTH, f"{len(answer)} letters, need {entry.length}"
+    clash = next((i for i, ch in pinned.items() if answer[i] != ch), None)
+    if clash is not None:
+        return DELETED_PATTERN, f"position {clash} must be {pinned[clash]}"
+    return KEPT, ""
+
+
 def filter_pool(
     entry: Entry,
     proposals: Iterable[Tuple[str, str]],
@@ -110,27 +129,17 @@ def filter_pool(
         if not answer or answer in seen:
             continue
         seen.add(answer)
-        cand = Candidate(
-            answer=answer,
-            confidence=confidence if confidence in CONFIDENCE_ORDER else "low",
-            in_lexicon=lexicon.is_word(answer),
-            frequency=lexicon.frequency(answer),
-        )
-        # Tried before length: banned answers are wrong-length by construction
-        # (only provably-wrong answers are banned), and "already invalidated"
-        # is the more specific verdict for the trace.
-        if answer in tried_set:
-            cand.status, cand.reason = DELETED_TRIED, "already invalidated in an earlier round"
-        elif len(answer) != entry.length:
-            cand.status, cand.reason = DELETED_LENGTH, f"{len(answer)} letters, need {entry.length}"
-        else:
-            clash = next(
-                (i for i, ch in pinned.items() if answer[i] != ch), None
+        status, reason = _verdict(answer, entry, tried_set, pinned)
+        pool.candidates.append(
+            Candidate(
+                answer=answer,
+                confidence=confidence if confidence in CONFIDENCE_ORDER else "low",
+                in_lexicon=lexicon.is_word(answer),
+                frequency=lexicon.frequency(answer),
+                status=status,
+                reason=reason,
             )
-            if clash is not None:
-                cand.status = DELETED_PATTERN
-                cand.reason = f"position {clash} must be {pinned[clash]}"
-        pool.candidates.append(cand)
+        )
 
     pool.candidates.sort(
         key=lambda c: (
@@ -181,6 +190,19 @@ def mechanical_commits(
     return commits, contested
 
 
+def _crossing_pairs(
+    entries: Mapping[str, Entry | None], undecided: Sequence[str]
+) -> Set[Tuple[str, str]]:
+    """Return every pair of undecided slots that share at least one cell."""
+    return {
+        (a, b)
+        for i, a in enumerate(undecided)
+        for b in undecided[i + 1 :]
+        if entries[a] and entries[b]
+        and set(cells_for(entries[a])) & set(cells_for(entries[b]))
+    }
+
+
 def _unique_pair_commits(
     entries: Mapping[str, Entry | None],
     pools: Mapping[str, Pool],
@@ -192,16 +214,8 @@ def _unique_pair_commits(
     cross-pool pairings; a pair with a single agreeing combination is certain,
     anything else stays undecided.
     """
-    cross = {
-        (a, b)
-        for i, a in enumerate(undecided)
-        for b in undecided[i + 1 :]
-        if entries[a] and entries[b]
-        and set(cells_for(entries[a])) & set(cells_for(entries[b]))
-    }
-
     commits: Dict[str, str] = {}
-    for a, b in cross:
+    for a, b in _crossing_pairs(entries, undecided):
         pairs = [
             (ca.answer, cb.answer)
             for ca in pools[a].viable

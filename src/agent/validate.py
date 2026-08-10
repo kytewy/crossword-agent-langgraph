@@ -100,50 +100,39 @@ def working_letters(
     return letters
 
 
-def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult:
-    """Validate predictions against charset, length, and crossing agreement.
+def _placement_violation(entry: Entry, raw: str | None) -> Violation | None:
+    """Return the charset/length violation for one entry, or None if placeable."""
+    answer = normalize(raw or "")
+    if not answer:
+        return Violation(entry.key, "no answer given", raw or "", entry.length)
+    if len(answer) != entry.length:
+        return Violation(
+            entry.key,
+            f"you gave {answer}, which is {len(answer)} letters. "
+            f"Need exactly {entry.length}",
+            answer,
+            entry.length,
+        )
+    return None
 
-    Checks run in order, one finding per entry: an answer of the wrong length is
-    reported as such rather than also being blamed for the crossings it breaks.
+
+def _crossing_violations(
+    entries: Iterable[Entry], placed: Mapping[str, str], conflicted: Set[Cell]
+) -> List[Violation]:
+    """Flag every placed answer that touches a conflicted cell.
 
     Entries on both sides of a crossing conflict are flagged, since which one is
     wrong is not knowable from the grid alone -- the retry re-decides.
     """
-    result = ValidationResult()
-    placed: Dict[str, str] = {}
-
-    for entry in puzzle.entries:
-        raw = predictions.get(entry.key)
-        answer = normalize(raw or "")
-        if not answer:
-            result.invalid.append(
-                Violation(entry.key, "no answer given", raw or "", entry.length)
-            )
-            continue
-        if len(answer) != entry.length:
-            result.invalid.append(
-                Violation(
-                    entry.key,
-                    f"you gave {answer}, which is {len(answer)} letters. "
-                    f"Need exactly {entry.length}",
-                    answer,
-                    entry.length,
-                )
-            )
-            continue
-        placed[entry.key] = answer
-
-    # Crossings, considered only among answers that could actually be placed.
-    conflicted = conflicted_cells(puzzle.entries, placed)
-
-    for entry in puzzle.entries:
+    violations: List[Violation] = []
+    for entry in entries:
         answer = placed.get(entry.key)
         if answer is None:
             continue
         clashes = [c for c in cells_for(entry) if c in conflicted]
         if clashes:
             spots = ", ".join(f"r{r},c{c}" for r, c in clashes)
-            result.invalid.append(
+            violations.append(
                 Violation(
                     entry.key,
                     f"you gave {answer}, which disagrees with a crossing answer at {spots}",
@@ -151,6 +140,29 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
                     entry.length,
                 )
             )
+    return violations
+
+
+def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult:
+    """Validate predictions against charset, length, and crossing agreement.
+
+    Checks run in order, one finding per entry: an answer of the wrong length is
+    reported as such rather than also being blamed for the crossings it breaks.
+    """
+    result = ValidationResult()
+    placed: Dict[str, str] = {}
+
+    for entry in puzzle.entries:
+        raw = predictions.get(entry.key)
+        violation = _placement_violation(entry, raw)
+        if violation is not None:
+            result.invalid.append(violation)
+        else:
+            placed[entry.key] = normalize(raw or "")
+
+    # Crossings, considered only among answers that could actually be placed.
+    conflicted = conflicted_cells(puzzle.entries, placed)
+    result.invalid.extend(_crossing_violations(puzzle.entries, placed, conflicted))
 
     result.invalid.sort(key=lambda i: i.key)
     return result

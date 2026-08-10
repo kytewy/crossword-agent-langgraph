@@ -21,7 +21,7 @@ CROSSING_CONFLICT = "crossing_conflict"
 UNDETECTABLE = "undetectable"
 
 # Display order for tables. Classification precedence is a different order --
-# the if/elif chain in classify_failures (missing, then wrong_length, then
+# the guard chain in _category (missing, then wrong_length, then
 # crossing_conflict, then undetectable) assigns each wrong entry exactly one
 # category, most mechanical first.
 CATEGORIES = (WRONG_LENGTH, CROSSING_CONFLICT, UNDETECTABLE, MISSING)
@@ -34,14 +34,30 @@ LABELS = {
 }
 
 
-def classify_failures(puzzle: Puzzle, per_entry: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """Return one classified record per wrong entry in a scored puzzle."""
+def _placeable(puzzle: Puzzle, per_entry: Mapping[str, Any]) -> Dict[str, str]:
+    """Map entries to their predictions, keeping only answers that fit their slot."""
     placeable: Dict[str, str] = {}
     for entry in puzzle.entries:
         predicted = (per_entry.get(entry.key) or {}).get("predicted", "")
         if len(predicted) == entry.length:
             placeable[entry.key] = predicted
-    conflicted = conflicted_cells(puzzle.entries, placeable)
+    return placeable
+
+
+def _category(entry, predicted: str, conflicted) -> str:
+    """Assign exactly one failure category, most mechanical first."""
+    if not predicted:
+        return MISSING
+    if len(predicted) != entry.length:
+        return WRONG_LENGTH
+    if any(cell in conflicted for cell in cells_for(entry)):
+        return CROSSING_CONFLICT
+    return UNDETECTABLE
+
+
+def classify_failures(puzzle: Puzzle, per_entry: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """Return one classified record per wrong entry in a scored puzzle."""
+    conflicted = conflicted_cells(puzzle.entries, _placeable(puzzle, per_entry))
 
     rows: List[Dict[str, Any]] = []
     for entry in puzzle.entries:
@@ -49,15 +65,7 @@ def classify_failures(puzzle: Puzzle, per_entry: Mapping[str, Any]) -> List[Dict
         if not info or info.get("correct"):
             continue
         predicted = info.get("predicted", "")
-
-        if not predicted:
-            category = MISSING
-        elif len(predicted) != entry.length:
-            category = WRONG_LENGTH
-        elif any(cell in conflicted for cell in cells_for(entry)):
-            category = CROSSING_CONFLICT
-        else:
-            category = UNDETECTABLE
+        category = _category(entry, predicted, conflicted)
 
         rows.append(
             {
