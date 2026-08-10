@@ -30,8 +30,12 @@ truth ever flows back into solving.
 
 ## Architecture
 
-The graph nodes, in execution order — node names are identical in this diagram, in
-[`graph.py`](src/agent/graph.py), and in LangGraph Studio traces:
+The compiled graph as LangGraph renders it — solid arrows are fixed edges, dashed arrows are
+conditional routes decided at runtime. Node names are identical here, in
+[`graph.py`](src/agent/graph.py), and in Studio traces. (The image is generated from the code:
+`graph.get_graph().draw_mermaid_png()` — regenerate it after any wiring change.)
+
+![The compiled crossword-eval graph](docs/graph.png)
 
 | node | what it does | LLM call |
 |---|---|---|
@@ -40,6 +44,37 @@ The graph nodes, in execution order — node names are identical in this diagram
 | `propose_candidates` | builds a candidate pool per failing slot (seeded by alternates when enabled), asks the model only for slots whose seeds all failed, mechanically deletes provable wrongs, commits certain cases (single survivor, unique agreeing pair) | sometimes |
 | `arbitrate_conflicts` | asks the model to settle only the slots the machine could not | yes |
 | `grade` | scores against ground truth, with per-round gain attribution | no |
+
+Node by node:
+
+- **`solve`** — the entry point takes only a `puzzle_id` string; the node loads the corpus
+  record and renders the masked grid (`_` for fill, `.` for block — a test asserts no answer
+  letters leak). One structured-output call answers every clue at once, so the model can use
+  crossings to check itself. With `--alternates N` the same call instead lists N ranked
+  candidates per slot: the first is the committed answer, the rest later seed repair pools.
+- **`check_answers`** — the hub every path returns to. It checks only what the grid itself can
+  prove: A–Z charset, exact length, and crossing agreement. Answers that are wrong *in
+  themselves* (wrong length) go into `ruled_out`, a per-slot ban list that the pool filter
+  applies mechanically forever after. Routing (the dashed edges): violations with repair rounds
+  remaining → `propose_candidates`; clean, or the round cap hit (2 by default,
+  `--max-repair-rounds`) → `grade`.
+- **`propose_candidates`** — the machine-heavy node. Each failing slot gets a candidate pool,
+  seeded from solve-time alternates when they exist; the propose LLM call goes out only for
+  slots whose seeds all failed the filter. The filter deletes with recorded reasons — already
+  invalidated, wrong length, contradicts a letter pinned by a validated crosser — and *ranks*
+  the survivors (confidence, then in-lexicon, then word frequency; the lexicon never vetoes).
+  Two cases commit with no further call: a single surviving candidate, and a pair of crossing
+  slots with exactly one agreeing combination. Every pool, verdict, and commit lands in
+  `repair_log`.
+- **`arbitrate_conflicts`** — reached only when a pool stays ambiguous: several survivors with
+  no unique agreement, or none at all. The model sees the clue, the known crossing letters,
+  the surviving candidates in rank order, and everything ruled out *with the reason*; crossers
+  being decided in the same call are flagged so the pair is chosen jointly. Answers for slots
+  it wasn't asked about are discarded, then control returns to `check_answers`.
+- **`grade`** — the only node that reads ground truth, and it runs strictly after the loop
+  ends. It scores the final answers, the pre-repair snapshot, and every per-round snapshot, so
+  the report can attribute gain to each round and count what repair fixed against what it
+  broke.
 
 The package mirrors that split into three layers: the top of `src/agent/` is the
 model-facing story (`graph` orchestration, `prompts` — every word any model reads,
@@ -183,7 +218,9 @@ tests/
   unit_tests/          169 offline tests, no API key — incl. the complexity gate
   integration_tests/   live graph run, uploads a LangSmith experiment; run deliberately
 eval_results/          committed: three evidence runs quoted in Results; new runs untracked
-docs/JOURNEY.md        the experiment log: what was tried, measured, kept, reverted
+docs/
+  JOURNEY.md           the experiment log: what was tried, measured, kept, reverted
+  graph.png            the compiled graph, generated from graph.py (see Architecture)
 langgraph.json         Studio/deploy entry point → src/agent/graph.py:graph
 CLAUDE.md              agent onboarding: commands, map, the non-negotiables
 pyproject.toml         deps, ruff config, complexity tooling, pytest defaults
