@@ -125,15 +125,15 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
 async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Check the current answers against the grid's own constraints.
 
-    Also accumulates `ruled_out`: every prediction that fails here is recorded for
-    its slot, so later candidate pools can delete it mechanically.
+    Also grows `ruled_out`, the run's ban memory: each wrong-length answer is
+    recorded for its slot, so later candidate pools delete it mechanically.
     """
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
 
-    # Grow the ban list; the why-only-kind-2 rationale lives on Violation.banable.
-    # Copy before growing: LangGraph state must not be mutated in place.
-    # ruled_out is from previous runs
+    # ruled_out remembers what earlier repair rounds already disproved. Copy it
+    # (state must not be mutated in place), then add this round's wrong-length
+    # answers -- the only kind safe to ban; Violation.banable explains why.
     ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
         if not violation.banable:
@@ -216,11 +216,14 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     """
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
+    ## what is working_letters? Can we have a better name?
     letters = working_letters(puzzle, state.answers, result)
 
+    ## are candiates for both answers that screw up the cell?
     proposals = await llm.propose_candidates(
         puzzle, result.invalid, letters, state.ruled_out, model=_model_for(runtime, state)
     )
+    # what is a filter pool
     with span("filter_pools", {"failing": [v.key for v in result.invalid]}) as rt:
         pools = await asyncio.to_thread(
             _build_pools, puzzle, result.invalid, proposals, state.ruled_out, letters
