@@ -19,12 +19,13 @@ import collections
 import glob
 import json
 import statistics
+from collections.abc import Iterator
 from pathlib import Path
 
 import common  # isort: skip -- puts src/ on sys.path; must precede `agent` imports
 
-from agent.lexicon import get_lexicon
-from agent.puzzle import list_puzzle_ids, load_puzzle
+from agent.lexicon import Lexicon, get_lexicon
+from agent.puzzle import Entry, list_puzzle_ids, load_puzzle
 from agent.validate import entry_pattern, validate, working_letters
 
 
@@ -51,6 +52,24 @@ def coverage_report() -> None:
         print(f"  {answer}")
 
 
+def _failing_entry_lists(
+    lex: Lexicon, puzzle, per_entry: dict
+) -> Iterator[tuple[Entry, list[str]]]:
+    """Yield `(entry, candidates)` for each of a run's failing-and-wrong entries.
+
+    The candidate list is built at the entry's actual repair-time pattern: the
+    letters its validated crossers pinned when the run's answers are replayed.
+    """
+    preds = {k: v["predicted"] for k, v in per_entry.items()}
+    result = validate(puzzle, preds)
+    letters = working_letters(puzzle, preds, result)
+    for entry in puzzle.entries:
+        info = per_entry.get(entry.key)
+        if not info or info["correct"] or entry.key not in result.invalid_keys:
+            continue
+        yield entry, lex.candidates(entry.length, entry_pattern(entry, letters))
+
+
 def repair_ceiling(results_path: str) -> None:
     """Replay a run's failing entries and measure candidate-list quality."""
     lex = get_lexicon()
@@ -61,31 +80,16 @@ def repair_ceiling(results_path: str) -> None:
     in_list = in_list_15 = empty = total = answer_missing_from_lexicon = 0
 
     for pid in list_puzzle_ids():
-        puzzle = load_puzzle(pid)
         run = res.get(pid)
         if not run or not run.get("per_entry"):
             continue
-        per_entry = run["per_entry"]
-        preds = {k: v["predicted"] for k, v in per_entry.items()}
-        result = validate(puzzle, preds)
-        letters = working_letters(puzzle, preds, result)
-
-        for entry in puzzle.entries:
-            info = per_entry.get(entry.key)
-            if not info or info["correct"] or entry.key not in result.invalid_keys:
-                continue
+        for entry, cands in _failing_entry_lists(lex, load_puzzle(pid), run["per_entry"]):
             total += 1
-            pattern = entry_pattern(entry, letters)
-            cands = lex.candidates(entry.length, pattern)
             sizes.append(len(cands))
-            if not cands:
-                empty += 1
-            if entry.answer in cands:
-                in_list += 1
-                if entry.answer in cands[:15]:
-                    in_list_15 += 1
-            if not lex.is_word(entry.answer):
-                answer_missing_from_lexicon += 1
+            empty += int(not cands)
+            in_list += int(entry.answer in cands)
+            in_list_15 += int(entry.answer in cands[:15])
+            answer_missing_from_lexicon += int(not lex.is_word(entry.answer))
 
     print(f"\n== repair-time candidate lists ({results_path}) ==")
     print(f"failing-and-wrong entries examined: {total}")

@@ -33,15 +33,15 @@ from langchain_core.callbacks import get_usage_metadata_callback
 
 import common  # isort: skip -- puts src/ on sys.path and loads .env; must precede `agent` imports
 
-from agent.puzzle import Puzzle, list_puzzle_ids, load_puzzle
-from agent.score import normalize
-from agent.solve import (
+from agent.llm import (
     DEFAULT_MODEL,
     CandidateSet,
     ask_structured,
     build_candidates_messages,
     slot_proposals,
 )
+from agent.puzzle import Puzzle, list_puzzle_ids, load_puzzle
+from agent.score import normalize
 
 
 def parse_args() -> argparse.Namespace:
@@ -89,6 +89,25 @@ async def probe_one(
             return {"puzzle_id": puzzle.id, "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _slot_stats(slot: Dict[str, Any]) -> Dict[str, int]:
+    """Score one slot's candidate list against gold, as counter increments.
+
+    `rescued` means the committed (first) answer was wrong but the gold answer
+    appears among the alternates -- the number the probe exists to measure.
+    """
+    gold, cands = slot["gold"], [c[0] for c in slot["candidates"]]
+    top1 = bool(cands) and cands[0] == gold
+    return {
+        "entries": 1,
+        "top1": int(top1),
+        "wrong": int(not top1),
+        "rescued": int(not top1 and gold in cands),
+        "recall": int(gold in cands),
+        "candidates": len(cands),
+        "wrong_length": sum(1 for c in cands if len(c) != len(gold)),
+    }
+
+
 def summarize(rows: List[Dict[str, Any]], per_slot: int) -> Dict[str, Any]:
     """Roll per-slot results into the probe's decision numbers.
 
@@ -102,24 +121,14 @@ def summarize(rows: List[Dict[str, Any]], per_slot: int) -> Dict[str, Any]:
     cand_count = wrong_length = 0
 
     for row in scored:
+        d = by_diff[row["difficulty"]]
         for slot in row["slots"].values():
-            gold, cands = slot["gold"], [c[0] for c in slot["candidates"]]
-            d = by_diff[row["difficulty"]]
-            totals["entries"] += 1
-            d["entries"] += 1
-            cand_count += len(cands)
-            wrong_length += sum(1 for c in cands if len(c) != len(gold))
-            if cands and cands[0] == gold:
-                totals["top1"] += 1
-                d["top1"] += 1
-            else:
-                totals["wrong"] += 1
-                d["wrong"] += 1
-                if gold in cands:
-                    totals["rescued"] += 1
-                    d["rescued"] += 1
-            if gold in cands:
-                totals["recall"] += 1
+            stats = _slot_stats(slot)
+            cand_count += stats.pop("candidates")
+            wrong_length += stats.pop("wrong_length")
+            for key, increment in stats.items():
+                totals[key] += increment
+                d[key] += increment
 
     entries = totals["entries"] or 1
     wrong = totals["wrong"] or 1

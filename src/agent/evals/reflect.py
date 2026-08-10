@@ -15,8 +15,8 @@ from typing import Any, Dict, List, Sequence
 from langchain_openai import ChatOpenAI
 
 from agent.evals.failures import cross_tab, render_table, sample_failures
+from agent.llm import DEFAULT_MODEL
 from agent.prompts import ANALYST_PROMPT
-from agent.solve import DEFAULT_MODEL
 
 
 def build_analyst_prompt(

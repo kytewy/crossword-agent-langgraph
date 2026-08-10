@@ -18,7 +18,7 @@ here is unit-testable offline.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Iterable, List, Mapping, Set, Tuple
+from typing import Dict, Iterable, List, Mapping, Sequence, Set, Tuple
 
 from agent.lexicon import Lexicon
 from agent.puzzle import Entry, Puzzle
@@ -175,6 +175,23 @@ def mechanical_commits(
             commits[key] = pool.viable[0].answer
 
     undecided = [k for k in pools if k not in commits]
+    commits.update(_unique_pair_commits(entries, pools, undecided))
+
+    contested = sorted(key for key in pools if key not in commits)
+    return commits, contested
+
+
+def _unique_pair_commits(
+    entries: Mapping[str, Entry | None],
+    pools: Mapping[str, Pool],
+    undecided: Sequence[str],
+) -> Dict[str, str]:
+    """Commit crossing undecided pairs where exactly one pairing agrees.
+
+    For every pair of undecided slots that share a cell, enumerate the viable
+    cross-pool pairings; a pair with a single agreeing combination is certain,
+    anything else stays undecided.
+    """
     cross = {
         (a, b)
         for i, a in enumerate(undecided)
@@ -183,6 +200,7 @@ def mechanical_commits(
         and set(cells_for(entries[a])) & set(cells_for(entries[b]))
     }
 
+    commits: Dict[str, str] = {}
     for a, b in cross:
         pairs = [
             (ca.answer, cb.answer)
@@ -192,6 +210,4 @@ def mechanical_commits(
         ]
         if len(pairs) == 1:
             commits[a], commits[b] = pairs[0]
-
-    contested = sorted(key for key in pools if key not in commits)
-    return commits, contested
+    return commits

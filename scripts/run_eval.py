@@ -26,8 +26,8 @@ from agent.evals.reflect import reflect
 from agent.evals.report import aggregate, annotate_row, render_report
 from agent.graph import graph
 from agent.lexicon import get_lexicon
+from agent.llm import DEFAULT_MODEL
 from agent.puzzle import list_puzzle_ids, load_puzzle
-from agent.solve import DEFAULT_MODEL
 from agent.tracing import trace_config
 
 
@@ -108,6 +108,39 @@ async def run_one(
             }
 
 
+def _write_outputs(
+    out: Path,
+    args: argparse.Namespace,
+    usage: Dict[str, Dict[str, int]],
+    agg: Dict[str, Any],
+    scores: List[Dict[str, Any]],
+    failures: List[Dict[str, Any]],
+    findings: str,
+    errors: int,
+) -> str:
+    """Write results.json, failures.json, and report.md; return the report text."""
+    (out / "results.json").write_text(
+        json.dumps(
+            {
+                "model": args.model,
+                "alternates": args.alternates,
+                "max_repair_rounds": args.max_repair_rounds,
+                "usage": usage,
+                "aggregate": agg,
+                "puzzles": scores,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    (out / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
+    report = render_report(
+        agg, args.model, errors, failures, findings, usage, alternates=args.alternates
+    )
+    (out / "report.md").write_text(report, encoding="utf-8")
+    return report
+
+
 async def main() -> None:
     """Run the sweep and write results."""
     args = parse_args()
@@ -146,26 +179,7 @@ async def main() -> None:
             print(f"  reflection failed: {type(exc).__name__}: {exc}")
 
     out = common.make_run_dir(args.out)
-
-    (out / "results.json").write_text(
-        json.dumps(
-            {
-                "model": args.model,
-                "alternates": args.alternates,
-                "max_repair_rounds": args.max_repair_rounds,
-                "usage": usage,
-                "aggregate": agg,
-                "puzzles": list(scores),
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    (out / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
-    report = render_report(
-        agg, args.model, errors, failures, findings, usage, alternates=args.alternates
-    )
-    (out / "report.md").write_text(report, encoding="utf-8")
+    report = _write_outputs(out, args, usage, agg, list(scores), failures, findings, errors)
 
     print("\n" + report)
     print(f"wrote {out}")

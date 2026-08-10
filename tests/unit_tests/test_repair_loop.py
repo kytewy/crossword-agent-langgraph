@@ -9,16 +9,16 @@ from agent.puzzle import parse_puzzle
 # `agent/__init__.py` re-exports the compiled graph as `agent.graph`, which
 # shadows the submodule of the same name -- import it explicitly to patch it.
 graph_module = importlib.import_module("agent.graph")
-solve_module = importlib.import_module("agent.solve")
+llm_module = importlib.import_module("agent.llm")
 from agent.candidates import DELETED_LENGTH, Candidate, Pool  # noqa: E402
-from agent.prompts import PROPOSE_PROMPT  # noqa: E402
-from agent.solve import (  # noqa: E402
+from agent.llm import (  # noqa: E402
     Answer,
     Solution,
     arbitrate_cells,
     build_arbitrate_messages,
     build_propose_messages,
 )
+from agent.prompts import PROPOSE_PROMPT  # noqa: E402
 from agent.validate import validate, working_letters  # noqa: E402
 
 pytestmark = pytest.mark.anyio
@@ -72,10 +72,11 @@ def stub(monkeypatch):
         return {k: v for k, v in answers.items() if k in set(contested)}
 
     monkeypatch.setattr(graph_module, "load_puzzle", lambda _id: parse_puzzle(TINY))
-    monkeypatch.setattr(graph_module, "solve_puzzle", fake_solve)
-    monkeypatch.setattr(graph_module, "solve_with_candidates", fake_solve_candidates)
-    monkeypatch.setattr(graph_module, "propose_candidates", fake_propose)
-    monkeypatch.setattr(graph_module, "arbitrate_cells", fake_arbitrate)
+    # The graph calls through the module (`llm.solve_puzzle`), so patch there.
+    monkeypatch.setattr(llm_module, "solve_puzzle", fake_solve)
+    monkeypatch.setattr(llm_module, "solve_with_candidates", fake_solve_candidates)
+    monkeypatch.setattr(llm_module, "propose_candidates", fake_propose)
+    monkeypatch.setattr(llm_module, "arbitrate_cells", fake_arbitrate)
     return calls, scripted
 
 
@@ -368,7 +369,7 @@ async def test_arbitrate_cells_filters_to_contested(monkeypatch):
         async def ainvoke(self, messages):
             return scripted
 
-    monkeypatch.setattr(solve_module, "ChatOpenAI", lambda model: FakeLLM())
+    monkeypatch.setattr(llm_module, "ChatOpenAI", lambda model: FakeLLM())
     puzzle = parse_puzzle(TINY)
     pools = {"A1": Pool(key="A1", candidates=[Candidate(answer="CAT", confidence="high")])}
 

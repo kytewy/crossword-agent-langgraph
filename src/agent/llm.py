@@ -219,6 +219,32 @@ async def propose_candidates(
     return {k: v for k, v in slot_proposals(result, 10).items() if k in asked}
 
 
+def _arbitrate_block(
+    puzzle: Puzzle,
+    entry: Entry,
+    pool: Pool,
+    letters: Mapping[Cell, str],
+    unsettled: Set[str],
+) -> str:
+    """Render one contested slot for the arbitrate prompt."""
+    lines = [f"{entry.key} (len {entry.length}):"]
+    pattern = _entry_pattern(entry, letters)
+    if any(ch != "_" for ch in pattern.split()):
+        lines.append(f"    known letters from crossings: {pattern}")
+    lines += _crossing_lines(puzzle, entry, unsettled)
+    if pool.viable:
+        ranked = ", ".join(c.answer for c in pool.viable)
+        lines.append(f"    surviving candidates (ranked): {ranked}")
+    else:
+        lines.append("    surviving candidates: none")
+    rejected = [c for c in pool.candidates if c.status != KEPT]
+    if rejected:
+        why = ", ".join(f"{c.answer} ({c.reason})" for c in rejected)
+        lines.append(f"    ruled out: {why}")
+    lines += [f"    clue: {clue}" for clue in entry.clues]
+    return "\n".join(lines)
+
+
 def build_arbitrate_messages(
     puzzle: Puzzle,
     contested: Sequence[str],
@@ -226,30 +252,12 @@ def build_arbitrate_messages(
     letters: Mapping[Cell, str],
 ) -> List[Dict[str, str]]:
     """Build the arbitration request for slots the machine could not settle."""
-    blocks = []
-    for key in contested:
-        entry = puzzle.entry(key)
-        if entry is None:
-            continue
-        pool = pools[key]
-        lines = [f"{key} (len {entry.length}):"]
-        pattern = _entry_pattern(entry, letters)
-        if any(ch != "_" for ch in pattern.split()):
-            lines.append(f"    known letters from crossings: {pattern}")
-        lines += _crossing_lines(puzzle, entry, set(contested))
-        viable = pool.viable
-        if viable:
-            ranked = ", ".join(c.answer for c in viable)
-            lines.append(f"    surviving candidates (ranked): {ranked}")
-        else:
-            lines.append("    surviving candidates: none")
-        rejected = [c for c in pool.candidates if c.status != KEPT]
-        if rejected:
-            why = ", ".join(f"{c.answer} ({c.reason})" for c in rejected)
-            lines.append(f"    ruled out: {why}")
-        lines += [f"    clue: {clue}" for clue in entry.clues]
-        blocks.append("\n".join(lines))
-
+    unsettled = set(contested)
+    blocks = [
+        _arbitrate_block(puzzle, entry, pools[key], letters, unsettled)
+        for key in contested
+        if (entry := puzzle.entry(key)) is not None
+    ]
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": render_prompt(puzzle)},

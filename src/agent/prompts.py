@@ -1,7 +1,7 @@
 """Every prompt any model in this project reads, in one reviewable place.
 
 Text only -- no imports, no logic. The message *builders* that assemble these
-into chat requests live next to their call sites (`agent.solve`,
+into chat requests live next to their call sites (`agent.llm`,
 `agent.evals.reflect`); this module exists so a prompt change is always a
 one-file diff that can be reviewed, and measured, on its own.
 

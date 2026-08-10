@@ -17,15 +17,8 @@ from agent.candidates import DELETED_LENGTH, DELETED_PATTERN, DELETED_TRIED, KEP
 from agent.evals.failures import cross_tab, render_table
 
 
-def annotate_row(
-    score: Dict[str, Any], result: Dict[str, Any], lexicon: Any
-) -> Dict[str, Any]:
-    """Fold one puzzle's graph output into the score row the aggregator expects.
-
-    Lives here rather than in the runner so it is unit-tested: a repair-log
-    field rename once shipped green because this logic had no test reach, then
-    crashed every repair puzzle in a live sweep (KeyError: 'status').
-    """
+def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
+    """Copy the pre-repair snapshot and per-round call counts onto the row."""
     pre = result.get("initial_score") or {}
     score["pre_repair_exact_match"] = pre.get("exact_match", score.get("exact_match", 0.0))
     score["pre_repair_correct"] = pre.get("correct", score.get("correct", 0))
@@ -38,6 +31,9 @@ def annotate_row(
     # Real propose-call count; before pool seeding, every round made exactly one.
     score["propose_calls"] = result.get("propose_calls", result.get("repair_rounds", 0))
 
+
+def _repair_delta_fields(score: Dict[str, Any]) -> None:
+    """Count entries the repair loop fixed and broke, from the per-entry diffs."""
     post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
     score["repair_fixed"] = sum(
         1
@@ -50,11 +46,41 @@ def annotate_row(
         if not v["correct"] and (pre_e.get(k) or {}).get("correct", False)
     )
 
-    # Candidate-pool counters: is the propose/filter/commit mechanism firing,
-    # and how often does a decision need the arbitration call?
+
+def _deleted_by_verdict(repair_log: List[Dict[str, Any]]) -> Counter:
+    """Count filter-deleted candidates per verdict across the whole log."""
+    return Counter(
+        c["verdict"]
+        for t in repair_log
+        for cands in (t.get("pools") or {}).values()
+        for c in cands
+        if c["verdict"] != KEPT
+    )
+
+
+def _arbitration_fields(
+    score: Dict[str, Any], result: Dict[str, Any], repair_log: List[Dict[str, Any]]
+) -> None:
+    """Count arbitration commits, and how often they went outside the pool."""
+    arb = [t.get("arbitrated") or {} for t in repair_log]
+    score["committed_arbitrated"] = sum(len(a) for a in arb)
+    score["outside_pool_answers"] = sum(
+        1 for a in arb for v in a.values() if not v.get("from_pool")
+    )
+    score["arbitration_calls"] = result.get("arbitration_calls", 0)
+
+
+def _pool_telemetry_fields(
+    score: Dict[str, Any], result: Dict[str, Any], lexicon: Any
+) -> None:
+    """Tally the candidate-pool counters.
+
+    They answer: is the propose/filter/commit mechanism firing, and how often
+    does a decision need the arbitration call?
+    """
     score["nonword_wrong"] = sum(
         1
-        for v in post_e.values()
+        for v in score.get("per_entry", {}).values()
         if not v["correct"] and v["predicted"] and not lexicon.is_word(v["predicted"])
     )
     repair_log = result.get("repair_log") or []
@@ -62,23 +88,26 @@ def annotate_row(
     score["candidates_generated"] = sum(
         len(cands) for t in repair_log for cands in (t.get("pools") or {}).values()
     )
-    deleted = Counter(
-        c["verdict"]
-        for t in repair_log
-        for cands in (t.get("pools") or {}).values()
-        for c in cands
-        if c["verdict"] != KEPT
-    )
+    deleted = _deleted_by_verdict(repair_log)
     score["deleted_length"] = deleted[DELETED_LENGTH]
     score["deleted_tried"] = deleted[DELETED_TRIED]
     score["deleted_pattern"] = deleted[DELETED_PATTERN]
     score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in repair_log)
-    arb = [t.get("arbitrated") or {} for t in repair_log]
-    score["committed_arbitrated"] = sum(len(a) for a in arb)
-    score["outside_pool_answers"] = sum(
-        1 for a in arb for v in a.values() if not v.get("from_pool")
-    )
-    score["arbitration_calls"] = result.get("arbitration_calls", 0)
+    _arbitration_fields(score, result, repair_log)
+
+
+def annotate_row(
+    score: Dict[str, Any], result: Dict[str, Any], lexicon: Any
+) -> Dict[str, Any]:
+    """Fold one puzzle's graph output into the score row the aggregator expects.
+
+    Lives here rather than in the runner so it is unit-tested: a repair-log
+    field rename once shipped green because this logic had no test reach, then
+    crashed every repair puzzle in a live sweep (KeyError: 'status').
+    """
+    _pre_repair_fields(score, result)
+    _repair_delta_fields(score)
+    _pool_telemetry_fields(score, result, lexicon)
     return score
 
 

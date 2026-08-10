@@ -4,7 +4,7 @@ Module map:
 
 - Solve path (never sees ground truth at run time):
   `puzzle` loads and renders the corpus; `prompts` holds every word the model
-  reads; `solve` builds messages and makes the LLM calls; `validate` checks
+  reads; `llm` builds messages and makes the LLM calls; `validate` checks
   answers against the grid's own rules; `candidates` filters and commits
   repair pools mechanically; `lexicon` ranks real-word candidates; `graph`
   wires it all into the LangGraph runtime; `tracing` tags LangSmith runs.

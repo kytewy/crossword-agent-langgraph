@@ -1,0 +1,58 @@
+# CLAUDE.md
+
+Crossword-solving LangGraph agent + the evaluation harness that governs every
+design decision. Human-facing overview: README.md. Experiment history and why
+past ideas were kept/reverted: docs/JOURNEY.md.
+
+## Commands
+
+```bash
+uv run pytest                                # 166 offline tests, no API key
+uv run ruff check .                          # lint (pydocstyle + isort enabled)
+uv run xenon --max-absolute C src scripts    # complexity gate: nothing above rank C
+uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY
+uv run langgraph dev                         # Studio; invoke with {"puzzle_id": "easy__animals__000"}
+```
+
+Complexity detail when the gate fails: `uv run radon cc src scripts -n C` and
+`uv run lizard -C 15 src scripts`.
+
+## Map
+
+- Solve path (top-level `src/agent/`): `puzzle` → `prompts`/`llm` → `graph` →
+  `validate` → `candidates` (+ `lexicon` ranking, `tracing` LangSmith tags).
+  `graph.py`'s node functions are named exactly as the Studio nodes
+  (solve, check_answers, propose_candidates, arbitrate_conflicts, grade).
+- Post-hoc (`src/agent/evals/`): `report`, `failures`, `reflect`. Runs in the
+  batch runner after scoring.
+- `scripts/`: `run_eval.py` (sweeps), `probe_candidates.py` (recall probe),
+  `check_lexicon.py` (coverage), `common.py` (shared scaffolding; import it
+  before any `agent.*` import in a script).
+
+## Non-negotiables
+
+- **No ground truth in the solve path.** Nothing under `agent/evals/` (or
+  `Entry.answer`) may feed a solver decision; validation uses only the grid's
+  own rules. Tests enforce the masked grid and clean-validation invariants.
+- **Prompt text is frozen against measurements.** All prompts live in
+  `agent/prompts.py`. `CANDIDATES_PROMPT` is shared verbatim with
+  `scripts/probe_candidates.py` — after any edit, re-run the probe or its
+  recall numbers no longer justify the architecture. The anti-truncation
+  wording in `PROPOSE_PROMPT` is pinned by a test; it measurably earns +0.03.
+- **Two-run noise protocol.** Identical configs differ by up to ~0.02
+  exact-match run-to-run. No change is believed on one sweep: run twice,
+  judge the mean against a ±0.02 band.
+- **Mechanical beats instructional.** Bans, filters, and certain commits are
+  code (`agent/candidates.py`), never prompt requests — asking the model not
+  to repeat rejected answers was measured to fail. Keep new rules on the
+  machine side when they are provable.
+
+## Conventions
+
+- Scripts bootstrap via `import common` (sys.path + .env) — keep it the first
+  non-stdlib import.
+- New counters flowing into reports: wire them through
+  `evals/report.py annotate_row` (unit-tested) rather than the runner script —
+  an untested rename there once crashed a live sweep.
+- Committed eval runs under `eval_results/` are evidence for the README story;
+  leave them untouched and let new runs stay untracked.

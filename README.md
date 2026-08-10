@@ -67,7 +67,8 @@ uv run python scripts/run_eval.py               # full 40-puzzle sweep
 Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables + an LLM-written
 findings section), `results.json` (per-entry detail, candidate-pool traces), and `failures.json`
 (classified wrong answers). Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`,
-`--concurrency`, `--no-reflect`.
+`--concurrency`, `--no-reflect`, `--alternates N` (candidates-first solve seeding the repair
+pools), `--max-repair-rounds`.
 
 Three representative runs are committed as the story's evidence — baseline
 ([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
@@ -83,11 +84,12 @@ uv run langgraph dev
 # open the printed Studio URL, then invoke with: {"puzzle_id": "easy__animals__000"}
 ```
 
-Offline unit tests (no API key needed) and lint:
+Offline unit tests (no API key needed), lint, and the complexity gate:
 
 ```bash
 uv run pytest
 uv run ruff check .
+uv run xenon --max-absolute C src scripts   # no function above cyclomatic rank C
 ```
 
 ## Evaluation methodology
@@ -112,24 +114,39 @@ uv run ruff check .
 
 ```
 data/raw/            40 puzzle JSONs (15×15; 9 themes × 3 difficulties; gold answers)
-src/agent/
+src/agent/           the solve path — never sees ground truth at run time
+  graph.py           the LangGraph state machine wiring it together
+  prompts.py         every prompt any model reads, in one reviewable file
+  llm.py             every LLM call: solve, propose, arbitrate; structured output
   puzzle.py          parsing, coordinate recovery, masked-grid + prompt rendering
-  solve.py           solve + repair prompts, structured output, model default
   validate.py        charset/length/crossing checks; crossing-letter patterns
   candidates.py      candidate pools: mechanical filter, ranking, certain commits
   lexicon.py         234k-word dictionary; soft ranking signal + non-word counters
-  graph.py           the LangGraph state machine wiring it together
-  score.py           exact-match scoring vs gold answers
-  failures.py        deterministic failure classification
-  report.py          aggregation + report.md rendering
-  reflect.py         post-sweep LLM analyst (post-hoc only)
+  score.py           exact-match scoring vs gold answers (grade node + evals only)
   tracing.py         LangSmith slice tags (theme/difficulty/model)
+  evals/             post-hoc analysis — sees ground truth, never feeds the solver
+    report.py        aggregation + report.md rendering
+    failures.py      deterministic failure classification
+    reflect.py       post-sweep LLM analyst
 scripts/
   run_eval.py        the sweep runner
+  probe_candidates.py  recall probe that gated the candidates-first architecture
   check_lexicon.py   lexicon coverage gate (the tool that killed a rebuild)
-tests/unit_tests/    156 offline tests — no API key required
+  common.py          shared script scaffolding (paths, .env, usage, run dirs)
+tests/unit_tests/    166 offline tests — no API key required
 docs/JOURNEY.md      the experiment log: what was tried, measured, kept, reverted
 ```
+
+### How to read this codebase
+
+Start with the mermaid diagram above, then [`graph.py`](src/agent/graph.py)'s
+module docstring — the node functions carry the same names as the Studio nodes,
+so the diagram, the code, and the traces all use one vocabulary. Read
+[`prompts.py`](src/agent/prompts.py) next (everything the model is told), then
+[`candidates.py`](src/agent/candidates.py) for the mechanical filter/commit
+rules that make repair legal inside an eval. Everything under
+[`evals/`](src/agent/evals/) runs after scoring and may see ground truth; the
+solver path above it never does.
 
 ## License
 
