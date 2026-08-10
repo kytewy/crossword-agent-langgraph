@@ -189,6 +189,18 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     return pools
 
 
+def _round_log(state, pools, commits, contested, needing) -> Dict[str, Any]:
+    """Record one repair round: pools, filter verdicts, commits, contested slots."""
+    return {
+        "round": state.repair_rounds + 1,
+        "pools": {k: [c.to_log() for c in p.candidates] for k, p in pools.items()},
+        "committed": {k: {"answer": v, "mechanism": "mechanical"} for k, v in commits.items()},
+        "contested": list(contested),
+        # Which slots needed a model call after seeding, for the trace.
+        "proposed": sorted(v.key for v in needing),
+    }
+
+
 async def _repropose(puzzle, needing, letters, state: State, model: str) -> Dict[str, Pool]:
     """Ask the model about slots whose seeds all failed, and re-filter them.
 
@@ -230,19 +242,10 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     commits, contested = mechanical_commits(puzzle, pools)
     answers = {**state.answers, **commits}
 
-    round_log = {
-        "round": state.repair_rounds + 1,
-        "pools": {k: [c.to_log() for c in p.candidates] for k, p in pools.items()},
-        "committed": {k: {"answer": v, "mechanism": "mechanical"} for k, v in commits.items()},
-        "contested": list(contested),
-        # Which slots needed a model call after seeding, for the trace.
-        "proposed": sorted(v.key for v in needing),
-    }
-
     return {
         "answers": answers,
         "contested": contested,
-        "repair_log": [*state.repair_log, round_log],
+        "repair_log": [*state.repair_log, _round_log(state, pools, commits, contested, needing)],
         # Pools travel via repair_log; arbitrate rebuilds them from there.
         "repair_rounds": state.repair_rounds + 1,
         "propose_calls": state.propose_calls + (1 if needing else 0),
@@ -250,28 +253,28 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     }
 
 
-async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
-    """Ask the model to settle the slots the machine could not."""
-    puzzle = load_puzzle(state.puzzle_id)
-    result = validate(puzzle, state.answers)
-    letters = working_letters(puzzle, state.answers, result)
+def _pools_from_log(state: State) -> Dict[str, Pool]:
+    """Rebuild the contested pools from the repair_log written by propose.
 
-    # Rebuild the round's pools from the repair_log written by propose.
+    Pools travel via the log rather than as objects because graph state must
+    stay JSON-serializable.
+    """
     last = state.repair_log[-1] if state.repair_log else {"pools": {}}
     pools: Dict[str, Pool] = {}
     for key in state.contested:
         cands = [Candidate.from_log(c) for c in last["pools"].get(key, [])]
         pools[key] = Pool(key=key, candidates=cands)
+    return pools
 
-    decided = await llm.arbitrate_cells(
-        puzzle, state.contested, pools, letters, model=_model_for(runtime, state)
-    )
-    answers = {**state.answers, **decided}
 
-    repair_log = [t.copy() for t in state.repair_log]
-    if repair_log:
-        repair_log[-1] = {
-            **repair_log[-1],
+def _log_arbitration(
+    repair_log: List[Dict[str, Any]], decided: Dict[str, str], pools: Dict[str, Pool]
+) -> List[Dict[str, Any]]:
+    """Copy the log and annotate its last round with the arbitration outcomes."""
+    log = [t.copy() for t in repair_log]
+    if log:
+        log[-1] = {
+            **log[-1],
             "arbitrated": {
                 # decided keys are a subset of contested, so each has a pool.
                 k: {
@@ -281,6 +284,21 @@ async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[s
                 for k, v in decided.items()
             },
         }
+    return log
+
+
+async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
+    """Ask the model to settle the slots the machine could not."""
+    puzzle = load_puzzle(state.puzzle_id)
+    result = validate(puzzle, state.answers)
+    letters = working_letters(puzzle, state.answers, result)
+
+    pools = _pools_from_log(state)
+    decided = await llm.arbitrate_cells(
+        puzzle, state.contested, pools, letters, model=_model_for(runtime, state)
+    )
+    answers = {**state.answers, **decided}
+    repair_log = _log_arbitration(state.repair_log, decided, pools)
 
     answers_by_round = [*state.answers_by_round]
     if answers_by_round:

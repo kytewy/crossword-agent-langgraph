@@ -61,10 +61,10 @@ def parse_args() -> argparse.Namespace:
 def select_puzzles(args: argparse.Namespace) -> List[Any]:
     """Load and filter the corpus according to the CLI filters."""
     puzzles = [load_puzzle(pid) for pid in list_puzzle_ids()]
-    if args.theme:
-        puzzles = [p for p in puzzles if p.theme == args.theme]
-    if args.difficulty:
-        puzzles = [p for p in puzzles if p.difficulty == args.difficulty]
+    for attribute in ("theme", "difficulty"):
+        wanted = getattr(args, attribute)
+        if wanted:
+            puzzles = [p for p in puzzles if getattr(p, attribute) == wanted]
     if args.limit:
         puzzles = puzzles[: args.limit]
     return puzzles
@@ -106,6 +106,33 @@ async def run_one(
                 "error": f"{type(exc).__name__}: {exc}",
                 "per_entry": {},
             }
+
+
+def _classified_failures(
+    puzzles: List[Any], scores: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    """Classify every wrong entry across the sweep's scored puzzles."""
+    by_id = {p.id: p for p in puzzles}
+    failures: List[Dict[str, Any]] = []
+    for s in scores:
+        puzzle = by_id.get(s["puzzle_id"])
+        if puzzle is not None and s.get("per_entry"):
+            failures += classify_failures(puzzle, s["per_entry"])
+    return failures
+
+
+async def _maybe_reflect(
+    args: argparse.Namespace, failures: List[Dict[str, Any]], agg: Dict[str, Any]
+) -> str:
+    """Run the post-sweep analyst unless disabled; return its findings or ""."""
+    if args.no_reflect or not failures:
+        return ""
+    print("\nreflecting on failures...")
+    try:
+        return await reflect(failures, agg, model=args.model)
+    except Exception as exc:  # noqa: BLE001 - analysis must not sink the run
+        print(f"  reflection failed: {type(exc).__name__}: {exc}")
+        return ""
 
 
 def _write_outputs(
@@ -162,21 +189,8 @@ async def main() -> None:
 
     agg = aggregate(list(scores))
     errors = sum(1 for s in scores if s.get("error"))
-
-    by_id = {p.id: p for p in puzzles}
-    failures: List[Dict[str, Any]] = []
-    for s in scores:
-        puzzle = by_id.get(s["puzzle_id"])
-        if puzzle is not None and s.get("per_entry"):
-            failures += classify_failures(puzzle, s["per_entry"])
-
-    findings = ""
-    if not args.no_reflect and failures:
-        print("\nreflecting on failures...")
-        try:
-            findings = await reflect(failures, agg, model=args.model)
-        except Exception as exc:  # noqa: BLE001 - analysis must not sink the run
-            print(f"  reflection failed: {type(exc).__name__}: {exc}")
+    failures = _classified_failures(puzzles, list(scores))
+    findings = await _maybe_reflect(args, failures, agg)
 
     out = common.make_run_dir(args.out)
     report = _write_outputs(out, args, usage, agg, list(scores), failures, findings, errors)

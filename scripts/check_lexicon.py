@@ -29,6 +29,15 @@ from agent.puzzle import Entry, list_puzzle_ids, load_puzzle
 from agent.validate import entry_pattern, validate, working_letters
 
 
+def _print_by_length(answers: list[str], missing: list[str]) -> None:
+    """Print the missing/total breakdown per answer length."""
+    by_len_total: collections.Counter = collections.Counter(len(a) for a in answers)
+    by_len_miss: collections.Counter = collections.Counter(len(a) for a in missing)
+    print("\nby length (missing/total):")
+    for length in sorted(by_len_total):
+        print(f"  len {length:2d}: {by_len_miss[length]:3d}/{by_len_total[length]:3d}")
+
+
 def coverage_report() -> None:
     """Report lexicon coverage of every distinct ground-truth answer."""
     lex = get_lexicon()
@@ -41,11 +50,7 @@ def coverage_report() -> None:
     print(f"\n== coverage: {len(answers) - len(missing)}/{len(answers)} distinct answers "
           f"({1 - len(missing) / len(answers):.1%}) ==")
 
-    by_len_total: collections.Counter = collections.Counter(len(a) for a in answers)
-    by_len_miss: collections.Counter = collections.Counter(len(a) for a in missing)
-    print("\nby length (missing/total):")
-    for length in sorted(by_len_total):
-        print(f"  len {length:2d}: {by_len_miss[length]:3d}/{by_len_total[length]:3d}")
+    _print_by_length(answers, missing)
 
     print(f"\nall {len(missing)} missing answers:")
     for answer in missing:

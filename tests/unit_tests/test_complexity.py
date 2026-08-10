@@ -1,13 +1,11 @@
 """Complexity gate: the py-complexity thresholds, enforced by the test suite.
 
-Every function under src/agent must stay below cyclomatic rank C (radon < 11)
-and within the SonarSource cognitive-complexity threshold (<= 15); lizard's CCN
-warning level (15) is checked as well. Because this lives in the suite, any
-code change that breaches a threshold fails `uv run pytest` immediately --
-no separate command to remember. Rationale and discovery commands: CLAUDE.md.
-
-Scripts are gated separately by xenon at rank C until they are brought under
-the stricter bar.
+Every function under src/agent and scripts must keep a lizard CCN of at most
+8 (the project's chosen bar: 1-5 excellent, 6-10 good), stay below radon's
+cyclomatic rank C (< 11), and stay within the SonarSource cognitive-complexity
+threshold (<= 15). Because this lives in the suite, any code change that
+breaches a threshold fails `uv run pytest` immediately -- no separate command
+to remember. Rationale and discovery commands: CLAUDE.md.
 """
 
 import ast
@@ -17,15 +15,16 @@ import lizard
 from cognitive_complexity.api import get_cognitive_complexity
 from radon.complexity import cc_visit
 
-AGENT_DIR = Path(__file__).resolve().parents[2] / "src" / "agent"
+_REPO = Path(__file__).resolve().parents[2]
+SCAN_DIRS = (_REPO / "src" / "agent", _REPO / "scripts")
 CYCLOMATIC_MAX = 10  # radon rank C starts at 11
 COGNITIVE_MAX = 15  # SonarSource's recommended function threshold
-LIZARD_CCN_MAX = 15  # lizard's default warning level
+LIZARD_CCN_MAX = 8  # the project's bar; radon counts differently, hence its own cap
 
 
 def _agent_files():
-    files = sorted(AGENT_DIR.rglob("*.py"))
-    assert files, f"no Python files found under {AGENT_DIR}"
+    files = [path for scan_dir in SCAN_DIRS for path in sorted(scan_dir.rglob("*.py"))]
+    assert files, f"no Python files found under {SCAN_DIRS}"
     return files
 
 

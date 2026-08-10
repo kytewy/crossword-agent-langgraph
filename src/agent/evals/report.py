@@ -33,19 +33,21 @@ def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
     score["propose_calls"] = result.get("propose_calls", result.get("repair_rounds", 0))
 
 
+def _count_flips(post: Dict[str, Any], pre: Dict[str, Any], to_correct: bool) -> int:
+    """Count entries whose correctness flipped to `to_correct` across repair."""
+    return sum(
+        1
+        for k, v in post.items()
+        if v["correct"] == to_correct
+        and (pre.get(k) or {}).get("correct", False) != to_correct
+    )
+
+
 def _repair_delta_fields(score: Dict[str, Any]) -> None:
     """Count entries the repair loop fixed and broke, from the per-entry diffs."""
     post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
-    score["repair_fixed"] = sum(
-        1
-        for k, v in post_e.items()
-        if v["correct"] and not (pre_e.get(k) or {}).get("correct", False)
-    )
-    score["repair_broken"] = sum(
-        1
-        for k, v in post_e.items()
-        if not v["correct"] and (pre_e.get(k) or {}).get("correct", False)
-    )
+    score["repair_fixed"] = _count_flips(post_e, pre_e, to_correct=True)
+    score["repair_broken"] = _count_flips(post_e, pre_e, to_correct=False)
 
 
 def _deleted_by_verdict(repair_log: List[Dict[str, Any]]) -> Counter:
@@ -260,6 +262,33 @@ def _candidate_pool_section(o: Dict[str, Any]) -> List[str]:
     ]
 
 
+def _call_summary_line(o: Dict[str, Any]) -> str:
+    """Render the repair-call headline: propose (+ arbitrate) over the solves."""
+    line = f"- repair calls: {o.get('propose_calls', o['repair_calls'])} propose"
+    if o.get("arbitration_calls"):
+        line += f" + {o['arbitration_calls']} arbitrate"
+    return line + f" (on top of {o['puzzles']} solve calls)"
+
+
+def _slice_tables(agg: Dict[str, Any]) -> List[str]:
+    """Render the by-difficulty and by-theme markdown tables."""
+    lines: List[str] = []
+    for dimension in ("difficulty", "theme"):
+        lines += [
+            f"## by {dimension}",
+            "",
+            f"| {dimension} | puzzles | exact-match | solved |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+        for name, s in agg["by"][dimension].items():
+            lines.append(
+                f"| {name} | {s['puzzles']} | {s['exact_match']:.3f} "
+                f"| {s['solved']}/{s['puzzles']} |"
+            )
+        lines.append("")
+    return lines
+
+
 def render_report(
     agg: Dict[str, Any],
     model: str,
@@ -278,13 +307,7 @@ def render_report(
         f"- model: `{model}`",
         *([f"- solve alternates: {alternates} candidates per slot"] if alternates else []),
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
-        f"- repair calls: {o.get('propose_calls', o['repair_calls'])} propose"
-        + (
-            f" + {o['arbitration_calls']} arbitrate"
-            if o.get("arbitration_calls")
-            else ""
-        )
-        + f" (on top of {o['puzzles']} solve calls)",
+        _call_summary_line(o),
         *[
             f"- tokens ({m}): {u['input_tokens']:,} in / {u['output_tokens']:,} out"
             for m, u in (usage or {}).items()
@@ -327,17 +350,5 @@ def render_report(
     if errors:
         lines += [f"> {errors} puzzle(s) errored and are counted as 0.", ""]
 
-    for dimension in ("difficulty", "theme"):
-        lines += [
-            f"## by {dimension}",
-            "",
-            f"| {dimension} | puzzles | exact-match | solved |",
-            "| --- | ---: | ---: | ---: |",
-        ]
-        for name, s in agg["by"][dimension].items():
-            lines.append(
-                f"| {name} | {s['puzzles']} | {s['exact_match']:.3f} "
-                f"| {s['solved']}/{s['puzzles']} |"
-            )
-        lines.append("")
+    lines += _slice_tables(agg)
     return "\n".join(lines)

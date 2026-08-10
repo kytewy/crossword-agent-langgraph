@@ -138,14 +138,10 @@ def slot_proposals(result: CandidateSet, cap: int) -> Dict[str, List[Tuple[str, 
     }
 
 
-def _crossing_lines(puzzle: Puzzle, entry: Entry, unsettled: Set[str]) -> List[str]:
-    """Render an entry's intersections as explicit letter-equality facts.
-
-    The grid coordinates imply these, but the model has to derive them from
-    ASCII geometry; stating them outright is free. Crossers that are being
-    decided in the same call are flagged -- their letters are pinned nowhere,
-    so the two answers must be chosen to agree.
-    """
+def _crossing_facts(
+    puzzle: Puzzle, entry: Entry, unsettled: Set[str]
+) -> List[Tuple[int, str]]:
+    """Collect `(position, fact)` pairs for every cell the entry shares."""
     cells = {cell: i for i, cell in enumerate(cells_for(entry))}
     facts = []
     for other in puzzle.entries:
@@ -157,6 +153,18 @@ def _crossing_lines(puzzle: Puzzle, entry: Entry, unsettled: Set[str]) -> List[s
                 facts.append(
                     (cells[cell], f"your letter {cells[cell] + 1} = {other.key} letter {j + 1}{note}")
                 )
+    return facts
+
+
+def _crossing_lines(puzzle: Puzzle, entry: Entry, unsettled: Set[str]) -> List[str]:
+    """Render an entry's intersections as explicit letter-equality facts.
+
+    The grid coordinates imply these, but the model has to derive them from
+    ASCII geometry; stating them outright is free. Crossers that are being
+    decided in the same call are flagged -- their letters are pinned nowhere,
+    so the two answers must be chosen to agree.
+    """
+    facts = _crossing_facts(puzzle, entry, unsettled)
     if not facts:
         return []
     facts.sort()
@@ -224,6 +232,20 @@ async def propose_candidates(
     return {k: v for k, v in proposals.items() if k in asked}
 
 
+def _pool_lines(pool: Pool) -> List[str]:
+    """Render a pool's surviving candidates and its ruled-out entries with reasons."""
+    if pool.viable:
+        ranked = ", ".join(c.answer for c in pool.viable)
+        lines = [f"    surviving candidates (ranked): {ranked}"]
+    else:
+        lines = ["    surviving candidates: none"]
+    rejected = [c for c in pool.candidates if c.status != KEPT]
+    if rejected:
+        why = ", ".join(f"{c.answer} ({c.reason})" for c in rejected)
+        lines.append(f"    ruled out: {why}")
+    return lines
+
+
 def _arbitrate_block(
     puzzle: Puzzle,
     entry: Entry,
@@ -237,15 +259,7 @@ def _arbitrate_block(
     if any(ch != "_" for ch in pattern.split()):
         lines.append(f"    known letters from crossings: {pattern}")
     lines += _crossing_lines(puzzle, entry, unsettled)
-    if pool.viable:
-        ranked = ", ".join(c.answer for c in pool.viable)
-        lines.append(f"    surviving candidates (ranked): {ranked}")
-    else:
-        lines.append("    surviving candidates: none")
-    rejected = [c for c in pool.candidates if c.status != KEPT]
-    if rejected:
-        why = ", ".join(f"{c.answer} ({c.reason})" for c in rejected)
-        lines.append(f"    ruled out: {why}")
+    lines += _pool_lines(pool)
     lines += [f"    clue: {clue}" for clue in entry.clues]
     return "\n".join(lines)
 

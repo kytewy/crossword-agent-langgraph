@@ -9,16 +9,17 @@ past ideas were kept/reverted: docs/JOURNEY.md.
 ```bash
 uv run pytest                                # 169 offline tests incl. the complexity gate, no API key
 uv run ruff check .                          # lint (pydocstyle + isort enabled)
-uv run xenon --max-absolute C src scripts    # scripts backstop; src/agent is gated by pytest
+uv run xenon --max-absolute B src scripts    # radon backstop; the real gate lives in pytest
 uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY
 uv run langgraph dev                         # Studio; invoke with {"puzzle_id": "easy__animals__000"}
 ```
 
-Complexity thresholds for `src/agent` are enforced by
-`tests/unit_tests/test_complexity.py`: cyclomatic < 11 (below radon rank C),
-cognitive <= 15 (SonarSource metric), lizard CCN <= 15 — so `uv run pytest`
-fails the moment new code breaches them. Detail when that happens:
-`uv run radon cc src -n C` and `uv run lizard -C 15 src`. Trend tracking:
+Complexity thresholds for `src/agent` and `scripts` are enforced by
+`tests/unit_tests/test_complexity.py`: **lizard CCN <= 8** (the project's bar;
+1–5 excellent, 6–10 good), plus radon rank-C (< 11) and cognitive-15
+(SonarSource) backstops — so `uv run pytest` fails the moment new code
+breaches them. Detail when that happens: `uv run lizard -C 8 src scripts` and
+`uv run radon cc src scripts -n C`. Trend tracking:
 one-time `uv run wily build src`, then `uv run wily diff HEAD~10` (set
 `PYTHONIOENCODING=utf-8` first on Windows consoles or wily's progress
 spinner crashes; it also requires a clean working tree).

@@ -108,14 +108,10 @@ def _slot_stats(slot: Dict[str, Any]) -> Dict[str, int]:
     }
 
 
-def summarize(rows: List[Dict[str, Any]], per_slot: int) -> Dict[str, Any]:
-    """Roll per-slot results into the probe's decision numbers.
-
-    Errored puzzles are excluded from every rate and reported as a count --
-    folding their slots in as automatic misses would let a transient API
-    failure masquerade as a capability result.
-    """
-    scored = [r for r in rows if not r.get("error")]
+def _tally(
+    scored: List[Dict[str, Any]],
+) -> tuple[Dict[str, int], Dict[str, Dict[str, int]], int, int]:
+    """Accumulate slot stats into `(totals, by_difficulty, candidates, wrong_length)`."""
     by_diff: Dict[str, Dict[str, int]] = defaultdict(lambda: defaultdict(int))
     totals: Dict[str, int] = defaultdict(int)
     cand_count = wrong_length = 0
@@ -129,6 +125,31 @@ def summarize(rows: List[Dict[str, Any]], per_slot: int) -> Dict[str, Any]:
             for key, increment in stats.items():
                 totals[key] += increment
                 d[key] += increment
+    return totals, by_diff, cand_count, wrong_length
+
+
+def _by_difficulty(by_diff: Dict[str, Dict[str, int]]) -> Dict[str, Dict[str, Any]]:
+    """Render the per-difficulty breakdown from the accumulated counters."""
+    return {
+        name: {
+            "entries": d["entries"],
+            "top1_exact_match": d["top1"] / (d["entries"] or 1),
+            "top1_wrong": d["wrong"],
+            "rescued": d["rescued"],
+        }
+        for name, d in sorted(by_diff.items())
+    }
+
+
+def summarize(rows: List[Dict[str, Any]], per_slot: int) -> Dict[str, Any]:
+    """Roll per-slot results into the probe's decision numbers.
+
+    Errored puzzles are excluded from every rate and reported as a count --
+    folding their slots in as automatic misses would let a transient API
+    failure masquerade as a capability result.
+    """
+    scored = [r for r in rows if not r.get("error")]
+    totals, by_diff, cand_count, wrong_length = _tally(scored)
 
     entries = totals["entries"] or 1
     wrong = totals["wrong"] or 1
@@ -144,15 +165,7 @@ def summarize(rows: List[Dict[str, Any]], per_slot: int) -> Dict[str, Any]:
         "recall_on_wrong": totals["rescued"] / wrong,
         "candidates_per_slot": cand_count / entries,
         "wrong_length_rate": (wrong_length / cand_count) if cand_count else 0.0,
-        "by_difficulty": {
-            name: {
-                "entries": d["entries"],
-                "top1_exact_match": d["top1"] / (d["entries"] or 1),
-                "top1_wrong": d["wrong"],
-                "rescued": d["rescued"],
-            }
-            for name, d in sorted(by_diff.items())
-        },
+        "by_difficulty": _by_difficulty(by_diff),
     }
 
 

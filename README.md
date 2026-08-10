@@ -84,14 +84,14 @@ uv run langgraph dev
 # open the printed Studio URL, then invoke with: {"puzzle_id": "easy__animals__000"}
 ```
 
-Offline unit tests (no API key needed) and lint. Complexity thresholds for
-`src/agent` (cyclomatic < 11, cognitive ≤ 15) are enforced by the test suite
-itself, so `pytest` alone is the gate:
+Offline unit tests (no API key needed) and lint. Complexity thresholds
+(lizard CCN ≤ 8 over `src` and `scripts`, with radon rank-C and cognitive-15
+backstops) are enforced by the test suite itself, so `pytest` alone is the gate:
 
 ```bash
 uv run pytest
 uv run ruff check .
-uv run xenon --max-absolute C src scripts   # backstop for scripts/
+uv run xenon --max-absolute B src scripts   # radon backstop
 ```
 
 ## Evaluation methodology
