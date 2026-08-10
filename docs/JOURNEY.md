@@ -153,6 +153,25 @@ the ~10% of arbitration calls saved bought the same answers for free. The
 ambiguity-goes-to-the-model doctrine is now scoped to genuine dead ends:
 empty pools and crossings where no pairing agrees.
 
+## Eval 7 · Mechanical inflections — reverted: free candidates, real damage
+
+The idea: when a proposal misses the slot length, derive standard inflections
+(BLUEBERRY → BLUEBERRIES, suffix swaps only, never truncation) and judge them
+like any candidate. Mechanical, zero prompt changes, guardrails tested offline.
+
+| | baseline | inflections (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.954 | 0.948 · 0.956 (mean **0.952**) |
+| solved | 19 /40 | 17 · 22 /40 |
+| fixed : broken | 54:11 | 47:10 · 53:16 |
+
+Reverted: the mean fell below the registered 0.954 floor, with elevated
+breakage in the second sweep. The mechanism is the same one that killed the
+candidates-first solve: a derived plural that fits is often plausible-but-
+wrong, and a *lone* fitting variant commits mechanically — the certainty
+rules amplified the noise instead of filtering it. Cheap candidates are worth
+what they cost; that is now a twice-measured law of this codebase.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
