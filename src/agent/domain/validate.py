@@ -100,12 +100,12 @@ def conflicted_cells(entries: Iterable[Entry], answers: Mapping[str, str]) -> Se
     return {cell for cell, letters in letters_by_cell.items() if len(letters) > 1}
 
 
-def working_letters(
+def known_letters(
     puzzle: Puzzle,
     predictions: Mapping[str, str],
     result: ValidationResult,
 ) -> Dict[Cell, str]:
-    """Return the letters contributed by answers that passed validation.
+    """Map each cell covered by a validated answer to its letter.
 
     Entries that failed contribute nothing, which is the point: a pattern built
     for a failing entry must come from its crossers, never from its own rejected

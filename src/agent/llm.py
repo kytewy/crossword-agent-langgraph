@@ -89,7 +89,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 
 # ---------------------------------------------------------------------------
 # Candidate-pool repair: propose wide (model), filter exactly (machine),
-# arbitrate only what stays contested. See agent/candidates.py for the rules.
+# arbitrate only what stays contested. See agent/domain/candidates.py for the rules.
 # ---------------------------------------------------------------------------
 
 # Must agree with the "up to 10" wording in PROPOSE_PROMPT (agent/prompts.py),
@@ -172,7 +172,7 @@ def _slot_block(
     entry: Entry,
     item: Violation,
     letters: Mapping[Cell, str],
-    tried: Mapping[str, Sequence[str]],
+    ruled_out: Mapping[str, Sequence[str]],
     unsettled: Set[str],
 ) -> str:
     """Render one failing slot for the propose prompt."""
@@ -181,9 +181,9 @@ def _slot_block(
     if any(ch != "_" for ch in pattern.split()):
         lines.append(f"    known letters from crossings: {pattern}")
     lines += _crossing_lines(puzzle, entry, unsettled)
-    ruled_out = tried.get(item.key) or []
-    if ruled_out:
-        lines.append(f"    already ruled out: {', '.join(ruled_out)}")
+    banned = ruled_out.get(item.key) or []
+    if banned:
+        lines.append(f"    already ruled out: {', '.join(banned)}")
     lines += [f"    clue: {clue}" for clue in entry.clues]
     return "\n".join(lines)
 
@@ -192,12 +192,12 @@ def build_propose_messages(
     puzzle: Puzzle,
     invalid: Sequence[Violation],
     letters: Mapping[Cell, str],
-    tried: Mapping[str, Sequence[str]],
+    ruled_out: Mapping[str, Sequence[str]],
 ) -> List[Dict[str, str]]:
     """Build the batched candidate-expansion request for every failing slot."""
     unsettled = {i.key for i in invalid}
     blocks = [
-        _slot_block(puzzle, entry, item, letters, tried, unsettled)
+        _slot_block(puzzle, entry, item, letters, ruled_out, unsettled)
         for item in invalid
         if (entry := puzzle.entry(item.key)) is not None
     ]
@@ -216,12 +216,15 @@ async def propose_candidates(
     puzzle: Puzzle,
     invalid: Sequence[Violation],
     letters: Mapping[Cell, str],
-    tried: Mapping[str, Sequence[str]],
+    ruled_out: Mapping[str, Sequence[str]],
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, List[Tuple[str, str]]]:
     """Return raw `(answer, confidence)` proposals per failing slot key."""
     result = await ask_structured(
-        model, CandidateSet, build_propose_messages(puzzle, invalid, letters, tried), "propose"
+        model,
+        CandidateSet,
+        build_propose_messages(puzzle, invalid, letters, ruled_out),
+        "propose",
     )
     asked = {i.key for i in invalid}
     proposals = slot_proposals(result, MAX_PROPOSALS_PER_SLOT)

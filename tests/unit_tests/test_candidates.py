@@ -5,7 +5,7 @@ from agent.domain.candidates import (
     KEPT,
     Candidate,
     Pool,
-    filter_pool,
+    build_pool,
     mechanical_commits,
 )
 from agent.domain.lexicon import get_lexicon
@@ -33,8 +33,8 @@ def a1():
     return tiny().entry("A1")
 
 
-def _pool(proposals, tried=(), letters=None):
-    return filter_pool(a1(), proposals, tried, letters or {}, get_lexicon())
+def _pool(proposals, ruled_out=(), letters=None):
+    return build_pool(a1(), proposals, ruled_out, letters or {}, get_lexicon())
 
 
 # --- filtering --------------------------------------------------------------
@@ -49,14 +49,14 @@ def test_wrong_length_is_deleted():
 
 def test_previously_invalidated_answers_are_deleted_mechanically():
     """The core fix: exclusion is code, not a request the model can ignore."""
-    pool = _pool([("BAT", "high"), ("CAT", "low")], tried=["BAT"])
+    pool = _pool([("BAT", "high"), ("CAT", "low")], ruled_out=["BAT"])
     statuses = {c.answer: c.status for c in pool.candidates}
     assert statuses["BAT"] == DELETED_TRIED
     assert statuses["CAT"] == KEPT
 
 
 def test_tried_comparison_is_normalized():
-    pool = _pool([("b a t", "high")], tried=["BAT"])
+    pool = _pool([("b a t", "high")], ruled_out=["BAT"])
     assert pool.candidates[0].status == DELETED_TRIED
 
 
@@ -91,7 +91,7 @@ def test_confidence_outranks_lexicon_membership():
 
 
 def test_rejected_candidates_are_retained_with_reasons():
-    pool = _pool([("CATS", "high")], tried=["BAT"])
+    pool = _pool([("CATS", "high")], ruled_out=["BAT"])
     rejected = [c for c in pool.candidates if c.status != KEPT]
     assert rejected and all(c.reason for c in rejected)
 

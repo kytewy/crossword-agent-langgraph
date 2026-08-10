@@ -1,5 +1,12 @@
 """Candidate pools for repair: filter mechanically, commit what is certain.
 
+Vocabulary:
+  proposal      -- one raw (answer, confidence) idea from the model
+  Candidate     -- a proposal after judgment: verdict (kept / deleted+why) + rank signals
+  Pool          -- every Candidate for one slot; .viable = the ranked survivors
+  known letters -- letters pinned by validated crossers; survivors must match them
+  ruled_out     -- answers already disproved; matching proposals are deleted on sight
+
 The model proposes candidates wide (its strength: coverage); this module
 narrows them exactly (the machine's strength: rules). Two design points carry
 the history of the project:
@@ -81,15 +88,15 @@ class Pool:
 
 
 def _verdict(
-    answer: str, entry: Entry, tried_set: Set[str], pinned: Mapping[int, str]
+    answer: str, entry: Entry, ruled_out_set: Set[str], pinned: Mapping[int, str]
 ) -> Tuple[str, str]:
     """Return one candidate's `(status, reason)` under the certain rules.
 
-    Tried before length: banned answers are wrong-length by construction
+    Ruled-out before length: banned answers are wrong-length by construction
     (only provably-wrong answers are banned), and "already invalidated"
     is the more specific verdict for the trace.
     """
-    if answer in tried_set:
+    if answer in ruled_out_set:
         return DELETED_TRIED, "already invalidated in an earlier round"
     if len(answer) != entry.length:
         return DELETED_LENGTH, f"{len(answer)} letters, need {entry.length}"
@@ -99,14 +106,14 @@ def _verdict(
     return KEPT, ""
 
 
-def filter_pool(
+def build_pool(
     entry: Entry,
     proposals: Iterable[Tuple[str, str]],
-    tried: Iterable[str],
+    ruled_out: Iterable[str],
     letters: Mapping[Cell, str],
     lexicon: Lexicon,
 ) -> Pool:
-    """Filter and rank one slot's proposals.
+    """Turn one slot's raw proposals into a filtered, ranked Pool.
 
     Hard deletions -- wrong length, previously invalidated, contradicting a
     letter asserted by a validated crosser -- are certain rules, so they are
@@ -114,7 +121,7 @@ def filter_pool(
     in-lexicon before out, then word frequency. Deleted candidates stay in the
     pool with reasons, for the trace and for arbitration context.
     """
-    tried_set: Set[str] = {normalize(t) for t in tried}
+    ruled_out_set: Set[str] = {normalize(a) for a in ruled_out}
     seen: Set[str] = set()
     pool = Pool(key=entry.key)
 
@@ -129,7 +136,7 @@ def filter_pool(
         if not answer or answer in seen:
             continue
         seen.add(answer)
-        status, reason = _verdict(answer, entry, tried_set, pinned)
+        status, reason = _verdict(answer, entry, ruled_out_set, pinned)
         pool.candidates.append(
             Candidate(
                 answer=answer,

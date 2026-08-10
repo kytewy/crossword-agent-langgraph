@@ -11,7 +11,7 @@ from agent.domain.puzzle import parse_puzzle
 graph_module = importlib.import_module("agent.graph")
 llm_module = importlib.import_module("agent.llm")
 from agent.domain.candidates import DELETED_LENGTH, Candidate, Pool  # noqa: E402
-from agent.domain.validate import validate, working_letters  # noqa: E402
+from agent.domain.validate import known_letters, validate  # noqa: E402
 from agent.llm import (  # noqa: E402
     Answer,
     Solution,
@@ -51,10 +51,10 @@ def stub(monkeypatch):
         calls["solve"] += 1
         return dict(scripted["solve"])
 
-    async def fake_propose(puzzle, invalid, letters, tried, model="stub"):
+    async def fake_propose(puzzle, invalid, letters, ruled_out, model="stub"):
         calls["propose"] += 1
         calls["propose_prompts"].append(
-            build_propose_messages(puzzle, invalid, letters, tried)[-1]["content"]
+            build_propose_messages(puzzle, invalid, letters, ruled_out)[-1]["content"]
         )
         step = scripted["propose"]
         return dict(step[min(calls["propose"] - 1, len(step) - 1)]) if step else {}
@@ -140,7 +140,7 @@ async def test_conflict_participants_are_never_banned(stub):
     """A crossing conflict condemns the pair, not either word.
 
     After arbitration writes BAT (conflicting with the correct COW), both sides
-    fail validation -- but neither BAT nor COW may enter `tried`: banning
+    fail validation -- but neither BAT nor COW may enter `ruled_out`: banning
     conflict participants would ban the innocent side's correct answer forever.
     """
     calls, scripted = stub
@@ -268,7 +268,7 @@ def test_propose_message_shows_pattern_from_passing_crossers_only():
     puzzle = parse_puzzle(TINY)
     preds = {"A1": "CATS", "D1": "COW"}
     result = validate(puzzle, preds)
-    letters = working_letters(puzzle, preds, result)
+    letters = known_letters(puzzle, preds, result)
     body = build_propose_messages(puzzle, result.invalid, letters, {})[-1]["content"]
     assert "known letters from crossings: C _ _" in body
     assert "feline" in body
@@ -284,7 +284,7 @@ def test_propose_block_states_crossing_equalities():
     puzzle = parse_puzzle(TINY)
     preds = {"A1": "CATS", "D1": "COW"}
     result = validate(puzzle, preds)
-    letters = working_letters(puzzle, preds, result)
+    letters = known_letters(puzzle, preds, result)
     body = build_propose_messages(puzzle, result.invalid, letters, {})[-1]["content"]
     assert "crossings: your letter 1 = D1 letter 1" in body
     assert "also being decided" not in body

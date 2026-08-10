@@ -45,9 +45,9 @@ spinner crashes; it also requires a clean working tree).
   resets all run-scoped state, so re-runs on a thread stay self-contained.
 - The actual prompt lives in the LLM child spans, named after their call:
   `solve` / `propose` / `arbitrate`.
-- `filter_pools` / `refilter_pools` / `mechanical_commits` spans under
-  `propose_candidates` are the machine's half of repair; `needs_repair` and
-  `needs_arbitration` are the conditional-edge routers.
+- `filter_pools` / `mechanical_commits` spans under `propose_candidates` are
+  the machine's half of repair; `needs_repair` and `needs_arbitration` are
+  the conditional-edge routers.
 - `repair_log` in state is the human-readable record: per-round pools with
   verdicts and reasons, `committed` = machine (`{slot: answer}`),
   `arbitrated` = model (`from_pool` says whether it picked a listed candidate).

@@ -26,7 +26,7 @@ import common  # isort: skip -- puts src/ on sys.path; must precede `agent` impo
 
 from agent.domain.lexicon import Lexicon, get_lexicon
 from agent.domain.puzzle import Entry, list_puzzle_ids, load_puzzle
-from agent.domain.validate import entry_pattern, validate, working_letters
+from agent.domain.validate import entry_pattern, known_letters, validate
 
 
 def _print_by_length(answers: list[str], missing: list[str]) -> None:
@@ -67,7 +67,7 @@ def _failing_entry_lists(
     """
     preds = {k: v["predicted"] for k, v in per_entry.items()}
     result = validate(puzzle, preds)
-    letters = working_letters(puzzle, preds, result)
+    letters = known_letters(puzzle, preds, result)
     for entry in puzzle.entries:
         info = per_entry.get(entry.key)
         if not info or info["correct"] or entry.key not in result.invalid_keys:

@@ -2,7 +2,7 @@ import pytest
 
 from agent.domain.lexicon import get_lexicon
 from agent.domain.puzzle import parse_puzzle
-from agent.domain.validate import validate, working_letters
+from agent.domain.validate import known_letters, validate
 
 TINY = {
     "id": "tiny",
@@ -62,10 +62,10 @@ def test_candidates_are_frequency_ranked():
     assert "CAT" in top
 
 
-# --- working_letters (regression: pattern must come from crossers only) -----
+# --- known_letters (regression: pattern must come from crossers only) -----
 
 
-def test_working_letters_excludes_failing_entries():
+def test_known_letters_excludes_failing_entries():
     """A failing entry must not seed its own pattern.
 
     A cell map that included the failing entry's own letters would make a
@@ -75,11 +75,11 @@ def test_working_letters_excludes_failing_entries():
     puzzle = tiny()
     preds = {"A1": "CATS", "D1": "COW"}
     result = validate(puzzle, preds)
-    letters = working_letters(puzzle, preds, result)
+    letters = known_letters(puzzle, preds, result)
     assert letters == {(0, 0): "C", (1, 0): "O", (2, 0): "W"}
 
 
-def test_working_letters_empty_when_nothing_passes():
+def test_known_letters_empty_when_nothing_passes():
     puzzle = tiny()
     preds = {"A1": "BAT", "D1": "DOG"}
-    assert working_letters(puzzle, preds, validate(puzzle, preds)) == {}
+    assert known_letters(puzzle, preds, validate(puzzle, preds)) == {}

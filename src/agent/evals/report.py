@@ -29,7 +29,8 @@ def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
     score["pre_repair_per_entry"] = pre.get("per_entry", {})
     score["round_scores"] = result.get("scores_by_round", [])
     score["repair_rounds"] = result.get("repair_rounds", 0)
-    # Real propose-call count; before pool seeding, every round made exactly one.
+    # One propose call per round, so repair_rounds is the count; legacy rows
+    # from the removed seeded-solve experiment carry their own real number.
     score["propose_calls"] = result.get("propose_calls", result.get("repair_rounds", 0))
 
 

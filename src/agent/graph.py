@@ -33,11 +33,11 @@ from langgraph.runtime import Runtime
 from typing_extensions import TypedDict
 
 from agent import llm
-from agent.domain.candidates import Candidate, Pool, filter_pool, mechanical_commits
+from agent.domain.candidates import Candidate, Pool, build_pool, mechanical_commits
 from agent.domain.lexicon import get_lexicon
 from agent.domain.puzzle import load_puzzle
 from agent.domain.score import score_puzzle
-from agent.domain.validate import validate, working_letters
+from agent.domain.validate import known_letters, validate
 from agent.tracing import annotate_current_run, span
 
 MAX_REPAIR_ROUNDS = 2
@@ -69,7 +69,6 @@ class State:
     # Per-round record of pools, filter verdicts, commits, and arbitrations.
     repair_log: List[Dict[str, Any]] = field(default_factory=list)
     repair_rounds: int = 0
-    propose_calls: int = 0
     arbitration_calls: int = 0
     score: Dict[str, Any] | None = None
     # Flat "A1: MOUSE ✓ / D2: MARTEN ✗ expected STOAT" map for reading in Studio.
@@ -113,7 +112,6 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
         "contested": [],
         "repair_log": [],
         "repair_rounds": 0,
-        "propose_calls": 0,
         "arbitration_calls": 0,
         "score": None,
         "initial_score": None,
@@ -169,7 +167,7 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
         entry = puzzle.entry(violation.key)
         if entry is None:
             continue
-        pools[violation.key] = filter_pool(
+        pools[violation.key] = build_pool(
             entry,
             proposals.get(violation.key, []),
             ruled_out.get(violation.key, []),
@@ -216,8 +214,8 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     """
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
-    ## what is working_letters? Can we have a better name?
-    letters = working_letters(puzzle, state.answers, result)
+    ## what is known_letters? Can we have a better name?
+    letters = known_letters(puzzle, state.answers, result)
 
     ## are candiates for both answers that screw up the cell?
     proposals = await llm.propose_candidates(
@@ -240,7 +238,6 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
         "repair_log": [*state.repair_log, _round_log(state, pools, commits, contested)],
         # Pools travel via repair_log; arbitrate rebuilds them from there.
         "repair_rounds": state.repair_rounds + 1,
-        "propose_calls": state.propose_calls + 1,
         "answers_by_round": [*state.answers_by_round, dict(answers)],
     }
 
@@ -283,7 +280,7 @@ async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[s
     """Ask the model to settle the slots the machine could not."""
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
-    letters = working_letters(puzzle, state.answers, result)
+    letters = known_letters(puzzle, state.answers, result)
 
     pools = _pools_from_log(state)
     decided = await llm.arbitrate_cells(
