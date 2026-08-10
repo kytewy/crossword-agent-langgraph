@@ -157,6 +157,15 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
 def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     """Filter every failing slot's proposals into ranked pools.
 
+    Example -- slot A1 (len 3), crossers pin C at position 0:
+        proposals["A1"] = [("CAT", "high"), ("BAT", "high"), ("CATS", "low")]
+        ruled_out["A1"] = ["CATS"]
+    -> pools["A1"]:
+        CAT   kept             (right length, matches C _ _)
+        BAT   deleted_pattern  (position 0 must be C)
+        CATS  deleted_tried    (already invalidated; checked before length)
+    -> pools["A1"].viable == [CAT]  -> a single survivor, committed mechanically.
+
     Runs via asyncio.to_thread: the first call loads the 234k-word lexicon and
     wordfreq's frequency tables from disk, and `langgraph dev` (correctly)
     rejects blocking I/O on the event loop.
