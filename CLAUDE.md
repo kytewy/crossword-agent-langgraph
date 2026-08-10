@@ -7,7 +7,7 @@ past ideas were kept/reverted: docs/JOURNEY.md.
 ## Commands
 
 ```bash
-uv run pytest                                # 167 offline tests incl. the complexity gate, no API key
+uv run pytest                                # 168 offline tests incl. the complexity gate, no API key
 uv run ruff check .                          # lint (pydocstyle + isort enabled)
 uv run xenon --max-absolute B src scripts    # radon backstop; the real gate lives in pytest
 uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY

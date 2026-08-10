@@ -133,6 +133,22 @@ def test_render_report_shows_real_propose_calls():
     assert "0 propose + 1 arbitrate" in report
 
 
+def test_findings_heading_never_duplicates():
+    """The analyst usually writes its own '## Findings'; ours is the fallback."""
+    row = _row()
+
+    with_own = render_report(
+        aggregate([row]), "m", errors=0, failures=[], findings="## Findings\n\nText."
+    )
+    assert with_own.lower().count("## findings") == 1
+    assert "## Findings" in with_own  # the analyst's heading survives
+
+    headerless = render_report(
+        aggregate([row]), "m", errors=0, failures=[], findings="Plain text."
+    )
+    assert headerless.lower().count("## findings") == 1
+
+
 def test_render_report_shows_candidate_pools_when_recorded():
     row = _row(
         candidates_generated=20,

@@ -290,6 +290,18 @@ def _slice_tables(agg: Dict[str, Any]) -> List[str]:
     return lines
 
 
+def _findings_section(findings: str) -> List[str]:
+    """Keep the analyst's own Findings heading when it wrote one.
+
+    The analyst usually opens with "## Findings"; adding our header on top of
+    that rendered a duplicate. Ours is only the fallback for headerless text.
+    """
+    first_line = findings.lstrip().splitlines()[0].lower()
+    if first_line.startswith("#") and "findings" in first_line:
+        return [findings, ""]
+    return ["## findings", "", findings, ""]
+
+
 def render_report(
     agg: Dict[str, Any],
     model: str,
@@ -345,7 +357,7 @@ def render_report(
         "",
     ]
     if findings:
-        lines += ["## findings", "", findings, ""]
+        lines += _findings_section(findings)
     if errors:
         lines += [f"> {errors} puzzle(s) errored and are counted as 0.", ""]
 
