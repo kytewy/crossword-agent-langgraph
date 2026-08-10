@@ -128,16 +128,32 @@ def test_unique_agreeing_pair_commits_both_sides():
     assert commits.get("A1") != "BAT"
 
 
-def test_two_agreeing_pairs_stay_contested():
-    """Ambiguity is never resolved by code -- it goes to arbitration."""
+def test_multiple_agreements_commit_the_best_ranked_pair():
+    """Eval 6 experiment: rank order decides among agreeing pairings.
+
+    Pools are ranked, so the first agreeing combination (a-major) is the best
+    joint guess -- CAT x COW here, never the lower-ranked CUB x CUE.
+    """
     puzzle = tiny()
     pools = {
         "A1": _mk_pool("A1", ["CAT", "CUB"]),   # both start with C
         "D1": _mk_pool("D1", ["COW", "CUE"]),   # both start with C
     }
     commits, contested = mechanical_commits(puzzle, pools)
-    assert "A1" in contested and "D1" in contested
-    assert "A1" not in commits and "D1" not in commits
+    assert commits == {"A1": "CAT", "D1": "COW"}
+    assert contested == []
+
+
+def test_no_agreeing_pair_stays_contested():
+    """When no pairing agrees at the shared cell, the model must decide."""
+    puzzle = tiny()
+    pools = {
+        "A1": _mk_pool("A1", ["BAT", "RAT"]),
+        "D1": _mk_pool("D1", ["COW", "SOW"]),
+    }
+    commits, contested = mechanical_commits(puzzle, pools)
+    assert commits == {}
+    assert contested == ["A1", "D1"]
 
 
 def test_empty_pool_is_contested():

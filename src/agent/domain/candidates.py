@@ -184,15 +184,17 @@ def mechanical_commits(
     puzzle: Puzzle,
     pools: Mapping[str, Pool],
 ) -> Tuple[Dict[str, str], List[str]]:
-    """Commit what is certain; return `(commits, contested_keys)`.
+    """Commit what the machine can decide; return `(commits, contested_keys)`.
 
-    Two certain cases:
+    Two commit rules:
     - a slot whose pool has exactly one viable candidate;
-    - two failing slots sharing a cell where exactly ONE cross-pool pairing
-      agrees on every shared cell.
+    - two failing slots sharing a cell: the BEST-RANKED cross-pool pairing
+      that agrees on every shared cell (rank order = model confidence, then
+      lexicon signals; under measurement, see docs/JOURNEY.md Eval 6).
 
-    Anything ambiguous -- zero viable candidates, several viable with no
-    unique agreement -- is contested and goes to arbitration.
+    Contested -- zero viable candidates, crossing pairs with no agreeing
+    pairing, or multi-survivor slots with no failing crosser -- goes to
+    arbitration.
     """
     commits: Dict[str, str] = {}
     entries = {k: puzzle.entry(k) for k in pools}
@@ -203,7 +205,7 @@ def mechanical_commits(
             commits[key] = pool.viable[0].answer
 
     undecided = [k for k in pools if k not in commits]
-    commits.update(_unique_pair_commits(entries, pools, undecided))
+    commits.update(_best_pair_commits(entries, pools, undecided))
 
     contested = sorted(key for key in pools if key not in commits)
     return commits, contested
@@ -222,25 +224,32 @@ def _crossing_pairs(
     }
 
 
-def _unique_pair_commits(
+def _best_pair_commits(
     entries: Mapping[str, Entry | None],
     pools: Mapping[str, Pool],
     undecided: Sequence[str],
 ) -> Dict[str, str]:
-    """Commit crossing undecided pairs where exactly one pairing agrees.
+    """Commit the best-ranked agreeing pairing for each crossing pair.
 
-    For every pair of undecided slots that share a cell, enumerate the viable
-    cross-pool pairings; a pair with a single agreeing combination is certain,
-    anything else stays undecided.
+    Pools are already rank-ordered (model confidence, then lexicon signals),
+    so the first agreeing combination -- a-major over the nested loop -- is
+    the best joint guess. Pairs with no agreeing combination stay undecided.
+    Pair order is sorted for determinism, and a slot committed by one pair is
+    not re-decided by a later one.
     """
     commits: Dict[str, str] = {}
-    for a, b in _crossing_pairs(entries, undecided):
-        pairs = [
-            (ca.answer, cb.answer)
-            for ca in pools[a].viable
-            for cb in pools[b].viable
-            if _agrees(entries[a], ca.answer, entries[b], cb.answer)
-        ]
-        if len(pairs) == 1:
-            commits[a], commits[b] = pairs[0]
+    for a, b in sorted(_crossing_pairs(entries, undecided)):
+        if a in commits or b in commits:
+            continue
+        best = next(
+            (
+                (ca.answer, cb.answer)
+                for ca in pools[a].viable
+                for cb in pools[b].viable
+                if _agrees(entries[a], ca.answer, entries[b], cb.answer)
+            ),
+            None,
+        )
+        if best is not None:
+            commits[a], commits[b] = best
     return commits

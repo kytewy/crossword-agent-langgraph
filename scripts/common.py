@@ -23,6 +23,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 load_dotenv(REPO_ROOT / ".env")
 
+# Windows consoles/pipes default to cp1252, which cannot print the reports'
+# arrows and check marks; the files were always UTF-8, only printing crashed.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:  # noqa: BLE001 - printing must never sink a sweep
+    pass
+
 
 def usage_totals(usage_cb) -> Dict[str, Dict[str, int]]:
     """Extract per-model token totals from a usage-metadata callback."""
