@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from typing import Any, Dict, List
 
 from agent.domain.candidates import DELETED_LENGTH, DELETED_PATTERN, DELETED_TRIED, KEPT
+from agent.domain.score import count_flips
 from agent.evals.failures import cross_tab, render_table
 
 
@@ -34,21 +35,21 @@ def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
     score["propose_calls"] = result.get("propose_calls", result.get("repair_rounds", 0))
 
 
-def _count_flips(post: Dict[str, Any], pre: Dict[str, Any], to_correct: bool) -> int:
-    """Count entries whose correctness flipped to `to_correct` across repair."""
-    return sum(
-        1
-        for k, v in post.items()
-        if v["correct"] == to_correct
-        and (pre.get(k) or {}).get("correct", False) != to_correct
-    )
+def _repair_delta_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
+    """Copy grade's fixed/broken counts; compute them only for legacy rows.
 
-
-def _repair_delta_fields(score: Dict[str, Any]) -> None:
-    """Count entries the repair loop fixed and broke, from the per-entry diffs."""
+    New runs carry `repair_summary` from the grade node -- the single source.
+    Rows replayed from old results.json predate it, so the shared counter
+    re-derives the numbers from the per-entry diffs.
+    """
+    summary = result.get("repair_summary") or {}
+    if "entries_fixed" in summary:
+        score["repair_fixed"] = summary["entries_fixed"]
+        score["repair_broken"] = summary["entries_broken"]
+        return
     post_e, pre_e = score.get("per_entry", {}), score["pre_repair_per_entry"]
-    score["repair_fixed"] = _count_flips(post_e, pre_e, to_correct=True)
-    score["repair_broken"] = _count_flips(post_e, pre_e, to_correct=False)
+    score["repair_fixed"] = count_flips(post_e, pre_e, to_correct=True)
+    score["repair_broken"] = count_flips(post_e, pre_e, to_correct=False)
 
 
 def _deleted_by_verdict(repair_log: List[Dict[str, Any]]) -> Counter:
@@ -115,7 +116,7 @@ def annotate_row(
     crashed every repair puzzle in a live sweep (KeyError: 'status').
     """
     _pre_repair_fields(score, result)
-    _repair_delta_fields(score)
+    _repair_delta_fields(score, result)
     _pool_telemetry_fields(score, result, lexicon)
     return score
 

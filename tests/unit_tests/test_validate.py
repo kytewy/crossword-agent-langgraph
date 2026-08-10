@@ -2,17 +2,17 @@ import collections
 
 import pytest
 
-from agent.domain.puzzle import list_puzzle_ids, load_puzzle, parse_puzzle
-from agent.domain.score import score_puzzle
-from agent.domain.validate import validate
-from agent.evals.failures import (
+from agent.domain.failures import (
     CROSSING_CONFLICT,
     MISSING,
     UNDETECTABLE,
     WRONG_LENGTH,
     classify_failures,
-    summarize,
 )
+from agent.domain.puzzle import list_puzzle_ids, load_puzzle, parse_puzzle
+from agent.domain.score import score_puzzle
+from agent.domain.validate import validate
+from agent.evals.failures import summarize
 
 # CAT across and COW down share cell (0,0) -- the letter C.
 TINY = {

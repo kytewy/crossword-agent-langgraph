@@ -51,6 +51,11 @@ spinner crashes; it also requires a clean working tree).
 - `repair_log` in state is the human-readable record: per-round pools with
   verdicts and reasons, `committed` = machine (`{slot: answer}`),
   `arbitrated` = model (`from_pool` says whether it picked a listed candidate).
+- `grade` outputs `repair_summary` — the per-puzzle repair-gain block: pre/post
+  exact-match, gain, fixed/broken, and failure-mode counts.
+- Traces post to the project in `LANGSMITH_PROJECT` (`crossword-agent`) and can
+  take a moment to appear; Studio serves code changes only after `langgraph
+  dev` is restarted.
 
 ## Non-negotiables
 

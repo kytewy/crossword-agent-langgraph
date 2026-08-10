@@ -25,6 +25,18 @@ def normalize(answer: str) -> str:
     return _NON_ALPHA.sub("", (answer or "").upper())
 
 
+def count_flips(
+    post: Mapping[str, Any], pre: Mapping[str, Any], to_correct: bool
+) -> int:
+    """Count entries whose correctness flipped to `to_correct` across repair."""
+    return sum(
+        1
+        for k, v in post.items()
+        if v["correct"] == to_correct
+        and (pre.get(k) or {}).get("correct", False) != to_correct
+    )
+
+
 def _exact_match(predicted: str, expected: str) -> bool:
     """Report whether a prediction matches the expected answer."""
     return bool(predicted) and predicted == expected

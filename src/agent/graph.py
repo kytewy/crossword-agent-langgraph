@@ -25,6 +25,7 @@ the API, the batch runner) only pass a short string.
 from __future__ import annotations
 
 import asyncio
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Literal
 
@@ -34,9 +35,10 @@ from typing_extensions import TypedDict
 
 from agent import llm
 from agent.domain.candidates import Candidate, Pool, build_pool, mechanical_commits
+from agent.domain.failures import classify_failures
 from agent.domain.lexicon import get_lexicon
 from agent.domain.puzzle import load_puzzle
-from agent.domain.score import score_puzzle
+from agent.domain.score import count_flips, score_puzzle
 from agent.domain.validate import known_letters, validate
 from agent.tracing import annotate_current_run, span
 
@@ -74,6 +76,9 @@ class State:
     # Flat "A1: MOUSE ✓ / D2: MARTEN ✗ expected STOAT" map for reading in Studio.
     entry_results: Dict[str, str] = field(default_factory=dict)
     initial_score: Dict[str, Any] | None = None
+    # The report's repair-gain block, per puzzle: pre/post exact-match, gain,
+    # fixed/broken counts, and failure-mode counts over the final wrong entries.
+    repair_summary: Dict[str, Any] = field(default_factory=dict)
     scores_by_round: List[float] = field(default_factory=list)
 
 
@@ -116,6 +121,7 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
         "score": None,
         "initial_score": None,
         "entry_results": {},
+        "repair_summary": {},
         "scores_by_round": [],
     }
 
@@ -406,10 +412,33 @@ def needs_arbitration(
     return "arbitrate_conflicts" if state.contested else "check_answers"
 
 
+def _repair_summary(puzzle, final, initial, rounds) -> Dict[str, Any]:
+    """Build the per-puzzle version of the report's repair-gain block.
+
+    The eval side reads these numbers rather than recomputing them; the shared
+    counters live in domain.score and domain.failures.
+    """
+    return {
+        "pre_repair_exact_match": initial["exact_match"],
+        "post_repair_exact_match": final["exact_match"],
+        "gain": round(final["exact_match"] - initial["exact_match"], 3),
+        "entries_fixed": count_flips(final["per_entry"], initial["per_entry"], to_correct=True),
+        "entries_broken": count_flips(final["per_entry"], initial["per_entry"], to_correct=False),
+        "repair_rounds": rounds,
+        "solved": final["solved"],
+        "failure_modes": dict(
+            Counter(r["category"] for r in classify_failures(puzzle, final["per_entry"]))
+        ),
+    }
+
+
 async def grade(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Grade the answers against ground truth, before and after repair."""
     puzzle = load_puzzle(state.puzzle_id)
     final = score_puzzle(puzzle, state.answers)
+    initial = score_puzzle(
+        puzzle, state.answers_by_round[0] if state.answers_by_round else {}
+    )
     return {
         "score": final,
         # Human-scannable per-entry results for Studio; score.per_entry stays
@@ -422,9 +451,8 @@ async def grade(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
             )
             for key, e in final["per_entry"].items()
         },
-        "initial_score": score_puzzle(
-            puzzle, state.answers_by_round[0] if state.answers_by_round else {}
-        ),
+        "initial_score": initial,
+        "repair_summary": _repair_summary(puzzle, final, initial, state.repair_rounds),
         # One score per snapshot, so the report can attribute gain per round.
         "scores_by_round": [
             score_puzzle(puzzle, snap)["exact_match"] for snap in state.answers_by_round

@@ -96,6 +96,11 @@ async def test_single_survivor_commits_without_arbitration(stub):
     assert res["score"]["solved"] is True
     assert res["repair_log"][0]["committed"]["A1"] == "CAT"
 
+    summary = res["repair_summary"]
+    assert summary["entries_fixed"] == 1 and summary["entries_broken"] == 0
+    assert summary["gain"] > 0 and summary["solved"] is True
+    assert summary["failure_modes"] == {}
+
 
 async def test_contested_pool_goes_to_arbitration(stub):
     """Two viable candidates that both fit -> the machine must not guess."""
@@ -171,6 +176,7 @@ async def test_round_cap_holds(stub):
     assert calls["propose"] == graph_module.MAX_REPAIR_ROUNDS
     assert res["repair_rounds"] == graph_module.MAX_REPAIR_ROUNDS
     assert res["score"]["solved"] is False
+    assert res["repair_summary"]["failure_modes"] == {"wrong_length": 1}
 
 
 async def test_round_cap_is_configurable_via_context(stub):
