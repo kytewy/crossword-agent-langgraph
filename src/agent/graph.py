@@ -132,9 +132,9 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
     result = validate(puzzle, state.answers)
 
     # Ban only answers that are provably wrong IN THEMSELVES (wrong length).
-    # A crossing conflict flags both sides but condemns the pair, not either
-    # word -- banning conflict participants could ban the correct answer on
-    # the innocent side, permanently.
+    # Of validate's three kinds, only kind 2 is banable: kind 1 has nothing to
+    # ban, and kind 3 condemns the pair, not either word -- banning conflict
+    # participants could ban the correct answer on the innocent side, permanently.
     ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
         entry = puzzle.entry(violation.key)

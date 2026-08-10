@@ -2,7 +2,7 @@
 
 No ground truth involved: these are the rules an answer must satisfy to be
 placeable at all, so the results can drive a repair pass without leaking the
-answer key.
+answer key. The three violation kinds are enumerated on `validate`.
 
 Analysis of the baseline run found 96.7% of wrong answers violate one of these
 checks -- 79% wrong length, 17% right length but disagreeing with a crosser --
@@ -22,7 +22,11 @@ Cell = Tuple[int, int]
 
 @dataclass(frozen=True)
 class Violation:
-    """One answer that cannot be placed, and why."""
+    """One answer that cannot be placed, and why.
+
+    `reason` is pasted verbatim into the repair prompt -- it is phrased to the
+    model ("you gave ..."), so do not reword it casually.
+    """
 
     key: str
     reason: str
@@ -65,6 +69,7 @@ def conflicted_cells(entries: Iterable[Entry], answers: Mapping[str, str]) -> Se
     `answers` maps entry keys to answers already known to fit their slots;
     entries absent from the map contribute no claims.
     """
+    # claims: cell -> every letter claimed there; two letters = a conflict.
     claims: Dict[Cell, Set[str]] = {}
     for entry in entries:
         answer = answers.get(entry.key)
@@ -101,10 +106,13 @@ def working_letters(
 
 
 def _placement_violation(entry: Entry, raw: str | None) -> Violation | None:
-    """Return the charset/length violation for one entry, or None if placeable."""
+    """Return the kind-1/kind-2 violation for one entry, or None if placeable."""
+    # normalize strips non-A-Z, so charset problems arrive below as kind 1 or 2.
     answer = normalize(raw or "")
+    # 1. no answer: slot skipped, or nothing left after normalization.
     if not answer:
         return Violation(entry.key, "no answer given", raw or "", entry.length)
+    # 2. wrong length: provably wrong in itself -- the only kind check_answers bans.
     if len(answer) != entry.length:
         return Violation(
             entry.key,
@@ -119,7 +127,7 @@ def _placement_violation(entry: Entry, raw: str | None) -> Violation | None:
 def _crossing_violations(
     entries: Iterable[Entry], placed: Mapping[str, str], conflicted: Set[Cell]
 ) -> List[Violation]:
-    """Flag every placed answer that touches a conflicted cell.
+    """Kind 3: flag every placed answer that touches a conflicted cell.
 
     Entries on both sides of a crossing conflict are flagged, since which one is
     wrong is not knowable from the grid alone -- the retry re-decides.
@@ -144,14 +152,17 @@ def _crossing_violations(
 
 
 def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult:
-    """Validate predictions against charset, length, and crossing agreement.
+    """Validate predictions against the grid's own rules.
 
-    Checks run in order, one finding per entry: an answer of the wrong length is
-    reported as such rather than also being blamed for the crossings it breaks.
+    Three kinds of violation, checked in order, one finding per entry:
+    1. no answer    -- slot missing, or the answer normalized to "" (A-Z only)
+    2. wrong length -- normalized length != slot length; the only banable kind
+    3. crossing     -- disagrees with a crosser at a shared cell (both flagged)
     """
     result = ValidationResult()
     placed: Dict[str, str] = {}
 
+    # Kinds 1 and 2: can the answer be placed at all?
     for entry in puzzle.entries:
         raw = predictions.get(entry.key)
         violation = _placement_violation(entry, raw)
@@ -160,7 +171,8 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
         else:
             placed[entry.key] = normalize(raw or "")
 
-    # Crossings, considered only among answers that could actually be placed.
+    # Kind 3: crossings, only among placed answers -- an unplaceable answer
+    # must not smear letters onto innocent crossers.
     conflicted = conflicted_cells(puzzle.entries, placed)
     result.invalid.extend(_crossing_violations(puzzle.entries, placed, conflicted))
 
