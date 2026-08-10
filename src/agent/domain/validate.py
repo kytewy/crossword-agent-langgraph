@@ -11,8 +11,9 @@ which is what makes a corrective retry worth the extra call.
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Dict, Iterable, List, Mapping, Set, Tuple
+from typing import Dict, Iterable, Iterator, List, Mapping, Set, Tuple
 
 from agent.domain.puzzle import Entry, Puzzle
 from agent.domain.score import normalize
@@ -32,6 +33,14 @@ class Violation:
     reason: str
     predicted: str
     expected_length: int
+
+    @property
+    def banable(self) -> bool:
+        """Kind 2 only: wrong in itself, so safe to exclude forever.
+
+        Kind 1 has nothing to ban; kind 3 condemns a pair, not either word.
+        """
+        return bool(self.predicted) and len(self.predicted) != self.expected_length
 
 
 @dataclass
@@ -63,6 +72,16 @@ def entry_pattern(entry: Entry, letters: Mapping[Cell, str], unknown: str = ".")
     return "".join(letters.get(cell, unknown) for cell in cells_for(entry))
 
 
+def _placed(
+    entries: Iterable[Entry], answers: Mapping[str, str]
+) -> Iterator[Tuple[Entry, str]]:
+    """Yield `(entry, answer)` for entries that have a placeable answer."""
+    for entry in entries:
+        answer = answers.get(entry.key)
+        if answer is not None:
+            yield entry, answer
+
+
 def conflicted_cells(entries: Iterable[Entry], answers: Mapping[str, str]) -> Set[Cell]:
     """Return the cells where two placeable answers claim different letters.
 
@@ -74,15 +93,11 @@ def conflicted_cells(entries: Iterable[Entry], answers: Mapping[str, str]) -> Se
     `answers` maps entry keys to answers already known to fit their slots;
     entries absent from the map contribute no claims.
     """
-    # claims: cell -> every letter claimed there; two letters = a conflict.
-    claims: Dict[Cell, Set[str]] = {}
-    for entry in entries:
-        answer = answers.get(entry.key)
-        if answer is None:
-            continue
+    letters_by_cell: Dict[Cell, Set[str]] = defaultdict(set)
+    for entry, answer in _placed(entries, answers):
         for cell, letter in zip(cells_for(entry), answer):
-            claims.setdefault(cell, set()).add(letter)
-    return {cell for cell, letters in claims.items() if len(letters) > 1}
+            letters_by_cell[cell].add(letter)
+    return {cell for cell, letters in letters_by_cell.items() if len(letters) > 1}
 
 
 def working_letters(
@@ -138,10 +153,7 @@ def _crossing_violations(
     wrong is not knowable from the grid alone -- the retry re-decides.
     """
     violations: List[Violation] = []
-    for entry in entries:
-        answer = placed.get(entry.key)
-        if answer is None:
-            continue
+    for entry, answer in _placed(entries, placed):
         clashes = [c for c in cells_for(entry) if c in conflicted]
         if clashes:
             spots = ", ".join(f"r{r},c{c}" for r, c in clashes)

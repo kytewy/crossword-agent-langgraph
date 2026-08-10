@@ -131,19 +131,15 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
 
-    # Ban only answers that are provably wrong IN THEMSELVES (wrong length).
-    # Of validate's three kinds, only kind 2 is banable: kind 1 has nothing to
-    # ban, and kind 3 condemns the pair, not either word -- banning conflict
-    # participants could ban the correct answer on the innocent side, permanently.
+    # Grow the ban list; the why-only-kind-2 rationale lives on Violation.banable.
+    # Copy before growing: LangGraph state must not be mutated in place.
     ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
-        entry = puzzle.entry(violation.key)
-        if not violation.predicted or entry is None:
+        if not violation.banable:
             continue
-        if len(violation.predicted) != entry.length:
-            slot = ruled_out.setdefault(violation.key, [])
-            if violation.predicted not in slot:
-                slot.append(violation.predicted)
+        slot = ruled_out.setdefault(violation.key, [])
+        if violation.predicted not in slot:
+            slot.append(violation.predicted)
 
     return {
         "violations": [
