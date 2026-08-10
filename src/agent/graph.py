@@ -127,18 +127,28 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
     recorded for its slot, so later candidate pools delete it mechanically.
     """
     puzzle = load_puzzle(state.puzzle_id)
-    result = validate(puzzle, state.answers)
+    with span("grid_check", {"round": state.repair_rounds}) as rt:
+        result = validate(puzzle, state.answers)
 
-    # ruled_out is the run's ban memory. Start from what earlier rounds already
-    # disproved (copied -- state must not be mutated in place), then add every
-    # answer this round proved wrong. Violation.provably_wrong says what counts.
-    ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
-    for violation in result.invalid:
-        if not violation.provably_wrong:
-            continue
-        slot = ruled_out.setdefault(violation.key, [])
-        if violation.predicted not in slot:
-            slot.append(violation.predicted)
+        # ruled_out is the run's ban memory. Start from what earlier rounds
+        # disproved (copied -- state must not be mutated in place), then add
+        # what this round proved wrong; Violation.provably_wrong says what counts.
+        ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
+        newly_banned: Dict[str, List[str]] = {}
+        for violation in result.invalid:
+            if not violation.provably_wrong:
+                continue
+            slot = ruled_out.setdefault(violation.key, [])
+            if violation.predicted not in slot:
+                slot.append(violation.predicted)
+                newly_banned.setdefault(violation.key, []).append(violation.predicted)
+        if rt:
+            rt.end(
+                outputs={
+                    "violations_by_kind": _kind_counts(result.invalid),
+                    "newly_banned": newly_banned,
+                }
+            )
 
     return {
         "violations": [
@@ -152,6 +162,19 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
         ],
         "ruled_out": ruled_out,
     }
+
+
+def _kind_counts(invalid) -> Dict[str, int]:
+    """Count violations by kind, for the grid_check trace span."""
+    counts = {"no_answer": 0, "wrong_length": 0, "crossing": 0}
+    for violation in invalid:
+        if not violation.predicted:
+            counts["no_answer"] += 1
+        elif violation.provably_wrong:
+            counts["wrong_length"] += 1
+        else:
+            counts["crossing"] += 1
+    return counts
 
 
 def _build_pools(puzzle, violations, proposals, ruled_out, letters):
@@ -181,14 +204,34 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
         entry = puzzle.entry(violation.key)
         if entry is None:
             continue
-        pools[violation.key] = build_pool(
-            entry,
-            proposals.get(violation.key, []),
-            ruled_out.get(violation.key, []),
-            letters,
-            lexicon,
-        )
+        # One span per slot: its output is the judged candidate table, the
+        # lexicon signals included -- the trace of the machine's reasoning.
+        with span(f"build_pool:{violation.key}") as rt:
+            pools[violation.key] = build_pool(
+                entry,
+                proposals.get(violation.key, []),
+                ruled_out.get(violation.key, []),
+                letters,
+                lexicon,
+            )
+            if rt:
+                rt.end(outputs={"candidates": _pool_table(pools[violation.key])})
     return pools
+
+
+def _pool_table(pool: Pool) -> List[Dict[str, Any]]:
+    """List a pool's candidates with verdicts and rank signals, for trace spans."""
+    return [
+        {
+            "answer": c.answer,
+            "confidence": c.confidence,
+            "verdict": c.status,
+            "reason": c.reason,
+            "in_lexicon": c.in_lexicon,
+            "frequency": c.frequency,
+        }
+        for c in pool.candidates
+    ]
 
 
 def _round_log(state, pools, commits, contested) -> Dict[str, Any]:
@@ -210,12 +253,27 @@ def _viable_answers(pools: Dict[str, Pool]) -> Dict[str, List[str]]:
     return {k: [c.answer for c in p.viable] for k, p in pools.items()}
 
 
+def _non_word_survivors(pools: Dict[str, Pool]) -> List[str]:
+    """List surviving answers the lexicon does not know -- hallucination watch."""
+    return [c.answer for p in pools.values() for c in p.viable if not c.in_lexicon]
+
+
 def _certain_commits(puzzle, pools: Dict[str, Pool]):
-    """Run the mechanical commits inside a trace span."""
+    """Run the mechanical commits inside a trace span naming each rule used."""
     with span("mechanical_commits") as rt:
         commits, contested = mechanical_commits(puzzle, pools)
         if rt:
-            rt.end(outputs={"committed": commits, "contested": contested})
+            singles = {k for k, p in pools.items() if len(p.viable) == 1}
+            rt.end(
+                outputs={
+                    "committed": commits,
+                    "mechanism": {
+                        k: ("single_survivor" if k in singles else "unique_pair")
+                        for k in commits
+                    },
+                    "contested": contested,
+                }
+            )
     return commits, contested
 
 
@@ -233,17 +291,26 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
 
     # Both sides of a crossing conflict get proposals -- the grid cannot tell
     # which is wrong, and the innocent answer is not banned, so it can win.
+    # (Traced as the named "propose" LLM span; ask_structured sets run_name.)
     proposals = await llm.propose_candidates(
         puzzle, result.invalid, known, state.ruled_out, model=_model_for(runtime, state)
     )
     # One Pool per failing slot: each proposal gets a verdict, survivors are
     # ranked -- rules in domain/candidates.py.
-    with span("filter_pools", {"failing": [v.key for v in result.invalid]}) as rt:
+    with span(
+        "filter_pools",
+        {"round": state.repair_rounds + 1, "failing": [v.key for v in result.invalid]},
+    ) as rt:
         pools = await asyncio.to_thread(
             _build_pools, puzzle, result.invalid, proposals, state.ruled_out, known
         )
         if rt:
-            rt.end(outputs={"viable": _viable_answers(pools)})
+            rt.end(
+                outputs={
+                    "viable": _viable_answers(pools),
+                    "non_word_survivors": _non_word_survivors(pools),
+                }
+            )
 
     # commits: slots the machine settled with certainty, merged in now.
     # contested: still ambiguous -> routed to arbitrate_conflicts.
@@ -254,7 +321,6 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
         "answers": answers,
         "contested": contested,
         "repair_log": [*state.repair_log, _round_log(state, pools, commits, contested)],
-        # Pools travel via repair_log; arbitrate rebuilds them from there.
         "repair_rounds": state.repair_rounds + 1,
         "answers_by_round": [*state.answers_by_round, dict(answers)],
     }
@@ -302,6 +368,9 @@ async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[s
     known = known_letters(puzzle, state.answers, result)
 
     pools = _pools_from_log(state)
+
+    # The model chooses among the survivors (or overrides with a better fit)
+    # for slots the machine could not settle; unasked slots are dropped.
     decided = await llm.arbitrate_cells(
         puzzle, state.contested, pools, known, model=_model_for(runtime, state)
     )

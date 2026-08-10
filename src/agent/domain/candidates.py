@@ -86,7 +86,6 @@ class Pool:
         """Return the surviving candidates, best-ranked first."""
         return [c for c in self.candidates if c.status == KEPT]
 
-
 def _verdict(
     answer: str, entry: Entry, ruled_out_set: Set[str], pinned: Mapping[int, str]
 ) -> Tuple[str, str]:
@@ -113,7 +112,6 @@ def _verdict(
     if clash is not None:
         return DELETED_PATTERN, f"position {clash} must be {pinned[clash]}"
     return KEPT, ""
-
 
 def build_pool(
     entry: Entry,
