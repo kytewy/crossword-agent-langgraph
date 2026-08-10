@@ -7,7 +7,7 @@ past ideas were kept/reverted: docs/JOURNEY.md.
 ## Commands
 
 ```bash
-uv run pytest                                # 169 offline tests incl. the complexity gate, no API key
+uv run pytest                                # 170 offline tests incl. the complexity gate, no API key
 uv run ruff check .                          # lint (pydocstyle + isort enabled)
 uv run xenon --max-absolute B src scripts    # radon backstop; the real gate lives in pytest
 uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY
@@ -37,6 +37,20 @@ spinner crashes; it also requires a clean working tree).
 - `scripts/`: `run_eval.py` (sweeps), `probe_candidates.py` (recall probe),
   `check_lexicon.py` (coverage), `common.py` (shared scaffolding; import it
   before any `agent.*` import in a script).
+
+## Reading a LangSmith trace
+
+- The root badge counts invocations on the Studio thread; node-span "input" is
+  the accumulated graph state (thin at `solve`, fullest at `grade`). `solve`
+  resets all run-scoped state, so re-runs on a thread stay self-contained.
+- The actual prompt lives in the LLM child spans, named after their call:
+  `solve` / `propose` / `arbitrate` (and `probe` from the probe script).
+- `filter_pools` / `refilter_pools` / `mechanical_commits` spans under
+  `propose_candidates` are the machine's half of repair; `needs_repair` and
+  `needs_arbitration` are the conditional-edge routers.
+- `repair_log` in state is the human-readable record: per-round pools with
+  verdicts and reasons, `committed` = machine (`{slot: answer}`),
+  `arbitrated` = model (`from_pool` says whether it picked a listed candidate).
 
 ## Non-negotiables
 

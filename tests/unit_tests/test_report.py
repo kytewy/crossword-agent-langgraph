@@ -51,7 +51,7 @@ def test_annotate_row_counts_deleted_candidates_by_verdict():
                          "reason": "position 0 must be C"},
                     ]
                 },
-                "committed": {"A1": {"answer": "CAT", "mechanism": "mechanical"}},
+                "committed": {"A1": "CAT"},
                 "arbitrated": {"D1": {"answer": "CVX", "from_pool": False}},
             }
         ],

@@ -71,10 +71,11 @@ async def ask_structured(
     `with_structured_output` returns None when the model refuses or the parse
     fails. Left unguarded that surfaces as an AttributeError, which the eval
     runner would record as a model failure with a useless traceback -- this
-    names the real cause in results.json instead.
+    names the real cause in results.json instead. The same `call` label names
+    the span in LangSmith traces.
     """
     llm = ChatOpenAI(model=model).with_structured_output(schema)
-    result = await llm.ainvoke(messages)
+    result = await llm.ainvoke(messages, config={"run_name": call})
     if result is None:
         raise ValueError(f"model returned no structured output for {call}")
     return result

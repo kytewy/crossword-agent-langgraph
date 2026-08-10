@@ -101,7 +101,7 @@ async def test_single_survivor_commits_without_arbitration(stub):
     assert calls["propose"] == 1
     assert calls["arbitrate"] == 0
     assert res["score"]["solved"] is True
-    assert res["repair_log"][0]["committed"]["A1"]["answer"] == "CAT"
+    assert res["repair_log"][0]["committed"]["A1"] == "CAT"
 
 
 async def test_contested_pool_goes_to_arbitration(stub):
@@ -195,6 +195,33 @@ async def test_round_cap_is_configurable_via_context(stub):
     assert res["repair_rounds"] == 3
 
 
+async def test_rerun_with_stale_state_starts_fresh(stub):
+    """Invoking over leftover state (a reused Studio thread) must not leak.
+
+    A stale ruled_out ban on the correct answer must not filter it from this
+    run's pools, and the previous run's repair_log must not survive. Solve is
+    the entry node, so it resets every run-scoped field.
+    """
+    calls, scripted = stub
+    scripted["solve"] = {"A1": "CATS", "D1": "COW"}
+    scripted["propose"] = [{"A1": [("CAT", "high")]}]
+
+    res = await graph_module.graph.ainvoke(
+        {
+            "puzzle_id": "tiny",
+            # Leftovers as a previous invocation on the same thread leaves them.
+            "ruled_out": {"A1": ["CAT"]},
+            "repair_log": [{"round": 9, "pools": {}, "committed": {}, "contested": []}],
+            "repair_rounds": 9,
+            "score": {"exact_match": 0.0, "solved": False},
+        }
+    )
+
+    assert res["score"]["solved"] is True          # CAT was not stale-banned
+    assert res["repair_log"][0]["round"] == 1      # fresh log, not an append
+    assert res["repair_rounds"] == 1
+
+
 async def test_ruled_out_list_reaches_the_propose_prompt(stub):
     calls, scripted = stub
     scripted["solve"] = {"A1": "CATS", "D1": "COW"}
@@ -252,7 +279,7 @@ async def test_alternates_cover_failing_slot_without_a_propose_call(stub):
     assert calls["propose"] == 0
     assert res["propose_calls"] == 0
     assert res["repair_log"][0]["proposed"] == []
-    assert res["repair_log"][0]["committed"]["A1"]["answer"] == "CAT"
+    assert res["repair_log"][0]["committed"]["A1"] == "CAT"
     assert res["score"]["solved"] is True
 
 
@@ -366,7 +393,7 @@ async def test_arbitrate_cells_filters_to_contested(monkeypatch):
             assert schema is Solution
             return self
 
-        async def ainvoke(self, messages):
+        async def ainvoke(self, messages, config=None):
             return scripted
 
     monkeypatch.setattr(llm_module, "ChatOpenAI", lambda model: FakeLLM())

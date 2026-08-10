@@ -12,7 +12,8 @@ that rather than making tracing a hard dependency of solving.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from contextlib import contextmanager
+from typing import Any, Dict, Iterator, List
 
 from agent.domain.puzzle import Puzzle
 
@@ -88,3 +89,30 @@ def annotate_current_run(puzzle: Puzzle, model: str) -> None:
         ]
     except Exception:  # noqa: BLE001 - tracing must never break solving
         return
+
+
+@contextmanager
+def span(name: str, inputs: Dict[str, Any] | None = None) -> Iterator[Any]:
+    """Open a named child span in the current trace; a no-op when tracing is off.
+
+    Yields the run tree (call `.end(outputs=...)` on it, guarded by `if rt:`)
+    or None. Acquisition is separated from the body so a caller's exception is
+    never swallowed by the tracing guard.
+    """
+    cm = rt = None
+    try:
+        import langsmith as ls
+
+        if ls.get_current_run_tree() is not None:
+            cm = ls.trace(name=name, run_type="chain", inputs=inputs or {})
+            rt = cm.__enter__()
+    except Exception:  # noqa: BLE001 - tracing must never break solving
+        cm = rt = None
+    try:
+        yield rt
+    finally:
+        if cm is not None:
+            try:
+                cm.__exit__(None, None, None)
+            except Exception:  # noqa: BLE001 - tracing must never break solving
+                pass

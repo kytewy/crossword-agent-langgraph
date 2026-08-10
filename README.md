@@ -215,7 +215,7 @@ scripts/
   check_lexicon.py     lexicon coverage gate (the tool that killed a rebuild)
   common.py            shared script scaffolding (paths, .env, usage, run dirs)
 tests/
-  unit_tests/          169 offline tests, no API key — incl. the complexity gate
+  unit_tests/          170 offline tests, no API key — incl. the complexity gate
   integration_tests/   live graph run, uploads a LangSmith experiment; run deliberately
 eval_results/          committed: three evidence runs quoted in Results; new runs untracked
 docs/

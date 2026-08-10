@@ -41,7 +41,7 @@ from agent.domain.lexicon import get_lexicon
 from agent.domain.puzzle import load_puzzle
 from agent.domain.score import score_puzzle
 from agent.domain.validate import validate, working_letters
-from agent.tracing import annotate_current_run
+from agent.tracing import annotate_current_run, span
 
 MAX_REPAIR_ROUNDS = 2
 
@@ -126,6 +126,20 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
         "answers_by_round": [dict(answers)],
         "model": model,
         "alternates": {k: [list(c) for c in v] for k, v in alternates.items()},
+        # A Studio thread reuses state across invocations; solve is the entry
+        # point, so it clears the previous run's leftovers -- a stale ruled_out
+        # would mechanically delete legitimate candidates in this run.
+        "violations": [],
+        "ruled_out": {},
+        "contested": [],
+        "repair_log": [],
+        "repair_rounds": 0,
+        "propose_calls": 0,
+        "arbitration_calls": 0,
+        "score": None,
+        "initial_score": None,
+        "entry_results": {},
+        "scores_by_round": [],
     }
 
 
@@ -140,7 +154,7 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
 
     # Ban only answers that are provably wrong IN THEMSELVES (wrong length).
     # A crossing conflict flags both sides but condemns the pair, not either
-    # word -- banning conflict participants would ban the correct answer on
+    # word -- banning conflict participants could ban the correct answer on
     # the innocent side, permanently.
     ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
@@ -190,15 +204,24 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
 
 
 def _round_log(state, pools, commits, contested, needing) -> Dict[str, Any]:
-    """Record one repair round: pools, filter verdicts, commits, contested slots."""
+    """Record one repair round: pools, filter verdicts, commits, contested slots.
+
+    `committed` holds the machine's commits as a plain `{slot: answer}` map;
+    model-chosen answers are logged separately under `arbitrated`.
+    """
     return {
         "round": state.repair_rounds + 1,
         "pools": {k: [c.to_log() for c in p.candidates] for k, p in pools.items()},
-        "committed": {k: {"answer": v, "mechanism": "mechanical"} for k, v in commits.items()},
+        "committed": dict(commits),
         "contested": list(contested),
         # Which slots needed a model call after seeding, for the trace.
         "proposed": sorted(v.key for v in needing),
     }
+
+
+def _viable_answers(pools: Dict[str, Pool]) -> Dict[str, List[str]]:
+    """Map each pool to its surviving answers, for trace spans."""
+    return {k: [c.answer for c in p.viable] for k, p in pools.items()}
 
 
 async def _repropose(puzzle, needing, letters, state: State, model: str) -> Dict[str, Pool]:
@@ -214,9 +237,39 @@ async def _repropose(puzzle, needing, letters, state: State, model: str) -> Dict
         v.key: [*state.alternates.get(v.key, []), *proposals.get(v.key, [])]
         for v in needing
     }
-    return await asyncio.to_thread(
-        _build_pools, puzzle, needing, merged, state.ruled_out, letters
-    )
+    with span("refilter_pools", {"slots": sorted(merged)}) as rt:
+        pools = await asyncio.to_thread(
+            _build_pools, puzzle, needing, merged, state.ruled_out, letters
+        )
+        if rt:
+            rt.end(outputs={"viable": _viable_answers(pools)})
+    return pools
+
+
+async def _filtered_pools(puzzle, result, state: State, letters):
+    """Build the seeded pools inside a trace span; return `(pools, needing)`."""
+    with span("filter_pools", {"failing": [v.key for v in result.invalid]}) as rt:
+        pools = await asyncio.to_thread(
+            _build_pools, puzzle, result.invalid, state.alternates, state.ruled_out, letters
+        )
+        needing = [v for v in result.invalid if v.key in pools and not pools[v.key].viable]
+        if rt:
+            rt.end(
+                outputs={
+                    "viable": _viable_answers(pools),
+                    "needs_propose": [v.key for v in needing],
+                }
+            )
+    return pools, needing
+
+
+def _certain_commits(puzzle, pools: Dict[str, Pool]):
+    """Run the mechanical commits inside a trace span."""
+    with span("mechanical_commits") as rt:
+        commits, contested = mechanical_commits(puzzle, pools)
+        if rt:
+            rt.end(outputs={"committed": commits, "contested": contested})
+    return commits, contested
 
 
 async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
@@ -230,16 +283,13 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     result = validate(puzzle, state.answers)
     letters = working_letters(puzzle, state.answers, result)
 
-    pools = await asyncio.to_thread(
-        _build_pools, puzzle, result.invalid, state.alternates, state.ruled_out, letters
-    )
-    needing = [v for v in result.invalid if v.key in pools and not pools[v.key].viable]
+    pools, needing = await _filtered_pools(puzzle, result, state, letters)
     if needing:
         pools.update(
             await _repropose(puzzle, needing, letters, state, _model_for(runtime, state))
         )
 
-    commits, contested = mechanical_commits(puzzle, pools)
+    commits, contested = _certain_commits(puzzle, pools)
     answers = {**state.answers, **commits}
 
     return {
