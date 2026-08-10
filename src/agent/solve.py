@@ -11,33 +11,25 @@ regex territory throughout.
 from __future__ import annotations
 
 import os
-from typing import Dict, List, Literal, Mapping, Sequence, Set, Tuple
+from typing import Dict, List, Literal, Mapping, Sequence, Set, Tuple, TypeVar
 
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from agent.candidates import KEPT, Pool
-from agent.puzzle import Entry, Puzzle, render_prompt
-from agent.validate import Cell, Violation, cells_for
+from agent.prompts import (
+    ARBITRATE_PROMPT,
+    CANDIDATES_PROMPT,
+    PROPOSE_PROMPT,
+    SYSTEM_PROMPT,
+)
+from agent.puzzle import Entry, Puzzle, render_prompt, slot_key
+from agent.validate import Cell, Violation, cells_for, entry_pattern
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
 # 0.867, solved 13-16/40 vs 5-6/40. Pre-repair accuracy had been frozen at
 # ~0.775 across six prompt/structure configs and moved only with the model.
 DEFAULT_MODEL = os.environ.get("SOLVER_MODEL", "gpt-5.4")
-
-SYSTEM_PROMPT = """You are a master puzzle solver.
-
-You will be given a crossword grid with every letter hidden, plus the across and
-down clues. Each clue states its start position (row, column) and its length.
-
-Rules:
-- Answer every clue. Never leave one out.
-- Give answers in UPPERCASE letters A-Z only: no spaces, hyphens, or punctuation.
-  A two-word answer like "guinea pig" is GUINEAPIG.
-- An answer must be exactly the stated length.
-- Answers that cross must agree on the shared letter. Use those crossings to
-  check your work before answering.
-"""
 
 
 class Answer(BaseModel):
@@ -68,14 +60,21 @@ def build_messages(puzzle: Puzzle) -> List[Dict[str, str]]:
     ]
 
 
-def _parsed(result: object, call: str):
-    """Reject a None structured-output result with an attributable error.
+SchemaT = TypeVar("SchemaT", bound=BaseModel)
+
+
+async def ask_structured(
+    model: str, schema: type[SchemaT], messages: List[Dict[str, str]], call: str
+) -> SchemaT:
+    """Make one structured-output LLM call, failing loudly on a None parse.
 
     `with_structured_output` returns None when the model refuses or the parse
     fails. Left unguarded that surfaces as an AttributeError, which the eval
     runner would record as a model failure with a useless traceback -- this
     names the real cause in results.json instead.
     """
+    llm = ChatOpenAI(model=model).with_structured_output(schema)
+    result = await llm.ainvoke(messages)
     if result is None:
         raise ValueError(f"model returned no structured output for {call}")
     return result
@@ -83,18 +82,13 @@ def _parsed(result: object, call: str):
 
 def _to_predictions(solution: Solution) -> Dict[str, str]:
     """Convert structured answers into `A1`/`D2` keyed predictions."""
-    predictions: Dict[str, str] = {}
-    for item in solution.answers:
-        key = f"{'A' if item.direction == 'across' else 'D'}{item.number}"
-        predictions[key] = item.answer
-    return predictions
+    return {slot_key(a.direction, a.number): a.answer for a in solution.answers}
 
 
 async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, str]:
     """Solve a puzzle and return predictions keyed by entry."""
-    llm = ChatOpenAI(model=model).with_structured_output(Solution)
-    solution = await llm.ainvoke(build_messages(puzzle))
-    return _to_predictions(_parsed(solution, "solve"))
+    solution = await ask_structured(model, Solution, build_messages(puzzle), "solve")
+    return _to_predictions(solution)
 
 
 # ---------------------------------------------------------------------------
@@ -104,38 +98,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 
 def _entry_pattern(entry: Entry, letters: Mapping[Cell, str]) -> str:
     """Render an entry's known crossing letters as `C _ _ E N _ E`."""
-    return " ".join(letters.get(cell, "_") for cell in cells_for(entry))
-
-
-PROPOSE_PROMPT = """Some of your answers broke a rule of the grid. For EACH slot
-listed below, propose up to 10 DIFFERENT plausible answers, best ideas first,
-each tagged with your confidence (high, medium, or low).
-
-Rules for every proposal: UPPERCASE A-Z only, no spaces or punctuation, and
-exactly the stated length. Where known letters from crossing answers are shown,
-proposals must match them in those positions.
-
-Critical: do NOT force a previous answer to fit. Truncating or padding a word
-is always wrong -- JALAPEN is not a word, and PICKLE is not the answer merely
-because PICKLES was one letter too long. A wrong-size synonym means the correct
-answer is a different word for the same idea, not a mangled version of yours.
-
-Answers listed as already ruled out have failed before; they will be discarded
-automatically, so proposing them again only wastes one of your 10 slots.
-"""
-
-ARBITRATE_PROMPT = """Two or more of your answers fight over shared cells, or a
-slot has no surviving candidate. For each slot below you are given the clue,
-the surviving candidates in ranked order, and everything already ruled out and
-why. Choose the answer for each slot that makes the crossings agree.
-
-Where crossings are listed, the two slots must share that letter. A crosser
-marked "also being decided" is in this same list: no letter is pinned for it
-yet, so choose the two answers jointly to agree at the shared cell.
-
-Prefer a listed candidate; if none of them can be right, give a better answer
-of exactly the stated length. Never repeat a ruled-out answer.
-"""
+    return " ".join(entry_pattern(entry, letters, unknown="_"))
 
 
 class CandidateItem(BaseModel):
@@ -161,6 +124,14 @@ class CandidateSet(BaseModel):
     """Candidates for every slot that was asked about."""
 
     slots: List[SlotCandidates] = Field(description="One item per requested slot")
+
+
+def slot_proposals(result: CandidateSet, cap: int) -> Dict[str, List[Tuple[str, str]]]:
+    """Convert a CandidateSet into ranked `(answer, confidence)` lists per slot key."""
+    return {
+        slot_key(s.direction, s.number): [(c.entry, c.confidence) for c in s.candidates[:cap]]
+        for s in result.slots
+    }
 
 
 def _crossing_lines(puzzle: Puzzle, entry: Entry, unsettled: Set[str]) -> List[str]:
@@ -241,18 +212,11 @@ async def propose_candidates(
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, List[Tuple[str, str]]]:
     """Return raw `(answer, confidence)` proposals per failing slot key."""
-    llm = ChatOpenAI(model=model).with_structured_output(CandidateSet)
-    result = _parsed(
-        await llm.ainvoke(build_propose_messages(puzzle, invalid, letters, tried)),
-        "propose",
+    result = await ask_structured(
+        model, CandidateSet, build_propose_messages(puzzle, invalid, letters, tried), "propose"
     )
     asked = {i.key for i in invalid}
-    proposals: Dict[str, List[Tuple[str, str]]] = {}
-    for slot in result.slots:
-        key = f"{'A' if slot.direction == 'across' else 'D'}{slot.number}"
-        if key in asked:
-            proposals[key] = [(c.entry, c.confidence) for c in slot.candidates[:10]]
-    return proposals
+    return {k: v for k, v in slot_proposals(result, 10).items() if k in asked}
 
 
 def build_arbitrate_messages(
@@ -305,11 +269,10 @@ async def arbitrate_cells(
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, str]:
     """Ask the model to settle contested slots; returns answers per key."""
-    llm = ChatOpenAI(model=model).with_structured_output(Solution)
-    solution = await llm.ainvoke(
-        build_arbitrate_messages(puzzle, contested, pools, letters)
+    solution = await ask_structured(
+        model, Solution, build_arbitrate_messages(puzzle, contested, pools, letters), "arbitrate"
     )
-    revised = _to_predictions(_parsed(solution, "arbitrate"))
+    revised = _to_predictions(solution)
     asked = set(contested)
     return {k: v for k, v in revised.items() if k in asked}
 
@@ -317,23 +280,9 @@ async def arbitrate_cells(
 # ---------------------------------------------------------------------------
 # Candidates-first solve: the initial call lists ranked fallbacks per slot,
 # which later seed the repair pools so round-1 propose calls become rare.
-# Gated on the recall probe in scripts/probe_candidates.py, which shares this
-# exact prompt -- its measurements only transfer if the text stays identical.
+# Gated on the recall probe in scripts/probe_candidates.py, which shares
+# CANDIDATES_PROMPT -- see the editing rules in agent/prompts.py.
 # ---------------------------------------------------------------------------
-
-CANDIDATES_PROMPT = """For EACH slot in the puzzle, propose up to {n} DIFFERENT plausible
-answers, best ideas first, each tagged with your confidence (high, medium, or low).
-
-Your FIRST candidate for each slot is your committed answer: taken together, the
-first candidates must form a consistent solution, with crossing answers agreeing
-on every shared letter. Later candidates are fallbacks -- the answers you would
-try next if your first choice proved wrong.
-
-Rules for every candidate: UPPERCASE letters A-Z only, no spaces, hyphens, or
-punctuation, and exactly the stated length. A two-word answer like "guinea pig"
-is GUINEAPIG.
-"""
-
 
 def build_candidates_messages(puzzle: Puzzle, per_slot: int) -> List[Dict[str, str]]:
     """Build the candidates-first request covering every slot."""
@@ -360,13 +309,12 @@ async def solve_with_candidates(
     answer included: a crossing conflict condemns a pair rather than a word,
     so the committed answer stays a legitimate candidate for its own slot.
     """
-    llm = ChatOpenAI(model=model).with_structured_output(CandidateSet)
-    result = _parsed(await llm.ainvoke(build_candidates_messages(puzzle, per_slot)), "solve")
+    result = await ask_structured(
+        model, CandidateSet, build_candidates_messages(puzzle, per_slot), "solve"
+    )
     predictions: Dict[str, str] = {}
     alternates: Dict[str, List[Tuple[str, str]]] = {}
-    for slot in result.slots:
-        key = f"{'A' if slot.direction == 'across' else 'D'}{slot.number}"
-        cands = [(c.entry, c.confidence) for c in slot.candidates[:per_slot]]
+    for key, cands in slot_proposals(result, per_slot).items():
         if cands:
             predictions[key] = cands[0][0]
             alternates[key] = cands

@@ -69,10 +69,9 @@ class State:
     puzzle_id: str = ""
     model: str = ""
     answers: Dict[str, str] = field(default_factory=dict)
-    # Snapshot of the first attempt, kept so the report can show what the repair
-    # loop actually bought rather than only the final number.
-    initial_answers: Dict[str, str] = field(default_factory=dict)
-    # Predictions after the initial solve and after each repair round.
+    # Predictions after the initial solve and after each repair round. The
+    # first snapshot is the pre-repair attempt, graded separately so the report
+    # can show what the repair loop actually bought.
     answers_by_round: List[Dict[str, str]] = field(default_factory=list)
     violations: List[Dict[str, Any]] = field(default_factory=list)
     # Every answer that has ever failed validation, per slot. Candidates
@@ -130,7 +129,6 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
         answers, alternates = await solve_puzzle(puzzle, model=model), {}
     return {
         "answers": answers,
-        "initial_answers": dict(answers),
         "answers_by_round": [dict(answers)],
         "model": model,
         "alternates": {k: [list(c) for c in v] for k, v in alternates.items()},
@@ -327,7 +325,9 @@ async def score(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
             )
             for key, e in final["per_entry"].items()
         },
-        "initial_score": score_puzzle(puzzle, state.initial_answers),
+        "initial_score": score_puzzle(
+            puzzle, state.answers_by_round[0] if state.answers_by_round else {}
+        ),
         # One score per snapshot, so the report can attribute gain per round.
         "scores_by_round": [
             score_puzzle(puzzle, snap)["exact_match"] for snap in state.answers_by_round

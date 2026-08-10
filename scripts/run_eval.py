@@ -5,7 +5,7 @@
 
 Writes `eval_results/<timestamp>/results.json` (full per-entry detail),
 `failures.json` (classified wrong answers), and `report.md` (summary tables).
-Aggregation and rendering live in `agent.report`; this script only selects
+Aggregation and rendering live in `agent.evals.report`; this script only selects
 puzzles, drives the graph, and writes files.
 """
 
@@ -14,29 +14,21 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import sys
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
-from dotenv import load_dotenv
 from langchain_core.callbacks import get_usage_metadata_callback
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT / "src"))
+import common  # isort: skip -- puts src/ on sys.path and loads .env; must precede `agent` imports
 
-# .env is loaded by `langgraph dev` and by pytest, but nothing loads it for a
-# bare script run -- so do it here, before anything reads OPENAI_API_KEY.
-load_dotenv(REPO_ROOT / ".env")
-
-from agent.failures import classify_failures  # noqa: E402
-from agent.graph import graph  # noqa: E402
-from agent.lexicon import get_lexicon  # noqa: E402
-from agent.puzzle import list_puzzle_ids, load_puzzle  # noqa: E402
-from agent.reflect import reflect  # noqa: E402
-from agent.report import aggregate, annotate_row, render_report  # noqa: E402
-from agent.solve import DEFAULT_MODEL  # noqa: E402
-from agent.tracing import trace_config  # noqa: E402
+from agent.evals.failures import classify_failures
+from agent.evals.reflect import reflect
+from agent.evals.report import aggregate, annotate_row, render_report
+from agent.graph import graph
+from agent.lexicon import get_lexicon
+from agent.puzzle import list_puzzle_ids, load_puzzle
+from agent.solve import DEFAULT_MODEL
+from agent.tracing import trace_config
 
 
 def parse_args() -> argparse.Namespace:
@@ -59,7 +51,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="repair round cap (default: the graph's own cap of 2)",
     )
-    p.add_argument("--out", type=Path, default=REPO_ROOT / "eval_results")
+    p.add_argument("--out", type=Path, default=common.REPO_ROOT / "eval_results")
     p.add_argument(
         "--no-reflect", action="store_true", help="skip the post-sweep analyst LLM call"
     )
@@ -133,14 +125,7 @@ async def main() -> None:
         scores = await asyncio.gather(
             *(run_one(p, args.model, args.alternates, args.max_repair_rounds, sem) for p in puzzles)
         )
-    usage = {
-        model: {
-            "input_tokens": u.get("input_tokens", 0),
-            "output_tokens": u.get("output_tokens", 0),
-            "total_tokens": u.get("total_tokens", 0),
-        }
-        for model, u in (usage_cb.usage_metadata or {}).items()
-    }
+    usage = common.usage_totals(usage_cb)
 
     agg = aggregate(list(scores))
     errors = sum(1 for s in scores if s.get("error"))
@@ -160,9 +145,7 @@ async def main() -> None:
         except Exception as exc:  # noqa: BLE001 - analysis must not sink the run
             print(f"  reflection failed: {type(exc).__name__}: {exc}")
 
-    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    out: Path = args.out / stamp
-    out.mkdir(parents=True, exist_ok=True)
+    out = common.make_run_dir(args.out)
 
     (out / "results.json").write_text(
         json.dumps(

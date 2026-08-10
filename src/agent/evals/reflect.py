@@ -14,26 +14,9 @@ from typing import Any, Dict, List, Sequence
 
 from langchain_openai import ChatOpenAI
 
-from agent.failures import cross_tab, render_table, sample_failures
+from agent.evals.failures import cross_tab, render_table, sample_failures
+from agent.prompts import ANALYST_PROMPT
 from agent.solve import DEFAULT_MODEL
-
-SYSTEM_PROMPT = """You analyze evaluation results for a crossword-solving model.
-
-You are given a failure breakdown that was computed deterministically, a sample
-of individual failures, and accuracy by slice.
-
-Write a short Findings section in markdown, at most 250 words:
-- What is the dominant failure mechanism, and what does the evidence suggest is
-  causing it? Point at specific examples.
-- Anything notable in how failures vary by difficulty or theme.
-- One or two concrete, testable suggestions for improving the solver.
-
-Rules:
-- The counts given to you are authoritative. Never restate them incorrectly, and
-  never invent numbers that are not present.
-- If the evidence does not support a claim, say so rather than speculating.
-- Do not pad. No preamble, no restating the whole table.
-"""
 
 
 def build_analyst_prompt(
@@ -70,7 +53,7 @@ def build_analyst_prompt(
         ]
     )
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": ANALYST_PROMPT},
         {"role": "user", "content": user},
     ]
 

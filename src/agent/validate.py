@@ -12,7 +12,7 @@ which is what makes a corrective retry worth the extra call.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Set, Tuple
+from typing import Dict, Iterable, List, Mapping, Set, Tuple
 
 from agent.puzzle import Entry, Puzzle
 from agent.score import normalize
@@ -52,6 +52,27 @@ def cells_for(entry: Entry) -> List[Cell]:
     if entry.direction == "across":
         return [(entry.row, entry.col + i) for i in range(entry.length)]
     return [(entry.row + i, entry.col) for i in range(entry.length)]
+
+
+def entry_pattern(entry: Entry, letters: Mapping[Cell, str], unknown: str = ".") -> str:
+    """Render an entry's known crossing letters, one character per cell."""
+    return "".join(letters.get(cell, unknown) for cell in cells_for(entry))
+
+
+def conflicted_cells(entries: Iterable[Entry], answers: Mapping[str, str]) -> Set[Cell]:
+    """Return the cells where two placeable answers claim different letters.
+
+    `answers` maps entry keys to answers already known to fit their slots;
+    entries absent from the map contribute no claims.
+    """
+    claims: Dict[Cell, Set[str]] = {}
+    for entry in entries:
+        answer = answers.get(entry.key)
+        if answer is None:
+            continue
+        for cell, letter in zip(cells_for(entry), answer):
+            claims.setdefault(cell, set()).add(letter)
+    return {cell for cell, letters in claims.items() if len(letters) > 1}
 
 
 def working_letters(
@@ -113,15 +134,7 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
         placed[entry.key] = answer
 
     # Crossings, considered only among answers that could actually be placed.
-    claims: Dict[Cell, Set[str]] = {}
-    for entry in puzzle.entries:
-        answer = placed.get(entry.key)
-        if answer is None:
-            continue
-        for cell, letter in zip(cells_for(entry), answer):
-            claims.setdefault(cell, set()).add(letter)
-
-    conflicted = {cell for cell, letters in claims.items() if len(letters) > 1}
+    conflicted = conflicted_cells(puzzle.entries, placed)
 
     for entry in puzzle.entries:
         answer = placed.get(entry.key)

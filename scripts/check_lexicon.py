@@ -19,15 +19,13 @@ import collections
 import glob
 import json
 import statistics
-import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT / "src"))
+import common  # isort: skip -- puts src/ on sys.path; must precede `agent` imports
 
-from agent.lexicon import get_lexicon  # noqa: E402
-from agent.puzzle import list_puzzle_ids, load_puzzle  # noqa: E402
-from agent.validate import cells_for, validate, working_letters  # noqa: E402
+from agent.lexicon import get_lexicon
+from agent.puzzle import list_puzzle_ids, load_puzzle
+from agent.validate import entry_pattern, validate, working_letters
 
 
 def coverage_report() -> None:
@@ -56,7 +54,7 @@ def coverage_report() -> None:
 def repair_ceiling(results_path: str) -> None:
     """Replay a run's failing entries and measure candidate-list quality."""
     lex = get_lexicon()
-    data = json.load(open(results_path, encoding="utf-8"))
+    data = json.loads(Path(results_path).read_text(encoding="utf-8"))
     res = {p["puzzle_id"]: p for p in data["puzzles"]}
 
     sizes: list[int] = []
@@ -77,9 +75,7 @@ def repair_ceiling(results_path: str) -> None:
             if not info or info["correct"] or entry.key not in result.invalid_keys:
                 continue
             total += 1
-            pattern = "".join(
-                letters.get(cell, ".") for cell in cells_for(entry)
-            )
+            pattern = entry_pattern(entry, letters)
             cands = lex.candidates(entry.length, pattern)
             sizes.append(len(cands))
             if not cands:
@@ -107,7 +103,7 @@ def repair_ceiling(results_path: str) -> None:
 def main() -> None:
     """Run both reports."""
     parser = argparse.ArgumentParser(description=__doc__)
-    default_run = sorted(glob.glob(str(REPO_ROOT / "eval_results/*/results.json")))
+    default_run = sorted(glob.glob(str(common.REPO_ROOT / "eval_results/*/results.json")))
     parser.add_argument(
         "--results",
         default=default_run[-1] if default_run else None,

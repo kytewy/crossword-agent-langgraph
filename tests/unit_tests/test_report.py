@@ -1,6 +1,6 @@
 """Report rendering and row annotation over current and legacy result shapes."""
 
-from agent.report import aggregate, annotate_row, render_report
+from agent.evals.report import aggregate, annotate_row, render_report
 
 
 class StubLexicon:

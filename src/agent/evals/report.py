@@ -9,12 +9,12 @@ testable without a sweep.
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from typing import Any, Dict, List
 
-from agent.candidates import KEPT
-from agent.failures import cross_tab, render_table
+from agent.candidates import DELETED_LENGTH, DELETED_PATTERN, DELETED_TRIED, KEPT
+from agent.evals.failures import cross_tab, render_table
 
 
 def annotate_row(
@@ -62,15 +62,16 @@ def annotate_row(
     score["candidates_generated"] = sum(
         len(cands) for t in repair_log for cands in (t.get("pools") or {}).values()
     )
-    deleted: Dict[str, int] = {}
-    for t in repair_log:
-        for cands in (t.get("pools") or {}).values():
-            for c in cands:
-                if c["verdict"] != KEPT:
-                    deleted[c["verdict"]] = deleted.get(c["verdict"], 0) + 1
-    score["deleted_length"] = deleted.get("deleted_length", 0)
-    score["deleted_tried"] = deleted.get("deleted_tried", 0)
-    score["deleted_pattern"] = deleted.get("deleted_pattern", 0)
+    deleted = Counter(
+        c["verdict"]
+        for t in repair_log
+        for cands in (t.get("pools") or {}).values()
+        for c in cands
+        if c["verdict"] != KEPT
+    )
+    score["deleted_length"] = deleted[DELETED_LENGTH]
+    score["deleted_tried"] = deleted[DELETED_TRIED]
+    score["deleted_pattern"] = deleted[DELETED_PATTERN]
     score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in repair_log)
     arb = [t.get("arbitrated") or {} for t in repair_log]
     score["committed_arbitrated"] = sum(len(a) for a in arb)
@@ -79,6 +80,24 @@ def annotate_row(
     )
     score["arbitration_calls"] = result.get("arbitration_calls", 0)
     return score
+
+
+# Per-puzzle counters that aggregate by plain summation, absent-means-zero.
+# Keys with a legacy fallback (`pre_repair_correct` falls back to `correct`,
+# `propose_calls` to `repair_rounds`) stay written out in `summarize`.
+_SUMMED_KEYS = (
+    "repair_fixed",
+    "repair_broken",
+    "nonword_wrong",
+    "candidates_generated",
+    "deleted_length",
+    "deleted_tried",
+    "deleted_pattern",
+    "committed_mechanical",
+    "committed_arbitrated",
+    "outside_pool_answers",
+    "arbitration_calls",
+)
 
 
 def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -103,17 +122,7 @@ def aggregate(scores: List[Dict[str, Any]]) -> Dict[str, Any]:
             "propose_calls": sum(
                 r.get("propose_calls", r.get("repair_rounds", 0)) for r in rows
             ),
-            "repair_fixed": sum(r.get("repair_fixed", 0) for r in rows),
-            "repair_broken": sum(r.get("repair_broken", 0) for r in rows),
-            "nonword_wrong": sum(r.get("nonword_wrong", 0) for r in rows),
-            "candidates_generated": sum(r.get("candidates_generated", 0) for r in rows),
-            "deleted_length": sum(r.get("deleted_length", 0) for r in rows),
-            "deleted_tried": sum(r.get("deleted_tried", 0) for r in rows),
-            "deleted_pattern": sum(r.get("deleted_pattern", 0) for r in rows),
-            "committed_mechanical": sum(r.get("committed_mechanical", 0) for r in rows),
-            "committed_arbitrated": sum(r.get("committed_arbitrated", 0) for r in rows),
-            "outside_pool_answers": sum(r.get("outside_pool_answers", 0) for r in rows),
-            "arbitration_calls": sum(r.get("arbitration_calls", 0) for r in rows),
+            **{key: sum(r.get(key, 0) for r in rows) for key in _SUMMED_KEYS},
         }
 
     by: Dict[str, Dict[str, Any]] = {}

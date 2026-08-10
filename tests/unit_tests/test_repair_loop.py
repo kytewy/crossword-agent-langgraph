@@ -11,8 +11,8 @@ from agent.puzzle import parse_puzzle
 graph_module = importlib.import_module("agent.graph")
 solve_module = importlib.import_module("agent.solve")
 from agent.candidates import DELETED_LENGTH, Candidate, Pool  # noqa: E402
+from agent.prompts import PROPOSE_PROMPT  # noqa: E402
 from agent.solve import (  # noqa: E402
-    PROPOSE_PROMPT,
     Answer,
     Solution,
     arbitrate_cells,

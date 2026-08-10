@@ -13,7 +13,7 @@ import collections
 from typing import Any, Dict, Iterable, List, Mapping
 
 from agent.puzzle import Puzzle
-from agent.validate import cells_for
+from agent.validate import cells_for, conflicted_cells
 
 MISSING = "missing"
 WRONG_LENGTH = "wrong_length"
@@ -36,13 +36,12 @@ LABELS = {
 
 def classify_failures(puzzle: Puzzle, per_entry: Mapping[str, Any]) -> List[Dict[str, Any]]:
     """Return one classified record per wrong entry in a scored puzzle."""
-    claims: Dict[tuple, set] = {}
+    placeable: Dict[str, str] = {}
     for entry in puzzle.entries:
         predicted = (per_entry.get(entry.key) or {}).get("predicted", "")
         if len(predicted) == entry.length:
-            for cell, letter in zip(cells_for(entry), predicted):
-                claims.setdefault(cell, set()).add(letter)
-    conflicted = {cell for cell, letters in claims.items() if len(letters) > 1}
+            placeable[entry.key] = predicted
+    conflicted = conflicted_cells(puzzle.entries, placeable)
 
     rows: List[Dict[str, Any]] = []
     for entry in puzzle.entries:

@@ -2,7 +2,7 @@ import collections
 
 import pytest
 
-from agent.failures import (
+from agent.evals.failures import (
     CROSSING_CONFLICT,
     MISSING,
     UNDETECTABLE,

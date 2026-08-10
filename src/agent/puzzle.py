@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass, replace
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Tuple
 
@@ -31,6 +31,11 @@ _DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 def data_dir() -> Path:
     """Return the directory holding the raw puzzle JSON files."""
     return Path(os.environ.get("CROSSWORD_DATA_DIR", _DEFAULT_DATA_DIR))
+
+
+def slot_key(direction: str, number: int) -> str:
+    """Return the `A1`/`D2`-style key for a clue number and direction."""
+    return f"{'A' if direction == 'across' else 'D'}{number}"
 
 
 @dataclass(frozen=True)
@@ -48,7 +53,7 @@ class Entry:
     @property
     def key(self) -> str:
         """Return a JSON-safe identifier such as `A1` or `D2`."""
-        return f"{'A' if self.direction == 'across' else 'D'}{self.number}"
+        return slot_key(self.direction, self.number)
 
     @property
     def clue(self) -> str:
@@ -195,8 +200,14 @@ def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
     )
 
 
+@cache
 def load_puzzle(puzzle_id: str) -> Puzzle:
-    """Load and parse a single puzzle by id."""
+    """Load and parse a single puzzle by id.
+
+    Cached: `Puzzle` is frozen and every graph node re-loads by id, so parsing
+    happens once per process. Like `list_puzzle_ids`, this reads
+    `CROSSWORD_DATA_DIR` on first use only.
+    """
     path = data_dir() / f"{puzzle_id}.json"
     if not path.exists():
         raise FileNotFoundError(f"no puzzle {puzzle_id!r} in {data_dir()}")

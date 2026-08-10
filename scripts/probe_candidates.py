@@ -25,27 +25,22 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import sys
 from collections import defaultdict
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
-from dotenv import load_dotenv
 from langchain_core.callbacks import get_usage_metadata_callback
-from langchain_openai import ChatOpenAI
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT / "src"))
+import common  # isort: skip -- puts src/ on sys.path and loads .env; must precede `agent` imports
 
-load_dotenv(REPO_ROOT / ".env")
-
-from agent.puzzle import Puzzle, list_puzzle_ids, load_puzzle  # noqa: E402
-from agent.score import normalize  # noqa: E402
-from agent.solve import (  # noqa: E402
+from agent.puzzle import Puzzle, list_puzzle_ids, load_puzzle
+from agent.score import normalize
+from agent.solve import (
     DEFAULT_MODEL,
     CandidateSet,
+    ask_structured,
     build_candidates_messages,
+    slot_proposals,
 )
 
 
@@ -56,7 +51,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model", default=DEFAULT_MODEL, help=f"model id (default {DEFAULT_MODEL})")
     p.add_argument("--concurrency", type=int, default=5, help="parallel puzzles (default 5)")
     p.add_argument("--per-slot", type=int, default=5, help="candidates per slot (default 5)")
-    p.add_argument("--out", type=Path, default=REPO_ROOT / "eval_results")
+    p.add_argument("--out", type=Path, default=common.REPO_ROOT / "eval_results")
     return p.parse_args()
 
 
@@ -66,16 +61,13 @@ async def probe_one(
     """Fetch one puzzle's candidate lists; an error is recorded, never raised."""
     async with sem:
         try:
-            llm = ChatOpenAI(model=model).with_structured_output(CandidateSet)
-            result = await llm.ainvoke(build_candidates_messages(puzzle, per_slot))
-            if result is None:
-                raise ValueError("model returned no structured output for probe")
-            candidates: Dict[str, List[List[str]]] = {}
-            for slot in result.slots:
-                key = f"{'A' if slot.direction == 'across' else 'D'}{slot.number}"
-                candidates[key] = [
-                    [normalize(c.entry), c.confidence] for c in slot.candidates[:per_slot]
-                ]
+            result = await ask_structured(
+                model, CandidateSet, build_candidates_messages(puzzle, per_slot), "probe"
+            )
+            candidates: Dict[str, List[List[str]]] = {
+                key: [[normalize(answer), conf] for answer, conf in cands]
+                for key, cands in slot_proposals(result, per_slot).items()
+            }
             row = {
                 "puzzle_id": puzzle.id,
                 "difficulty": puzzle.difficulty,
@@ -199,19 +191,11 @@ async def main() -> None:
         rows = await asyncio.gather(
             *(probe_one(p, args.model, args.per_slot, sem) for p in puzzles)
         )
-    usage = {
-        m: {
-            "input_tokens": u.get("input_tokens", 0),
-            "output_tokens": u.get("output_tokens", 0),
-        }
-        for m, u in (usage_cb.usage_metadata or {}).items()
-    }
+    usage = common.usage_totals(usage_cb)
 
     summary = summarize(list(rows), args.per_slot)
 
-    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    out: Path = args.out / f"{stamp}_probe"
-    out.mkdir(parents=True, exist_ok=True)
+    out = common.make_run_dir(args.out, "_probe")
     (out / "probe.json").write_text(
         json.dumps(
             {"model": args.model, "usage": usage, "summary": summary, "puzzles": list(rows)},
