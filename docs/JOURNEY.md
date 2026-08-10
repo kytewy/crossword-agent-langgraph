@@ -172,6 +172,25 @@ wrong, and a *lone* fitting variant commits mechanically — the certainty
 rules amplified the noise instead of filtering it. Cheap candidates are worth
 what they cost; that is now a twice-measured law of this codebase.
 
+## Eval 8 · A specificity paragraph in the propose prompt — reverted, flat-negative
+
+Against the dominant failure mode (length-correct crossing conflicts born as
+generic near-synonyms), a paragraph was added to the propose prompt:
+"Specificity beats category ... prefer the candidate whose meaning matches the
+clue's exact words." Registered rule: keep only on real improvement (mean
+em ≥ 0.957, or conflicts −25% with the floor held) -- prompts that measure
+flat get reverted here.
+
+| | baseline | specificity (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.954 | 0.949 · 0.949 |
+| solved | 19 /40 | 18 · 18 /40 |
+| crossing conflicts | — | 19 · 18 |
+
+Two identical 0.949s, conflicts unmoved. Reverted. That makes the pattern a
+three-time law: Eval 2's extra context, Eval 5's cheap candidates, and now a
+well-aimed instruction — none of them moved the number. Mechanisms move it.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
