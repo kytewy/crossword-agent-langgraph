@@ -116,16 +116,17 @@ uv run xenon --max-absolute B src scripts   # radon backstop
 
 ```
 data/raw/            40 puzzle JSONs (15×15; 9 themes × 3 difficulties; gold answers)
-src/agent/           the solve path — never sees ground truth at run time
+src/agent/
   graph.py           the LangGraph state machine wiring it together
   prompts.py         every prompt any model reads, in one reviewable file
   llm.py             every LLM call: solve, propose, arbitrate; structured output
-  puzzle.py          parsing, coordinate recovery, masked-grid + prompt rendering
-  validate.py        charset/length/crossing checks; crossing-letter patterns
-  candidates.py      candidate pools: mechanical filter, ranking, certain commits
-  lexicon.py         234k-word dictionary; soft ranking signal + non-word counters
-  score.py           exact-match scoring vs gold answers (grade node + evals only)
   tracing.py         LangSmith slice tags (theme/difficulty/model)
+  domain/            deterministic crossword rules — pure logic, no LLM anywhere
+    puzzle.py        parsing, coordinate recovery, masked-grid + prompt rendering
+    validate.py      charset/length/crossing checks; crossing-letter patterns
+    candidates.py    candidate pools: mechanical filter, ranking, certain commits
+    lexicon.py       234k-word dictionary; soft ranking signal + non-word counters
+    score.py         exact-match scoring vs gold answers (grade node + evals only)
   evals/             post-hoc analysis — sees ground truth, never feeds the solver
     report.py        aggregation + report.md rendering
     failures.py      deterministic failure classification
@@ -145,10 +146,10 @@ Start with the mermaid diagram above, then [`graph.py`](src/agent/graph.py)'s
 module docstring — the node functions carry the same names as the Studio nodes,
 so the diagram, the code, and the traces all use one vocabulary. Read
 [`prompts.py`](src/agent/prompts.py) next (everything the model is told), then
-[`candidates.py`](src/agent/candidates.py) for the mechanical filter/commit
-rules that make repair legal inside an eval. Everything under
-[`evals/`](src/agent/evals/) runs after scoring and may see ground truth; the
-solver path above it never does.
+[`domain/candidates.py`](src/agent/domain/candidates.py) for the mechanical
+filter/commit rules that make repair legal inside an eval. [`domain/`](src/agent/domain/)
+is pure deterministic logic; [`evals/`](src/agent/evals/) runs after scoring
+and may see ground truth; the solver path never does.
 
 ## License
 

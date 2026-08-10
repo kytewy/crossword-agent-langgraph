@@ -1,7 +1,7 @@
 import pytest
 
 from agent import graph
-from agent.puzzle import list_puzzle_ids
+from agent.domain.puzzle import list_puzzle_ids
 
 pytestmark = pytest.mark.anyio
 

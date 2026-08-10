@@ -24,9 +24,9 @@ from pathlib import Path
 
 import common  # isort: skip -- puts src/ on sys.path; must precede `agent` imports
 
-from agent.lexicon import Lexicon, get_lexicon
-from agent.puzzle import Entry, list_puzzle_ids, load_puzzle
-from agent.validate import entry_pattern, validate, working_letters
+from agent.domain.lexicon import Lexicon, get_lexicon
+from agent.domain.puzzle import Entry, list_puzzle_ids, load_puzzle
+from agent.domain.validate import entry_pattern, validate, working_letters
 
 
 def _print_by_length(answers: list[str], missing: list[str]) -> None:

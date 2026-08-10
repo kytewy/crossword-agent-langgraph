@@ -14,8 +14,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Mapping, Set, Tuple
 
-from agent.puzzle import Entry, Puzzle
-from agent.score import normalize
+from agent.domain.puzzle import Entry, Puzzle
+from agent.domain.score import normalize
 
 Cell = Tuple[int, int]
 

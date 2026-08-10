@@ -26,10 +26,12 @@ spinner crashes; it also requires a clean working tree).
 
 ## Map
 
-- Solve path (top-level `src/agent/`): `puzzle` → `prompts`/`llm` → `graph` →
-  `validate` → `candidates` (+ `lexicon` ranking, `tracing` LangSmith tags).
-  `graph.py`'s node functions are named exactly as the Studio nodes
-  (solve, check_answers, propose_candidates, arbitrate_conflicts, grade).
+- Top level (`src/agent/`): `graph` (node functions named exactly as the
+  Studio nodes: solve, check_answers, propose_candidates, arbitrate_conflicts,
+  grade), `prompts` (every word any model reads), `llm` (the only module that
+  talks to a model), `tracing` (LangSmith tags).
+- `src/agent/domain/`: deterministic crossword rules, no LLM — `puzzle`,
+  `validate`, `candidates`, `lexicon`, `score`.
 - Post-hoc (`src/agent/evals/`): `report`, `failures`, `reflect`. Runs in the
   batch runner after scoring.
 - `scripts/`: `run_eval.py` (sweeps), `probe_candidates.py` (recall probe),

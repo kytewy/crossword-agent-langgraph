@@ -33,6 +33,8 @@ from langchain_core.callbacks import get_usage_metadata_callback
 
 import common  # isort: skip -- puts src/ on sys.path and loads .env; must precede `agent` imports
 
+from agent.domain.puzzle import Puzzle, list_puzzle_ids, load_puzzle
+from agent.domain.score import normalize
 from agent.llm import (
     DEFAULT_MODEL,
     CandidateSet,
@@ -40,8 +42,6 @@ from agent.llm import (
     build_candidates_messages,
     slot_proposals,
 )
-from agent.puzzle import Puzzle, list_puzzle_ids, load_puzzle
-from agent.score import normalize
 
 
 def parse_args() -> argparse.Namespace:

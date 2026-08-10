@@ -1,4 +1,4 @@
-from agent.candidates import (
+from agent.domain.candidates import (
     DELETED_LENGTH,
     DELETED_PATTERN,
     DELETED_TRIED,
@@ -8,8 +8,8 @@ from agent.candidates import (
     filter_pool,
     mechanical_commits,
 )
-from agent.lexicon import get_lexicon
-from agent.puzzle import parse_puzzle
+from agent.domain.lexicon import get_lexicon
+from agent.domain.puzzle import parse_puzzle
 
 # CAT across and COW down share cell (0,0).
 TINY = {

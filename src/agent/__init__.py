@@ -2,18 +2,17 @@
 
 Module map:
 
-- Solve path (never sees ground truth at run time):
-  `puzzle` loads and renders the corpus; `prompts` holds every word the model
-  reads; `llm` builds messages and makes the LLM calls; `validate` checks
-  answers against the grid's own rules; `candidates` filters and commits
-  repair pools mechanically; `lexicon` ranks real-word candidates; `graph`
-  wires it all into the LangGraph runtime; `tracing` tags LangSmith runs.
-- Post-hoc (`evals/`, sees ground truth, batch runner only):
-  `score`-derived reporting in `evals.report`, deterministic failure
-  classification in `evals.failures`, and the LLM analyst in `evals.reflect`.
-
-`score` itself grades against ground truth and is used only by the graph's
-final grading node and the eval harness.
+- Top level, the model-facing story: `graph` wires the state machine (its
+  node functions carry the Studio node names); `prompts` holds every word any
+  model reads; `llm` is the only module that talks to a model; `tracing`
+  tags LangSmith runs.
+- `domain/` -- deterministic crossword rules, no LLM anywhere: `puzzle`
+  (corpus load/parse/masked rendering), `validate` (grid-legality checks),
+  `candidates` (pool filter/commit rules), `lexicon` (dictionary ranking),
+  and `score` (ground-truth grading, used only by the grade node and evals).
+- `evals/` -- post-hoc analysis, sees ground truth, batch runner only:
+  `report` (aggregation + report.md), `failures` (deterministic
+  classification), `reflect` (the LLM analyst).
 """
 
 from agent.graph import graph

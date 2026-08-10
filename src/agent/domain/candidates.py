@@ -20,10 +20,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Mapping, Sequence, Set, Tuple
 
-from agent.lexicon import Lexicon
-from agent.puzzle import Entry, Puzzle
-from agent.score import normalize
-from agent.validate import Cell, cells_for
+from agent.domain.lexicon import Lexicon
+from agent.domain.puzzle import Entry, Puzzle
+from agent.domain.score import normalize
+from agent.domain.validate import Cell, cells_for
 
 CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2}
 

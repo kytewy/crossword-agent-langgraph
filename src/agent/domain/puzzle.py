@@ -25,7 +25,8 @@ Direction = Literal["across", "down"]
 BLOCK_CHAR = "."
 FILL_CHAR = "_"
 
-_DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
+# parents[3]: domain/ -> agent/ -> src/ -> repo root.
+_DEFAULT_DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "raw"
 
 
 def data_dir() -> Path:

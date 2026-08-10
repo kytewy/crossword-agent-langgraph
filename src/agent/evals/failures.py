@@ -12,8 +12,8 @@ from __future__ import annotations
 import collections
 from typing import Any, Dict, Iterable, List, Mapping
 
-from agent.puzzle import Puzzle
-from agent.validate import cells_for, conflicted_cells
+from agent.domain.puzzle import Puzzle
+from agent.domain.validate import cells_for, conflicted_cells
 
 MISSING = "missing"
 WRONG_LENGTH = "wrong_length"

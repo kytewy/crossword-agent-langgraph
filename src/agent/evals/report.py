@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from typing import Any, Dict, List
 
-from agent.candidates import DELETED_LENGTH, DELETED_PATTERN, DELETED_TRIED, KEPT
+from agent.domain.candidates import DELETED_LENGTH, DELETED_PATTERN, DELETED_TRIED, KEPT
 from agent.evals.failures import cross_tab, render_table
 
 

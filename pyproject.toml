@@ -27,8 +27,10 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools]
 packages = [
     "langgraph.templates.agent",
+    "langgraph.templates.agent.domain",
     "langgraph.templates.agent.evals",
     "agent",
+    "agent.domain",
     "agent.evals",
 ]
 [tool.setuptools.package-dir]

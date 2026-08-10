@@ -1,8 +1,8 @@
 import pytest
 
-from agent.lexicon import get_lexicon
-from agent.puzzle import parse_puzzle
-from agent.validate import validate, working_letters
+from agent.domain.lexicon import get_lexicon
+from agent.domain.puzzle import parse_puzzle
+from agent.domain.validate import validate, working_letters
 
 TINY = {
     "id": "tiny",

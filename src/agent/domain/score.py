@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, Mapping
 
-from agent.puzzle import Puzzle
+from agent.domain.puzzle import Puzzle
 
 _NON_ALPHA = re.compile(r"[^A-Z]")
 

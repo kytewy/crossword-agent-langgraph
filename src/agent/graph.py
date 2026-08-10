@@ -36,12 +36,12 @@ from langgraph.runtime import Runtime
 from typing_extensions import TypedDict
 
 from agent import llm
-from agent.candidates import Candidate, Pool, filter_pool, mechanical_commits
-from agent.lexicon import get_lexicon
-from agent.puzzle import load_puzzle
-from agent.score import score_puzzle
+from agent.domain.candidates import Candidate, Pool, filter_pool, mechanical_commits
+from agent.domain.lexicon import get_lexicon
+from agent.domain.puzzle import load_puzzle
+from agent.domain.score import score_puzzle
+from agent.domain.validate import validate, working_letters
 from agent.tracing import annotate_current_run
-from agent.validate import validate, working_letters
 
 MAX_REPAIR_ROUNDS = 2
 

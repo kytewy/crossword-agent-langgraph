@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List
 
-from agent.puzzle import Puzzle
+from agent.domain.puzzle import Puzzle
 
 # Corpus interlock_density spans 0.140-0.277 (mean 0.215). These thresholds cut
 # it into three readable buckets so it can be filtered on as a tag as well.

@@ -21,13 +21,13 @@ from langchain_core.callbacks import get_usage_metadata_callback
 
 import common  # isort: skip -- puts src/ on sys.path and loads .env; must precede `agent` imports
 
+from agent.domain.lexicon import get_lexicon
+from agent.domain.puzzle import list_puzzle_ids, load_puzzle
 from agent.evals.failures import classify_failures
 from agent.evals.reflect import reflect
 from agent.evals.report import aggregate, annotate_row, render_report
 from agent.graph import graph
-from agent.lexicon import get_lexicon
 from agent.llm import DEFAULT_MODEL
-from agent.puzzle import list_puzzle_ids, load_puzzle
 from agent.tracing import trace_config
 
 

@@ -4,7 +4,7 @@ The initial solve is one call for the whole puzzle -- masked grid and every
 clue at once, so the model can reason about crossings. Repair adds at most two
 call sites per round: `propose_candidates` batches up to 10 options per failing
 slot, and `arbitrate_cells` settles only the slots the mechanical filter in
-`agent.candidates` could not. Structured output keeps answer extraction out of
+`agent.domain.candidates` could not. Structured output keeps answer extraction out of
 regex territory throughout.
 """
 
@@ -16,15 +16,15 @@ from typing import Dict, List, Literal, Mapping, Sequence, Set, Tuple, TypeVar
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
-from agent.candidates import KEPT, Pool
+from agent.domain.candidates import KEPT, Pool
+from agent.domain.puzzle import Direction, Entry, Puzzle, render_prompt, slot_key
+from agent.domain.validate import Cell, Violation, cells_for, entry_pattern
 from agent.prompts import (
     ARBITRATE_PROMPT,
     CANDIDATES_PROMPT,
     PROPOSE_PROMPT,
     SYSTEM_PROMPT,
 )
-from agent.puzzle import Direction, Entry, Puzzle, render_prompt, slot_key
-from agent.validate import Cell, Violation, cells_for, entry_pattern
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
 # 0.867, solved 13-16/40 vs 5-6/40. Pre-repair accuracy had been frozen at

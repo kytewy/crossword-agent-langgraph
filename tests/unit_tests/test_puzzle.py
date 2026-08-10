@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from agent.puzzle import (
+from agent.domain.puzzle import (
     Puzzle,
     list_puzzle_ids,
     load_puzzle,

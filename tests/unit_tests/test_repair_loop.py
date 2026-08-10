@@ -4,13 +4,14 @@ import importlib
 
 import pytest
 
-from agent.puzzle import parse_puzzle
+from agent.domain.puzzle import parse_puzzle
 
 # `agent/__init__.py` re-exports the compiled graph as `agent.graph`, which
 # shadows the submodule of the same name -- import it explicitly to patch it.
 graph_module = importlib.import_module("agent.graph")
 llm_module = importlib.import_module("agent.llm")
-from agent.candidates import DELETED_LENGTH, Candidate, Pool  # noqa: E402
+from agent.domain.candidates import DELETED_LENGTH, Candidate, Pool  # noqa: E402
+from agent.domain.validate import validate, working_letters  # noqa: E402
 from agent.llm import (  # noqa: E402
     Answer,
     Solution,
@@ -19,7 +20,6 @@ from agent.llm import (  # noqa: E402
     build_propose_messages,
 )
 from agent.prompts import PROPOSE_PROMPT  # noqa: E402
-from agent.validate import validate, working_letters  # noqa: E402
 
 pytestmark = pytest.mark.anyio
 

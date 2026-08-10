@@ -1,7 +1,7 @@
 import pytest
 
-from agent.puzzle import list_puzzle_ids, load_puzzle, parse_puzzle
-from agent.score import normalize, score_puzzle
+from agent.domain.puzzle import list_puzzle_ids, load_puzzle, parse_puzzle
+from agent.domain.score import normalize, score_puzzle
 from agent.tracing import interlock_bucket, slice_metadata, slice_tags
 
 TINY = {
