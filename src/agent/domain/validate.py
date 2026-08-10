@@ -66,6 +66,11 @@ def entry_pattern(entry: Entry, letters: Mapping[Cell, str], unknown: str = ".")
 def conflicted_cells(entries: Iterable[Entry], answers: Mapping[str, str]) -> Set[Cell]:
     """Return the cells where two placeable answers claim different letters.
 
+    Voting, not pairwise comparison: every answer writes its letters into the
+    cells it covers, and a cell holding two different letters is a conflict.
+    E.g. A1 CAT puts C at (0,0), D1 BONE puts B there -> (0,0) is conflicted,
+    and downstream both words get flagged.
+
     `answers` maps entry keys to answers already known to fit their slots;
     entries absent from the map contribute no claims.
     """
