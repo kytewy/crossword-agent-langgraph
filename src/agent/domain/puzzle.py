@@ -177,14 +177,14 @@ def _matched_run(
     return row, col
 
 
-def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
+def parse_puzzle(record: Dict[str, Any]) -> Puzzle:
     """Build a `Puzzle` from one raw corpus record.
 
     Raises:
         ValueError: if a declared entry disagrees with the grid; see
             `_matched_run`.
     """
-    data = raw["data"]
+    data = record["data"]
     grid: List[List[str | None]] = data["grid"]
     across_runs, down_runs = _derive_runs(grid)
     derived = {"across": across_runs, "down": down_runs}
@@ -197,7 +197,7 @@ def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
         for declared in data.get(direction, []):
             number = declared["number"]
             row, col = _matched_run(
-                raw["id"], direction, number, declared["answer"], derived
+                record["id"], direction, number, declared["answer"], derived
             )
 
             slot = (direction, number)
@@ -219,11 +219,11 @@ def parse_puzzle(raw: Dict[str, Any]) -> Puzzle:
 
     entries = sorted(merged.values(), key=lambda e: (e.direction, e.number))
     return Puzzle(
-        id=raw["id"],
+        id=record["id"],
         theme=data.get("theme", "unknown"),
         difficulty=data.get("difficulty", "unknown"),
         size=data.get("size", len(grid)),
-        interlock_density=raw.get("interlock_density"),
+        interlock_density=record.get("interlock_density"),
         grid=tuple(tuple(row) for row in grid),
         entries=tuple(entries),
     )
