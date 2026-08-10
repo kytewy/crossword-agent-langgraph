@@ -19,7 +19,9 @@ Complexity thresholds for `src/agent` are enforced by
 cognitive <= 15 (SonarSource metric), lizard CCN <= 15 — so `uv run pytest`
 fails the moment new code breaches them. Detail when that happens:
 `uv run radon cc src -n C` and `uv run lizard -C 15 src`. Trend tracking:
-one-time `uv run wily build src`, then `uv run wily diff HEAD~10`.
+one-time `uv run wily build src`, then `uv run wily diff HEAD~10` (set
+`PYTHONIOENCODING=utf-8` first on Windows consoles or wily's progress
+spinner crashes; it also requires a clean working tree).
 
 ## Map
 
