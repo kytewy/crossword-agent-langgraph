@@ -129,12 +129,12 @@ async def check_answers(state: State, runtime: Runtime[Context]) -> Dict[str, An
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
 
-    # ruled_out remembers what earlier repair rounds already disproved. Copy it
-    # (state must not be mutated in place), then add this round's wrong-length
-    # answers -- the only kind safe to ban; Violation.banable explains why.
+    # ruled_out is the run's ban memory. Start from what earlier rounds already
+    # disproved (copied -- state must not be mutated in place), then add every
+    # answer this round proved wrong. Violation.provably_wrong says what counts.
     ruled_out = {k: list(v) for k, v in state.ruled_out.items()}
     for violation in result.invalid:
-        if not violation.banable:
+        if not violation.provably_wrong:
             continue
         slot = ruled_out.setdefault(violation.key, [])
         if violation.predicted not in slot:
@@ -170,6 +170,11 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     wordfreq's frequency tables from disk, and `langgraph dev` (correctly)
     rejects blocking I/O on the event loop.
     """
+    # The lexicon never vetoes a candidate -- it supplies the two rank signals
+    # (is it a real word? how common?) that order the survivors. It is fetched
+    # here, once for the whole batch, because the first get_lexicon() call is a
+    # slow disk load (the reason this runs in a thread) and passing it down
+    # keeps build_pool free of I/O.
     lexicon = get_lexicon()
     pools = {}
     for violation in violations:

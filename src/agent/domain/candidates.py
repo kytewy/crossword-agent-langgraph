@@ -92,9 +92,18 @@ def _verdict(
 ) -> Tuple[str, str]:
     """Return one candidate's `(status, reason)` under the certain rules.
 
-    Ruled-out before length: banned answers are wrong-length by construction
-    (only provably-wrong answers are banned), and "already invalidated"
-    is the more specific verdict for the trace.
+    Checked in order -- already ruled out, wrong length, contradicts a pinned
+    letter -- and the first hit wins. Ruled-out goes before length because
+    banned answers are wrong-length by construction, and "already invalidated"
+    is the more useful thing to read in the trace.
+
+    Deliberately not shared with validate(): validate judges the committed
+    board, comparing every answer against every other and producing the
+    prompt-facing reason text. This judges one hypothetical candidate against
+    established facts only -- the ban list and the letters pinned by validated
+    crossers -- and produces the log's verdict strings. They already share
+    cells_for and normalize; merging further would couple frozen prompt text
+    to the log schema.
     """
     if answer in ruled_out_set:
         return DELETED_TRIED, "already invalidated in an earlier round"
@@ -115,11 +124,16 @@ def build_pool(
 ) -> Pool:
     """Turn one slot's raw proposals into a filtered, ranked Pool.
 
-    Hard deletions -- wrong length, previously invalidated, contradicting a
-    letter asserted by a validated crosser -- are certain rules, so they are
-    applied by code. Everything else is kept and ranked: confidence first, then
-    in-lexicon before out, then word frequency. Deleted candidates stay in the
-    pool with reasons, for the trace and for arbitration context.
+    `proposals` come straight from the model's structured propose output: each
+    is `(answer, confidence)`, where confidence is the model's own high/medium/
+    low judgment of how well the answer fits the clue semantically.
+
+    The machine then does its half: hard deletions -- wrong length, previously
+    invalidated, contradicting a letter pinned by a validated crosser -- are
+    certain rules, applied by code. Survivors are ranked by the model's
+    confidence first; the lexicon only breaks ties (real words before
+    non-words, then more common before rarer). Deleted candidates stay in the
+    pool with their reasons, for the trace and for arbitration context.
     """
     ruled_out_set: Set[str] = {normalize(a) for a in ruled_out}
     seen: Set[str] = set()
@@ -131,8 +145,8 @@ def build_pool(
         if cell in letters
     }
 
-    for raw, confidence in proposals:
-        answer = normalize(raw)
+    for raw_answer, confidence in proposals:
+        answer = normalize(raw_answer)
         if not answer or answer in seen:
             continue
         seen.add(answer)

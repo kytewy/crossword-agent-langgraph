@@ -35,10 +35,12 @@ class Violation:
     expected_length: int
 
     @property
-    def banable(self) -> bool:
-        """Kind 2 only: wrong in itself, so safe to exclude forever.
+    def provably_wrong(self) -> bool:
+        """True when the answer can never fit its slot, whatever the crossers do.
 
-        Kind 1 has nothing to ban; kind 3 condemns a pair, not either word.
+        Only wrong length (kind 2) qualifies, and it is the only kind that gets
+        banned: a missing answer (kind 1) has nothing to ban, and a crossing
+        conflict (kind 3) condemns a pair, not either word.
         """
         return bool(self.predicted) and len(self.predicted) != self.expected_length
 
@@ -173,7 +175,7 @@ def validate(puzzle: Puzzle, predictions: Mapping[str, str]) -> ValidationResult
 
     Three kinds of violation, checked in order, one finding per entry:
     1. no answer    -- slot missing, or the answer normalized to "" (A-Z only)
-    2. wrong length -- normalized length != slot length; the only banable kind
+    2. wrong length -- normalized length != slot length; provably wrong, banned
     3. crossing     -- disagrees with a crosser at a shared cell (both flagged)
     """
     result = ValidationResult()
