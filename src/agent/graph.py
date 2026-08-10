@@ -228,21 +228,25 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     """
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
-    ## what is known_letters? Can we have a better name?
-    letters = known_letters(puzzle, state.answers, result)
+    # Cells locked by validated answers; failing slots must fit around them.
+    known = known_letters(puzzle, state.answers, result)
 
-    ## are candiates for both answers that screw up the cell?
+    # Both sides of a crossing conflict get proposals -- the grid cannot tell
+    # which is wrong, and the innocent answer is not banned, so it can win.
     proposals = await llm.propose_candidates(
-        puzzle, result.invalid, letters, state.ruled_out, model=_model_for(runtime, state)
+        puzzle, result.invalid, known, state.ruled_out, model=_model_for(runtime, state)
     )
-    # what is a filter pool
+    # One Pool per failing slot: each proposal gets a verdict, survivors are
+    # ranked -- rules in domain/candidates.py.
     with span("filter_pools", {"failing": [v.key for v in result.invalid]}) as rt:
         pools = await asyncio.to_thread(
-            _build_pools, puzzle, result.invalid, proposals, state.ruled_out, letters
+            _build_pools, puzzle, result.invalid, proposals, state.ruled_out, known
         )
         if rt:
             rt.end(outputs={"viable": _viable_answers(pools)})
 
+    # commits: slots the machine settled with certainty, merged in now.
+    # contested: still ambiguous -> routed to arbitrate_conflicts.
     commits, contested = _certain_commits(puzzle, pools)
     answers = {**state.answers, **commits}
 
@@ -294,11 +298,12 @@ async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[s
     """Ask the model to settle the slots the machine could not."""
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
-    letters = known_letters(puzzle, state.answers, result)
+    # Cells locked by validated answers; the arbitration prompt shows them.
+    known = known_letters(puzzle, state.answers, result)
 
     pools = _pools_from_log(state)
     decided = await llm.arbitrate_cells(
-        puzzle, state.contested, pools, letters, model=_model_for(runtime, state)
+        puzzle, state.contested, pools, known, model=_model_for(runtime, state)
     )
     answers = {**state.answers, **decided}
     repair_log = _log_arbitration(state.repair_log, decided, pools)
