@@ -19,12 +19,7 @@ from pydantic import BaseModel, Field
 from agent.domain.candidates import KEPT, Pool
 from agent.domain.puzzle import Direction, Entry, Puzzle, render_prompt, slot_key
 from agent.domain.validate import Cell, Violation, cells_for, entry_pattern
-from agent.prompts import (
-    ARBITRATE_PROMPT,
-    CANDIDATES_PROMPT,
-    PROPOSE_PROMPT,
-    SYSTEM_PROMPT,
-)
+from agent.prompts import ARBITRATE_PROMPT, PROPOSE_PROMPT, SYSTEM_PROMPT
 
 # gpt-5.4 beat gpt-5.4-mini on the two-run protocol: mean exact-match 0.939 vs
 # 0.867, solved 13-16/40 vs 5-6/40. Pre-repair accuracy had been frozen at
@@ -98,7 +93,7 @@ async def solve_puzzle(puzzle: Puzzle, model: str = DEFAULT_MODEL) -> Dict[str, 
 # ---------------------------------------------------------------------------
 
 # Must agree with the "up to 10" wording in PROPOSE_PROMPT (agent/prompts.py),
-# whose text is frozen against the probe's measurements.
+# whose text is frozen against its measurements.
 MAX_PROPOSALS_PER_SLOT = 10
 
 def _entry_pattern(entry: Entry, letters: Mapping[Cell, str]) -> str:
@@ -303,47 +298,3 @@ async def arbitrate_cells(
     revised = _to_predictions(solution)
     asked = set(contested)
     return {k: v for k, v in revised.items() if k in asked}
-
-
-# ---------------------------------------------------------------------------
-# Candidates-first solve: the initial call lists ranked fallbacks per slot,
-# which later seed the repair pools so round-1 propose calls become rare.
-# Gated on the recall probe in scripts/probe_candidates.py, which shares
-# CANDIDATES_PROMPT -- see the editing rules in agent/prompts.py.
-# ---------------------------------------------------------------------------
-
-def build_candidates_messages(puzzle: Puzzle, per_slot: int) -> List[Dict[str, str]]:
-    """Build the candidates-first request covering every slot."""
-    return [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {
-            "role": "user",
-            "content": (
-                f"{render_prompt(puzzle)}\n\n"
-                f"{CANDIDATES_PROMPT.format(n=per_slot)}\n"
-                f"Cover all {len(puzzle.across)} across and {len(puzzle.down)} down clues."
-            ),
-        },
-    ]
-
-
-async def solve_with_candidates(
-    puzzle: Puzzle, per_slot: int, model: str = DEFAULT_MODEL
-) -> Tuple[Dict[str, str], Dict[str, List[Tuple[str, str]]]]:
-    """Solve while listing ranked fallbacks; returns `(predictions, alternates)`.
-
-    Predictions are each slot's first candidate -- the committed answer.
-    Alternates keep the full ranked `(answer, confidence)` list, committed
-    answer included: a crossing conflict condemns a pair rather than a word,
-    so the committed answer stays a legitimate candidate for its own slot.
-    """
-    result = await ask_structured(
-        model, CandidateSet, build_candidates_messages(puzzle, per_slot), "solve"
-    )
-    predictions: Dict[str, str] = {}
-    alternates: Dict[str, List[Tuple[str, str]]] = {}
-    for key, cands in slot_proposals(result, per_slot).items():
-        if cands:
-            predictions[key] = cands[0][0]
-            alternates[key] = cands
-    return predictions, alternates

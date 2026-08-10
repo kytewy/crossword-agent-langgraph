@@ -39,9 +39,9 @@ conditional routes decided at runtime. Node names are identical here, in
 
 | node | what it does | LLM call |
 |---|---|---|
-| `solve` | one call for the whole masked puzzle — every clue at once so the model can reason about crossings; with `--alternates N` it instead lists N ranked candidates per slot | yes |
+| `solve` | one call for the whole masked puzzle — every clue at once so the model can reason about crossings | yes |
 | `check_answers` | validates against the grid's own rules only (charset, length, crossing agreement); bans answers that are provably wrong in themselves | no |
-| `propose_candidates` | builds a candidate pool per failing slot (seeded by alternates when enabled), asks the model only for slots whose seeds all failed, mechanically deletes provable wrongs, commits certain cases (single survivor, unique agreeing pair) | sometimes |
+| `propose_candidates` | asks the model for up to 10 candidates per failing slot, mechanically deletes provable wrongs, commits certain cases (single survivor, unique agreeing pair) | yes |
 | `arbitrate_conflicts` | asks the model to settle only the slots the machine could not | yes |
 | `grade` | scores against ground truth, with per-round gain attribution | no |
 
@@ -50,17 +50,16 @@ Node by node:
 - **`solve`** — the entry point takes only a `puzzle_id` string; the node loads the corpus
   record and renders the masked grid (`_` for fill, `.` for block — a test asserts no answer
   letters leak). One structured-output call answers every clue at once, so the model can use
-  crossings to check itself. With `--alternates N` the same call instead lists N ranked
-  candidates per slot: the first is the committed answer, the rest later seed repair pools.
+  crossings to check itself.
 - **`check_answers`** — the hub every path returns to. It checks only what the grid itself can
   prove: A–Z charset, exact length, and crossing agreement. Answers that are wrong *in
   themselves* (wrong length) go into `ruled_out`, a per-slot ban list that the pool filter
   applies mechanically forever after. Routing (the dashed edges): violations with repair rounds
   remaining → `propose_candidates`; clean, or the round cap hit (2 by default,
   `--max-repair-rounds`) → `grade`.
-- **`propose_candidates`** — the machine-heavy node. Each failing slot gets a candidate pool,
-  seeded from solve-time alternates when they exist; the propose LLM call goes out only for
-  slots whose seeds all failed the filter. The filter deletes with recorded reasons — already
+- **`propose_candidates`** — the machine-heavy node. One batched LLM call proposes up to 10
+  candidates per failing slot, with the violation reason, known crossing letters, and
+  already-ruled-out answers spelled out per slot. The filter deletes with recorded reasons — already
   invalidated, wrong length, contradicts a letter pinned by a validated crosser — and *ranks*
   the survivors (confidence, then in-lexicon, then word frequency; the lexicon never vetoes).
   Two cases commit with no further call: a single surviving candidate, and a pair of crossing
@@ -82,10 +81,10 @@ model-facing story (`graph` orchestration, `prompts` — every word any model re
 crossword rules with no LLM anywhere; `evals/` is post-hoc analysis that may see ground
 truth and never feeds the solver.
 
-The candidate-pool **repair** above is always on. The candidates-**first solve**
-(`--alternates N`) is implemented but **off by default**: it was gated by the recall
-measurements in [`scripts/probe_candidates.py`](scripts/probe_candidates.py), which shares
-its prompt verbatim and re-validates it after any edit.
+A candidates-**first solve** variant (ranked fallbacks per slot seeding the repair pools)
+was also built, measured once, and removed: it cut propose calls to 8 but collapsed solving
+to 9/40 — blind solve-time seeds crowded out the repair loop's context-rich proposals. The
+full autopsy is in [docs/JOURNEY.md](docs/JOURNEY.md).
 
 ## Results
 
@@ -103,9 +102,9 @@ the strong model's quality at small-model prices; on the strong model it is a wi
 nudge. The default is gpt-5.4 + candidate pools; `--model gpt-5.4-mini` runs the budget
 configuration.
 
-The full experiment history — including three ideas that measured flat and were reverted, and an
-architecture killed by a coverage measurement before any API spend — is in
-**[docs/JOURNEY.md](docs/JOURNEY.md)**.
+The full experiment history — including three ideas that measured flat and were reverted, an
+architecture killed by a coverage measurement before any API spend, and a candidates-first
+solve removed by one decisive sweep — is in **[docs/JOURNEY.md](docs/JOURNEY.md)**.
 
 ## Quickstart
 
@@ -126,9 +125,7 @@ uv run python scripts/run_eval.py               # full 40-puzzle sweep
 Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables + an LLM-written
 findings section), `results.json` (per-entry detail, candidate-pool traces), and `failures.json`
 (classified wrong answers). Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`,
-`--concurrency`, `--no-reflect`, `--alternates N` (candidates-first solve seeding the repair
-pools), `--max-repair-rounds`. `--alternates` is off by default — the Results table above is
-the default configuration.
+`--concurrency`, `--no-reflect`, `--max-repair-rounds`.
 
 Three representative runs are committed as the story's evidence — baseline
 ([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
@@ -167,7 +164,7 @@ Every one of these was decided by a measurement, not an argument — the full st
 | Bans and exclusions are mechanical, never instructional | asking the model to comply is unreliable | "don't repeat rejected answers" was ignored 28–37×/sweep; a deleted candidate cannot be chosen |
 | Only provably-wrong answers get banned | a crossing conflict condemns the *pair*, not either word | a test caught the alternative permanently banning the correct side of every conflict |
 | The lexicon ranks candidates, never vetoes them | 17.6% of true answers are not in the dictionary | a choose-from-list architecture was killed for $0 by `check_lexicon.py` (82.4% coverage) |
-| Prompt text is frozen against its measurements | prompts earned their numbers as written | the anti-truncation paragraph is worth +0.09 and is pinned by a test; `CANDIDATES_PROMPT` is shared verbatim with the probe |
+| Prompt text is frozen against its measurements | prompts earned their numbers as written | the anti-truncation paragraph is worth +0.09 and is pinned by a test |
 | Two-run noise protocol, per-model bands | single runs lie | identical configs differ by up to 0.022 (mini) / ~0.006 (gpt-5.4); three plausible ideas were rejected by the band |
 | Complexity is gated by the test suite | the bar survives without discipline | every function ≤ lizard CCN 8, enforced by `tests/unit_tests/test_complexity.py` |
 
@@ -211,11 +208,10 @@ src/agent/
     reflect.py         post-sweep LLM analyst
 scripts/
   run_eval.py          the sweep runner (the only script an eval needs)
-  probe_candidates.py  recall probe that gated --alternates; standalone, not used by run_eval
   check_lexicon.py     lexicon coverage gate (the tool that killed a rebuild)
   common.py            shared script scaffolding (paths, .env, usage, run dirs)
 tests/
-  unit_tests/          170 offline tests, no API key — incl. the complexity gate
+  unit_tests/          167 offline tests, no API key — incl. the complexity gate
   integration_tests/   live graph run, uploads a LangSmith experiment; run deliberately
 eval_results/          committed: three evidence runs quoted in Results; new runs untracked
 docs/

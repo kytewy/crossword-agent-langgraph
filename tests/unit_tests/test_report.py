@@ -124,16 +124,13 @@ def test_propose_calls_prefers_the_real_counter_with_round_fallback():
     assert seeded["propose_calls"] == 0
 
 
-def test_render_report_shows_real_propose_calls_and_alternates_mode():
+def test_render_report_shows_real_propose_calls():
     row = _row(
         repair_rounds=2, propose_calls=0, arbitration_calls=1, candidates_generated=5
     )
-    report = render_report(
-        aggregate([row]), "some-model", errors=0, failures=[], alternates=5
-    )
+    report = render_report(aggregate([row]), "some-model", errors=0, failures=[])
 
     assert "0 propose + 1 arbitrate" in report
-    assert "solve alternates: 5 candidates per slot" in report
 
 
 def test_render_report_shows_candidate_pools_when_recorded():

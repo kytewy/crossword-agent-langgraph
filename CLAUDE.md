@@ -7,7 +7,7 @@ past ideas were kept/reverted: docs/JOURNEY.md.
 ## Commands
 
 ```bash
-uv run pytest                                # 170 offline tests incl. the complexity gate, no API key
+uv run pytest                                # 167 offline tests incl. the complexity gate, no API key
 uv run ruff check .                          # lint (pydocstyle + isort enabled)
 uv run xenon --max-absolute B src scripts    # radon backstop; the real gate lives in pytest
 uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY
@@ -34,9 +34,9 @@ spinner crashes; it also requires a clean working tree).
   `validate`, `candidates`, `lexicon`, `score`.
 - Post-hoc (`src/agent/evals/`): `report`, `failures`, `reflect`. Runs in the
   batch runner after scoring.
-- `scripts/`: `run_eval.py` (sweeps), `probe_candidates.py` (recall probe),
-  `check_lexicon.py` (coverage), `common.py` (shared scaffolding; import it
-  before any `agent.*` import in a script).
+- `scripts/`: `run_eval.py` (sweeps), `check_lexicon.py` (coverage),
+  `common.py` (shared scaffolding; import it before any `agent.*` import in
+  a script).
 
 ## Reading a LangSmith trace
 
@@ -44,7 +44,7 @@ spinner crashes; it also requires a clean working tree).
   the accumulated graph state (thin at `solve`, fullest at `grade`). `solve`
   resets all run-scoped state, so re-runs on a thread stay self-contained.
 - The actual prompt lives in the LLM child spans, named after their call:
-  `solve` / `propose` / `arbitrate` (and `probe` from the probe script).
+  `solve` / `propose` / `arbitrate`.
 - `filter_pools` / `refilter_pools` / `mechanical_commits` spans under
   `propose_candidates` are the machine's half of repair; `needs_repair` and
   `needs_arbitration` are the conditional-edge routers.
@@ -58,10 +58,9 @@ spinner crashes; it also requires a clean working tree).
   `Entry.answer`) may feed a solver decision; validation uses only the grid's
   own rules. Tests enforce the masked grid and clean-validation invariants.
 - **Prompt text is frozen against measurements.** All prompts live in
-  `agent/prompts.py`. `CANDIDATES_PROMPT` is shared verbatim with
-  `scripts/probe_candidates.py` — after any edit, re-run the probe or its
-  recall numbers no longer justify the architecture. The anti-truncation
-  wording in `PROPOSE_PROMPT` is pinned by a test; it measurably earns +0.03.
+  `agent/prompts.py` and earned their numbers as written — re-measure with the
+  two-run protocol after any edit. The anti-truncation wording in
+  `PROPOSE_PROMPT` is pinned by a test; it measurably earns +0.03.
 - **Two-run noise protocol.** Identical configs differ by up to ~0.02
   exact-match run-to-run. No change is believed on one sweep: run twice,
   judge the mean against a ±0.02 band.

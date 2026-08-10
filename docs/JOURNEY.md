@@ -1,4 +1,4 @@
-# The Journey: Four Evals from 0.77 to 0.95
+# The Journey: Five Evals from 0.77 to 0.95
 
 An agent that solves crossword puzzles — and the evaluation harness that made every decision
 for it. Final numbers: **0.944–0.959 exact-match, up to 19 of 40 puzzles solved perfectly** on the
@@ -101,6 +101,34 @@ have banned the *correct* side of every crossing conflict forever. A conflict co
 not either word.
 
 ---
+
+## Eval 5 · Candidates-first solve — built, measured once, removed
+
+The idea: have the initial solve list up to 5 ranked candidates per slot, and seed the repair
+pools from those fallbacks so most propose calls become free. A recall probe gated it before any
+agent code was written — top-1 accuracy held, and for wrong slots the gold answer appeared among
+the alternates often enough to clear the registered 40% threshold. Stage 1 passed; the feature
+was wired in behind `--alternates` and measured end-to-end:
+
+| | baseline (10 sweeps) | `--alternates 5` (1 sweep) |
+|---|---:|---:|
+| pre-repair exact-match | 0.905 | 0.905 |
+| post-repair exact-match | 0.954–0.965 | **0.939** |
+| solved | 16–22 /40 | **9 /40** |
+| propose calls | 52–101 | 8 |
+
+One sweep sufficed — solved fell below half the baseline minimum and exact-match landed ~3× the
+gpt-5.4 noise band under it, while the identical pre-repair line acquitted the solve call
+entirely. The mechanism: seeding worked exactly as designed on cost (8 propose calls), and that
+was the problem. Repair-time propose calls see the violation reason and the letters pinned by
+validated crossers; solve-time fallbacks are generated blind. The cheap candidates crowded out
+the informed ones, fixes stopped coordinating across the board, and puzzle-finishing collapsed.
+
+The lesson worth the tuition: **a per-slot recall gate cannot certify a board-level property.**
+The probe measured that the right answers were *reachable*; it could not measure whether blind
+seeds would substitute for context-rich proposals inside the loop. Feature, prompt, flag, and
+probe all removed — this note and the run (`eval_results/20260810T165222Z`, untracked) are what
+remain.
 
 ## What I'd do next
 

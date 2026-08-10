@@ -13,9 +13,6 @@ contradicting a validated crosser -- and commits what is certain (a single
 survivor, or the unique pair that agrees at a shared cell). Only genuinely
 contested slots cost a second call. Exclusion of invalidated answers is
 mechanical because asking the model to avoid repeats was measured to fail.
-With `solve_alternates` set, the initial solve lists ranked fallbacks per slot
-and those seed the pools, so the propose call goes out only for slots the
-seeds missed.
 
 Validation never sees ground truth, so the loop is legal inside the eval.
 Every pool, filter verdict, and commit decision is recorded in `repair_log` and
@@ -51,9 +48,6 @@ class Context(TypedDict, total=False):
 
     model: str
     max_repair_rounds: int
-    # Candidates-first solve: ask the initial call for up to N ranked answers
-    # per slot and seed repair pools from them. 0 keeps the single-answer solve.
-    solve_alternates: int
 
 
 @dataclass
@@ -71,11 +65,6 @@ class State:
     # Every answer that has ever failed validation, per slot. Candidates
     # matching these are deleted mechanically -- never merely discouraged.
     ruled_out: Dict[str, List[str]] = field(default_factory=dict)
-    # Ranked fallbacks from a candidates-first solve, per slot, as
-    # [answer, confidence] pairs. They seed repair pools, so a propose call
-    # happens only for slots whose seeds all failed the filter.
-    alternates: Dict[str, List[List[str]]] = field(default_factory=dict)
-    solve_alternates: int = 0
     contested: List[str] = field(default_factory=list)
     # Per-round record of pools, filter verdicts, commits, and arbitrations.
     repair_log: List[Dict[str, Any]] = field(default_factory=list)
@@ -99,11 +88,6 @@ def _max_rounds(runtime: Runtime[Context]) -> int:
     return (runtime.context or {}).get("max_repair_rounds", MAX_REPAIR_ROUNDS)
 
 
-def _alternates_for(runtime: Runtime[Context], state: State) -> int:
-    """Resolve candidates-per-slot for the solve; 0 means one answer per slot."""
-    return state.solve_alternates or (runtime.context or {}).get("solve_alternates", 0)
-
-
 async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Run the solver over the puzzle named in state."""
     if not state.puzzle_id:
@@ -116,16 +100,11 @@ async def solve(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     # (Studio, the raw API), which cannot know the slices until the puzzle loads.
     annotate_current_run(puzzle, model)
 
-    per_slot = _alternates_for(runtime, state)
-    if per_slot:
-        answers, alternates = await llm.solve_with_candidates(puzzle, per_slot, model=model)
-    else:
-        answers, alternates = await llm.solve_puzzle(puzzle, model=model), {}
+    answers = await llm.solve_puzzle(puzzle, model=model)
     return {
         "answers": answers,
         "answers_by_round": [dict(answers)],
         "model": model,
-        "alternates": {k: [list(c) for c in v] for k, v in alternates.items()},
         # A Studio thread reuses state across invocations; solve is the entry
         # point, so it clears the previous run's leftovers -- a stale ruled_out
         # would mechanically delete legitimate candidates in this run.
@@ -203,7 +182,7 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     return pools
 
 
-def _round_log(state, pools, commits, contested, needing) -> Dict[str, Any]:
+def _round_log(state, pools, commits, contested) -> Dict[str, Any]:
     """Record one repair round: pools, filter verdicts, commits, contested slots.
 
     `committed` holds the machine's commits as a plain `{slot: answer}` map;
@@ -214,53 +193,12 @@ def _round_log(state, pools, commits, contested, needing) -> Dict[str, Any]:
         "pools": {k: [c.to_log() for c in p.candidates] for k, p in pools.items()},
         "committed": dict(commits),
         "contested": list(contested),
-        # Which slots needed a model call after seeding, for the trace.
-        "proposed": sorted(v.key for v in needing),
     }
 
 
 def _viable_answers(pools: Dict[str, Pool]) -> Dict[str, List[str]]:
     """Map each pool to its surviving answers, for trace spans."""
     return {k: [c.answer for c in p.viable] for k, p in pools.items()}
-
-
-async def _repropose(puzzle, needing, letters, state: State, model: str) -> Dict[str, Pool]:
-    """Ask the model about slots whose seeds all failed, and re-filter them.
-
-    Seeds stay in the merged proposal list: a crossing conflict condemns a pair
-    rather than a word, so an original answer remains legitimate for its slot.
-    """
-    proposals = await llm.propose_candidates(
-        puzzle, needing, letters, state.ruled_out, model=model
-    )
-    merged = {
-        v.key: [*state.alternates.get(v.key, []), *proposals.get(v.key, [])]
-        for v in needing
-    }
-    with span("refilter_pools", {"slots": sorted(merged)}) as rt:
-        pools = await asyncio.to_thread(
-            _build_pools, puzzle, needing, merged, state.ruled_out, letters
-        )
-        if rt:
-            rt.end(outputs={"viable": _viable_answers(pools)})
-    return pools
-
-
-async def _filtered_pools(puzzle, result, state: State, letters):
-    """Build the seeded pools inside a trace span; return `(pools, needing)`."""
-    with span("filter_pools", {"failing": [v.key for v in result.invalid]}) as rt:
-        pools = await asyncio.to_thread(
-            _build_pools, puzzle, result.invalid, state.alternates, state.ruled_out, letters
-        )
-        needing = [v for v in result.invalid if v.key in pools and not pools[v.key].viable]
-        if rt:
-            rt.end(
-                outputs={
-                    "viable": _viable_answers(pools),
-                    "needs_propose": [v.key for v in needing],
-                }
-            )
-    return pools, needing
 
 
 def _certain_commits(puzzle, pools: Dict[str, Pool]):
@@ -275,19 +213,23 @@ def _certain_commits(puzzle, pools: Dict[str, Pool]):
 async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
     """Expand candidates for failing slots, filter, and commit what is certain.
 
-    Solve-time alternates seed the pools first; the propose call goes out only
-    for slots whose seeds all failed the filter. With alternates off the seeded
-    pools are empty, so every failing slot is proposed for -- the original flow.
+    The model proposes wide for every failing slot; the mechanical filter
+    deletes what is provably wrong and commits the certain cases; only the
+    rest go on to arbitration.
     """
     puzzle = load_puzzle(state.puzzle_id)
     result = validate(puzzle, state.answers)
     letters = working_letters(puzzle, state.answers, result)
 
-    pools, needing = await _filtered_pools(puzzle, result, state, letters)
-    if needing:
-        pools.update(
-            await _repropose(puzzle, needing, letters, state, _model_for(runtime, state))
+    proposals = await llm.propose_candidates(
+        puzzle, result.invalid, letters, state.ruled_out, model=_model_for(runtime, state)
+    )
+    with span("filter_pools", {"failing": [v.key for v in result.invalid]}) as rt:
+        pools = await asyncio.to_thread(
+            _build_pools, puzzle, result.invalid, proposals, state.ruled_out, letters
         )
+        if rt:
+            rt.end(outputs={"viable": _viable_answers(pools)})
 
     commits, contested = _certain_commits(puzzle, pools)
     answers = {**state.answers, **commits}
@@ -295,10 +237,10 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     return {
         "answers": answers,
         "contested": contested,
-        "repair_log": [*state.repair_log, _round_log(state, pools, commits, contested, needing)],
+        "repair_log": [*state.repair_log, _round_log(state, pools, commits, contested)],
         # Pools travel via repair_log; arbitrate rebuilds them from there.
         "repair_rounds": state.repair_rounds + 1,
-        "propose_calls": state.propose_calls + (1 if needing else 0),
+        "propose_calls": state.propose_calls + 1,
         "answers_by_round": [*state.answers_by_round, dict(answers)],
     }
 

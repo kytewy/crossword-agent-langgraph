@@ -296,7 +296,6 @@ def render_report(
     failures: List[Dict[str, Any]],
     findings: str = "",
     usage: Dict[str, Dict[str, int]] | None = None,
-    alternates: int = 0,
 ) -> str:
     """Render the markdown summary."""
     o = agg["overall"]
@@ -305,7 +304,6 @@ def render_report(
         "# Crossword eval",
         "",
         f"- model: `{model}`",
-        *([f"- solve alternates: {alternates} candidates per slot"] if alternates else []),
         f"- run: {datetime.now(UTC).isoformat(timespec='seconds')}",
         _call_summary_line(o),
         *[

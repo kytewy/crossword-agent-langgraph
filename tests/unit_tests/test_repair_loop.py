@@ -41,21 +41,15 @@ def stub(monkeypatch):
     """Script solve/propose/arbitrate; record how often each was called."""
     calls = {
         "solve": 0,
-        "solve_candidates": 0,
         "propose": 0,
         "arbitrate": 0,
         "propose_prompts": [],
     }
-    scripted = {"propose": [], "arbitrate": [], "solve_candidates": ({}, {})}
+    scripted = {"propose": [], "arbitrate": []}
 
     async def fake_solve(puzzle, model="stub"):
         calls["solve"] += 1
         return dict(scripted["solve"])
-
-    async def fake_solve_candidates(puzzle, per_slot, model="stub"):
-        calls["solve_candidates"] += 1
-        answers, alternates = scripted["solve_candidates"]
-        return dict(answers), {k: list(v) for k, v in alternates.items()}
 
     async def fake_propose(puzzle, invalid, letters, tried, model="stub"):
         calls["propose"] += 1
@@ -74,7 +68,6 @@ def stub(monkeypatch):
     monkeypatch.setattr(graph_module, "load_puzzle", lambda _id: parse_puzzle(TINY))
     # The graph calls through the module (`llm.solve_puzzle`), so patch there.
     monkeypatch.setattr(llm_module, "solve_puzzle", fake_solve)
-    monkeypatch.setattr(llm_module, "solve_with_candidates", fake_solve_candidates)
     monkeypatch.setattr(llm_module, "propose_candidates", fake_propose)
     monkeypatch.setattr(llm_module, "arbitrate_cells", fake_arbitrate)
     return calls, scripted
@@ -260,57 +253,6 @@ async def test_entry_results_are_human_readable(stub):
 
     assert res["entry_results"]["D1"] == "COW ✓"
     assert res["entry_results"]["A1"] == "CUB ✗ expected CAT"
-
-
-# --- candidates-first solve: alternates seed the pools ----------------------
-
-
-async def test_alternates_cover_failing_slot_without_a_propose_call(stub):
-    """A viable seed -> the pool is built free and committed mechanically."""
-    calls, scripted = stub
-    scripted["solve_candidates"] = (
-        {"A1": "CATS", "D1": "COW"},
-        {"A1": [("CATS", "high"), ("CAT", "medium")], "D1": [("COW", "high")]},
-    )
-
-    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny", "solve_alternates": 2})
-
-    assert calls["solve_candidates"] == 1 and calls["solve"] == 0
-    assert calls["propose"] == 0
-    assert res["propose_calls"] == 0
-    assert res["repair_log"][0]["proposed"] == []
-    assert res["repair_log"][0]["committed"]["A1"] == "CAT"
-    assert res["score"]["solved"] is True
-
-
-async def test_exhausted_seeds_fall_back_to_a_propose_call(stub):
-    """Every seed fails the filter -> the model is asked about that slot."""
-    calls, scripted = stub
-    scripted["solve_candidates"] = (
-        {"A1": "CATS", "D1": "COW"},
-        # The only seed is the failed answer itself, banned by validate.
-        {"A1": [("CATS", "high")], "D1": [("COW", "high")]},
-    )
-    scripted["propose"] = [{"A1": [("CAT", "high")]}]
-
-    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny", "solve_alternates": 2})
-
-    assert calls["propose"] == 1
-    assert res["propose_calls"] == 1
-    assert res["repair_log"][0]["proposed"] == ["A1"]
-    assert res["score"]["solved"] is True
-
-
-async def test_alternates_off_keeps_the_single_answer_solve(stub):
-    """Without the knob the candidates-first path must never run."""
-    calls, scripted = stub
-    scripted["solve"] = {"A1": "CAT", "D1": "COW"}
-
-    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
-
-    assert calls["solve"] == 1 and calls["solve_candidates"] == 0
-    assert res["alternates"] == {}
-    assert res["score"]["solved"] is True
 
 
 # --- prompt shape -----------------------------------------------------------

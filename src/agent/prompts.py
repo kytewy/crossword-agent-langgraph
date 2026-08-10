@@ -6,9 +6,9 @@ into chat requests live next to their call sites (`agent.llm`,
 one-file diff that can be reviewed, and measured, on its own.
 
 Editing rules:
-- `CANDIDATES_PROMPT` is shared verbatim with scripts/probe_candidates.py,
-  whose recall measurements gate the candidates-first architecture. They only
-  transfer if this text stays identical -- re-run the probe after any edit.
+- Prompt text earned its numbers as written (the anti-truncation paragraph in
+  `PROPOSE_PROMPT` alone is worth +0.09 and is pinned by a test). Re-measure
+  with the two-run protocol after any edit.
 - `ANALYST_PROMPT` is post-hoc only: it describes ground-truth data and must
   never be combined with the solver prompts in one call.
 """
@@ -55,19 +55,6 @@ yet, so choose the two answers jointly to agree at the shared cell.
 
 Prefer a listed candidate; if none of them can be right, give a better answer
 of exactly the stated length. Never repeat a ruled-out answer.
-"""
-
-CANDIDATES_PROMPT = """For EACH slot in the puzzle, propose up to {n} DIFFERENT plausible
-answers, best ideas first, each tagged with your confidence (high, medium, or low).
-
-Your FIRST candidate for each slot is your committed answer: taken together, the
-first candidates must form a consistent solution, with crossing answers agreeing
-on every shared letter. Later candidates are fallbacks -- the answers you would
-try next if your first choice proved wrong.
-
-Rules for every candidate: UPPERCASE letters A-Z only, no spaces, hyphens, or
-punctuation, and exactly the stated length. A two-word answer like "guinea pig"
-is GUINEAPIG.
 """
 
 ANALYST_PROMPT = """You analyze evaluation results for a crossword-solving model.

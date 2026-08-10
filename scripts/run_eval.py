@@ -40,12 +40,6 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--model", default=DEFAULT_MODEL, help=f"model id (default {DEFAULT_MODEL})")
     p.add_argument("--concurrency", type=int, default=5, help="parallel puzzles (default 5)")
     p.add_argument(
-        "--alternates",
-        type=int,
-        default=0,
-        help="candidates per slot in the initial solve; they seed repair pools (default 0 = off)",
-    )
-    p.add_argument(
         "--max-repair-rounds",
         type=int,
         default=None,
@@ -71,13 +65,13 @@ def select_puzzles(args: argparse.Namespace) -> List[Any]:
 
 
 async def run_one(
-    puzzle: Any, model: str, alternates: int, rounds: int | None, sem: asyncio.Semaphore
+    puzzle: Any, model: str, rounds: int | None, sem: asyncio.Semaphore
 ) -> Dict[str, Any]:
     """Run the graph for one puzzle, converting failures into a recorded error."""
     async with sem:
         try:
             result = await graph.ainvoke(
-                {"puzzle_id": puzzle.id, "model": model, "solve_alternates": alternates},
+                {"puzzle_id": puzzle.id, "model": model},
                 config=trace_config(puzzle, model),
                 context={"max_repair_rounds": rounds} if rounds is not None else None,
             )
@@ -150,7 +144,6 @@ def _write_outputs(
         json.dumps(
             {
                 "model": args.model,
-                "alternates": args.alternates,
                 "max_repair_rounds": args.max_repair_rounds,
                 "usage": usage,
                 "aggregate": agg,
@@ -161,9 +154,7 @@ def _write_outputs(
         encoding="utf-8",
     )
     (out / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
-    report = render_report(
-        agg, args.model, errors, failures, findings, usage, alternates=args.alternates
-    )
+    report = render_report(agg, args.model, errors, failures, findings, usage)
     (out / "report.md").write_text(report, encoding="utf-8")
     return report
 
@@ -183,7 +174,7 @@ async def main() -> None:
     # the reader's multiplication to do.
     with get_usage_metadata_callback() as usage_cb:
         scores = await asyncio.gather(
-            *(run_one(p, args.model, args.alternates, args.max_repair_rounds, sem) for p in puzzles)
+            *(run_one(p, args.model, args.max_repair_rounds, sem) for p in puzzles)
         )
     usage = common.usage_totals(usage_cb)
 
