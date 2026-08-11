@@ -5,14 +5,6 @@ governed every design decision in its history. One model call solves the whole p
 masked grid; a validator checks the grid's own rules (never the answer key); failing entries go
 back for bounded repair; only the scorer sees ground truth.
 
-![Crossword agent architecture](docs/graph.png)
-
-At most 5 LLM calls per puzzle: one whole-board solve, then a bounded repair loop — the model
-proposes, code deletes the provably wrong and commits the certain, and only contested slots
-reach arbitration, optionally on a reasoning model (`--arbitrate-model`). Validation uses the
-grid's own rules only, so no ground truth ever flows back into solving. Full walkthrough:
-**[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
-
 ## Results
 
 40 puzzles / 781 entries, two full sweeps per configuration (run-to-run noise on identical
@@ -158,3 +150,8 @@ Each item is motivated by a measurement, not a hunch:
 - **Cost tiering.** o3 arbitration spends ~8.6k reasoning tokens per contested slot and buys
   +0.013 exact-match here, partly offset by repair converging earlier. Whether that trade holds
   depends on the deployment's price for a wrong entry.
+- **Richer failure modes in the evaluation.** The taxonomy stops at four grid-level classes
+  plus truth-tracking. The residual errors need finer cuts — split *undetectable* into clue
+  ambiguity (PEN vs KEY both fit) versus knowledge gaps (DRAGONFLICK), make spelling-variant
+  losses their own class, track per-theme confusion pairs — so the next experiments target a
+  named failure, not a bucket.
