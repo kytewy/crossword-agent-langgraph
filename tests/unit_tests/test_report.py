@@ -140,8 +140,8 @@ def test_never_generated_list_carries_lexicon_tags():
          "truth_seen": "lost_at_pick", "expected_in_lexicon": True},
     ]
     text = render_never_generated(rows)
-    assert "A1: expected COW, got CXX [lexicon]" in text
-    assert "A2: expected POD, got PEA [not in lexicon]" in text
+    assert "`p1 A1`: expected COW, got CXX [lexicon]" in text
+    assert "`p1 A2`: expected POD, got PEA [not in lexicon]" in text
     assert "A3" not in text  # lost-at-pick rows belong to the other list
 
 

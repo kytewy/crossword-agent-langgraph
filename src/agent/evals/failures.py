@@ -79,8 +79,10 @@ def render_missed_picks(rows: Iterable[Dict[str, Any]], limit: int = 12) -> str:
         return ""
     lines = ["in hand but lost, slot by slot:"]
     for r in picks[:limit]:
+        # Backticks keep `easy__animals__000` verbatim -- bare double
+        # underscores get eaten as bold markers by markdown formatters.
         lines.append(
-            f"- {r['puzzle']} {r['key']}: expected {r['expected']}, "
+            f"- `{r['puzzle']} {r['key']}`: expected {r['expected']}, "
             f"kept {r['predicted'] or '(blank)'}"
         )
     if len(picks) > limit:
@@ -107,7 +109,7 @@ def render_never_generated(rows: Iterable[Dict[str, Any]], limit: int = 12) -> s
     lines = ["never generated, slot by slot:"]
     for r in missed[:limit]:
         lines.append(
-            f"- {r['puzzle']} {r['key']}: expected {r['expected']}, "
+            f"- `{r['puzzle']} {r['key']}`: expected {r['expected']}, "
             f"got {r['predicted'] or '(blank)'}{_lexicon_tag(r)}"
         )
     if len(missed) > limit:
