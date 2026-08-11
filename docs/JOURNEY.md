@@ -1,16 +1,8 @@
 # The Journey: Eighteen Evals from 0.77 to 0.98
 
-An agentic system to solve crossword puzzles — and the evaluation harness.
-
-**98% success rate on entries; 73% of puzzles solved perfectly**
-
-- 40 puzzles (15×15, 9 themes × 3 difficulties) with 781 entries
-- Input is the crossword, hints and lengths
-- Compare to ground truth at the end as an eval
-
-### Check here for an example of an error analysis
-
-[Example eval report (o3 arbitration, 0.980)](../eval_results/20260811T171814Z/report.md)
+The experiment ledger behind the [README](../README.md)'s headline numbers. For a worked
+example of the error analysis every sweep produces, see the
+[o3-arbitration report (0.980)](../eval_results/20260811T171814Z/report.md).
 
 ```mermaid
 flowchart LR

@@ -39,7 +39,6 @@ spinner crashes; it also requires a clean working tree).
 - `scripts/`: `run_eval.py` (sweeps), `check_lexicon.py` (coverage),
   `missed_picks.py` (retroactive truth tracking), `common.py` (shared
   scaffolding; import it before any `agent.*` import in a script).
-- Plain-language architecture + evolution one-pager: docs/OVERVIEW.md.
 
 ## Reading a LangSmith trace
 

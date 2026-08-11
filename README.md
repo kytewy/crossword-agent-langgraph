@@ -1,36 +1,17 @@
 # Crossword-Solving Agent
 
-A LangGraph agent that solves 15×15 crossword puzzles, paired with the evaluation harness that
-governed every design decision in its history. One model call solves the whole puzzle from a
-masked grid; a validator checks the grid's own rules (never the answer key); failing entries go
-back for bounded repair; only the scorer sees ground truth.
+An agentic LangGraph system that solves crossword puzzles — one whole-board solve call, then a
+validate → repair loop that only ever uses the grid's own rules — plus the evaluation harness
+that decided every design choice along the way.
 
-## Results
+**98% success rate on entries; 73% of puzzles solved perfectly** — over 40 puzzles (15×15,
+9 themes × 3 difficulties, 781 entries), with ground truth touched only at grading.
 
-40 puzzles / 781 entries, two full sweeps per configuration (run-to-run noise on identical
-config was measured first, so single runs are never trusted). Exact-match, with fully-solved
-counts:
+## The graph
 
-| configuration                           |                    exact-match |   solved |
-| --------------------------------------- | -----------------------------: | -------: |
-| gpt-5.4-mini + candidate pools (budget) |                          0.916 |  8–12/40 |
-| gpt-5.4, default configuration          | 0.965 · 0.971 (mean **0.968**) | 21–23/40 |
-| gpt-5.4 + `--arbitrate-model o3`        | 0.983 · 0.980 (mean **0.981**) | 28–29/40 |
+![Crossword agent architecture](docs/graph.png)
 
-Two findings carry the story. **Structure substitutes for capability**: on the small model the
-candidate-pool architecture repairs +0.14 with a fixed:broken ratio of 116:5, recovering most
-of the strong model's quality at small-model prices. And **capability bought precisely beats
-capability bought broadly**: three experiments located the binding constraint at the
-arbitration pick — truth placed in the prompt was ignored, truth placed in the pool lost the
-pick, extra candidates only added decoys — so a reasoning model was paid for at that one call
-site (~38 small calls per sweep), producing the largest single gain in the project's history.
-The default stays gpt-5.4 everywhere; `--arbitrate-model o3` buys the top line.
-
-The full experiment history — eighteen numbered experiments, eight of them measured and
-reverted, an architecture killed by a coverage measurement before any API spend, and a
-candidates-first solve removed by one decisive sweep — is in
-**[docs/JOURNEY.md](docs/JOURNEY.md)**. A plain-language tour of the architecture and its
-evolution is in **[docs/OVERVIEW.md](docs/OVERVIEW.md)**.
+The per-node table and how-to-read guide live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Quickstart
 
@@ -82,24 +63,19 @@ uv run xenon --max-absolute B src scripts   # radon backstop
 
 ## Key design decisions
 
-Every one of these was decided by a measurement, not an argument — the full stories are in
-[docs/JOURNEY.md](docs/JOURNEY.md):
+Every one of these was decided by a measurement, not an argument — the full ledger with every
+number is in [docs/JOURNEY.md](docs/JOURNEY.md):
 
-| decision                                                                                                                 | why                                                         | evidence                                                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| One whole-puzzle solve call, not per-clue                                                                                | crossings need global reasoning                             | pre-repair froze at ~0.775 across six prompt/structure configs; only the model swap moved it (+0.072)                               |
-| Validation uses the grid's own rules, never the answer key                                                               | makes the repair loop legal inside an eval                  | leak guards are tests: masked grid asserted letter-free; ground truth validates clean on all 40                                     |
-| Repair splits roles: model proposes wide, machine filters exactly and commits what is certain, model arbitrates the rest | generation is the model's strength; rules are the machine's | +0.049 on the small model (2.4× its noise band), fixed:broken 116:5                                                                 |
-| Bans and exclusions are mechanical, never instructional                                                                  | asking the model to comply is unreliable                    | "don't repeat rejected answers" was ignored 28–37×/sweep; a deleted candidate cannot be chosen                                      |
-| Only provably-wrong answers get banned                                                                                   | a crossing conflict condemns the _pair_, not either word    | a test caught the alternative permanently banning the correct side of every conflict                                                |
-| The lexicon ranks candidates, never vetoes them                                                                          | 17.6% of true answers are not in the dictionary             | a choose-from-list architecture was killed for $0 by `check_lexicon.py` (82.4% coverage)                                            |
-| Prompt text is frozen against its measurements                                                                           | prompts earned their numbers as written                     | the anti-truncation paragraph is worth +0.09 and is pinned by a test                                                                |
-| Dictionary words are _offered_ as material, never enforced                                                               | the model uses material but ignores advice                  | pattern-fitting offers kept (record-low breakage and off-pool rates); force-seeding them into pools measured worse and was reverted |
-| Worked examples over instructions                                                                                        | showing a failure beats describing it                       | five instruction-family prompt changes measured flat; two worked examples halved _in hand, lost at the pick_                        |
-| A reasoning model at arbitration only                                                                                    | truth-tracking located the constraint at the pick           | 0.968 → 0.981 mean exact-match, solved 21–23 → 28–29, for ~38 small o3 calls per sweep                                              |
-
-Two more rules live in the test suite itself (the noise protocol and the complexity gate) —
-see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- **One whole-puzzle solve call, not per-clue** — crossings need global reasoning; pre-repair
+  froze at ~0.775 across six prompt/structure configs.
+- **Validation uses only the grid's own rules, never the answer key** — what makes the repair
+  loop legal inside an eval; the leak guards are tests.
+- **Repair splits roles** — the model proposes wide, the machine filters exactly and commits
+  what is certain, the model arbitrates the rest (+0.049 on the small model; fixed:broken 116:5).
+- **Bans are mechanical, never instructional** — "don't repeat rejected answers" was ignored
+  28–37× per sweep; a deleted candidate cannot be chosen.
+- **A reasoning model at arbitration only** — truth-tracking located the constraint at the pick
+  (0.968 → 0.981 exact match; solved puzzles 21–23 → 28–29).
 
 ## Evaluation methodology
 
@@ -127,11 +103,10 @@ see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Docs
 
-| page                                         | what it holds                                                                                 |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [docs/OVERVIEW.md](docs/OVERVIEW.md)         | the plain-language one-pager: how it works, how it got here                                   |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the deep dive: node-by-node walkthrough, package layers, project layout, how to read the code |
-| [docs/JOURNEY.md](docs/JOURNEY.md)           | the experiment ledger: 18 measured evals, kept or reverted, with every number                 |
+| page                                         | what it holds                                                                 |
+| -------------------------------------------- | ----------------------------------------------------------------------------- |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the deep dive: node table, project layout, how to read the code               |
+| [docs/JOURNEY.md](docs/JOURNEY.md)           | the experiment ledger: 18 measured evals, kept or reverted, with every number |
 
 ## Next steps
 
@@ -151,7 +126,7 @@ Each item is motivated by a measurement, not a hunch:
   +0.013 exact-match here, partly offset by repair converging earlier. Whether that trade holds
   depends on the deployment's price for a wrong entry.
 - **Richer failure modes in the evaluation.** The taxonomy stops at four grid-level classes
-  plus truth-tracking. The residual errors need finer cuts — split *undetectable* into clue
+  plus truth-tracking. The residual errors need finer cuts — split _undetectable_ into clue
   ambiguity (PEN vs KEY both fit) versus knowledge gaps (DRAGONFLICK), make spelling-variant
   losses their own class, track per-theme confusion pairs — so the next experiments target a
   named failure, not a bucket.
