@@ -241,6 +241,29 @@ never-generated slots, 14/41 had no pinned letters to offer from and 27/41
 got an offer the truth wasn't in — the tuning knobs (offer count, the
 pinned-letter gate) and the coverage ceiling, in that order.
 
+## Eval 11 · Relaxed offers (cap 6 → 10, fetch 12 → 24) — kept, and it moved the bottleneck
+
+Rank analysis of Eval 10's traces predicted the raise would catch truths at
+ranks 7-11 of the pattern-fitted list (RESPIRATION at 7, GEOSPHERE at 11).
+
+| | cap 6 (Eval 10) | cap 10 (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.956 · 0.964 (mean 0.960) | 0.958 · 0.960 (mean **0.959**) |
+| solved | 18 · 18 /40 | 18 · 18 /40 |
+| fixed : broken | 44:6 · 51:3 | 46:8 · 45:7 |
+| arbitration off-pool | 34% · 36% | 30% · 39% |
+| tokens in | 202k · 214k | 194k · 185k |
+
+Kept: the rule holds (mean ≥ 0.957), cost went *down*, nothing degraded. But
+the predicted conversions did not materialize — never-generated stayed flat,
+because the rescued truths moved from "absent from the offer" to **"offered
+and ignored"** (2 → 4: RESPIRATION, REBOUND, HIPPOPOTAMUS, EPIDEMIOLOGY all
+sat in the prompt and were never proposed). The offer construction is no
+longer the constraint; the advisory nature of offers is. The next mechanism
+is pool seeding — offered words entering the pools as machine-provenance
+candidates (barred from lone-survivor auto-commit, per the cheap-candidates
+law) so an offered truth cannot be skipped.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is

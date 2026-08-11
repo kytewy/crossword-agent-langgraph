@@ -225,14 +225,16 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     return pools
 
 
-MAX_SUGGESTIONS_PER_SLOT = 6
+# Eval 11 relaxed the cap from 6 (fetch 12): rank analysis of the kept Eval 10
+# sweeps showed truths sitting at ranks 7-11 of the pattern-fitted list.
+MAX_SUGGESTIONS_PER_SLOT = 10
 
 
 def _pattern_words(lexicon, entry, pattern: str, ruled_out) -> List[str]:
     """Frequency-ranked lexicon words fitting the pattern, minus banned answers."""
     banned = {normalize(b) for b in ruled_out}
     words = [
-        w for w in lexicon.candidates(entry.length, pattern, limit=12) if w not in banned
+        w for w in lexicon.candidates(entry.length, pattern, limit=24) if w not in banned
     ]
     return words[:MAX_SUGGESTIONS_PER_SLOT]
 
