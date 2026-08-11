@@ -4,14 +4,13 @@ _The [README](../README.md) is the front door; this page is the full walkthrough
 version: [OVERVIEW.md](OVERVIEW.md). Experiment ledger with every measurement:
 [JOURNEY.md](JOURNEY.md)._
 
-## The compiled graph
+## The graph
 
-The graph as LangGraph renders it — solid arrows are fixed edges, dashed arrows are conditional
-routes decided at runtime. Node names are identical here, in
-[`graph.py`](../src/agent/graph.py), and in Studio traces. (The image is generated from the
-code: `graph.get_graph().draw_mermaid_png()` — regenerate it after any wiring change.)
-
-![The compiled crossword-eval graph](graph.png)
+The architecture diagram (`docs/graph.png`, shown on the README) uses three colors: yellow for
+LLM calls, blue for deterministic code, orange for the reasoning-model arbitration. Node names
+are identical in the diagram, in [`graph.py`](../src/agent/graph.py), and in Studio traces.
+(A machine-rendered version of the compiled graph is always available via
+`graph.get_graph().draw_mermaid_png()`.)
 
 | node                  | what it does                                                                                                                                               | LLM call |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
