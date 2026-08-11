@@ -19,28 +19,29 @@ flowchart LR
 ## The ledger at a glance
 
 Every experiment, two sweeps each (unless noted), judged against a pre-registered line.
-The eight in **bold** get full write-ups below; the rest are covered by the two interludes.
+Every row links to its write-up: the eight in **bold** get full stories below; the rest
+land in the interlude that covers them.
 
 | # | experiment | verdict | mean EM | the lesson in one line |
 |---|---|---|---:|---|
-| **1** | **failure classification + anti-truncation** | kept | 0.865 | 96.7% of errors broke a checkable rule; one sentence was worth +0.09 |
-| 2 | extra context & instructions (3 ideas) | reverted | 0.798–0.854 | more context ≠ more constraint |
-| **3** | **model swap (mini → gpt-5.4)** | kept | 0.939 | a frozen pre-repair number diagnosed a capability ceiling |
-| **4** | **candidate pools (2×2)** | kept | 0.952 | structure substitutes for capability; fixed:broken 116:5 |
-| **5** | **candidates-first solve** | removed | 0.939 | per-slot recall cannot certify a board-level property |
-| 6 | best-ranked pair commits | kept | 0.955 | the machine commits what arbitration would have chosen anyway |
-| 7 | mechanical inflections | reverted | 0.952 | cheap candidates are worth what they cost |
-| 8 | specificity instruction | reverted | 0.949 | a well-aimed instruction measured flat, twice |
-| 9 | theme in every prompt (alone) | reverted | 0.952 | context the model can infer is noise |
-| 10 | lexicon pattern offers | kept | 0.960 | real words as material: record-low breakage and off-pool rates |
-| 11 | relaxed offers (cap 10) | kept | 0.959 | cost down — and it exposed "offered and ignored" |
-| **12** | **seed offers into pools** | reverted | 0.955 | THYME sat in the pool; BASIL got picked — the pick is the bottleneck |
-| 13 | reopen wrong pins | reverted | 0.953 | 23 reopens, 0 fixes: the pick does not change its mind |
-| 14 | near-miss warning (arbitrate) | kept | 0.957 | at the line; the real win was the no-leakage rule |
-| 15 | worked examples + theme (arbitrate) | kept | 0.959 | demonstrations moved the pick; instructions never did |
-| **16** | **prompt unification** | kept | 0.968 | theme compounds with examples — best pair, tightest spread |
-| **17** | **volume demand (8–10 candidates)** | reverted | 0.954 | a fuller tail of same-quality guesses is pure decoy load |
-| **18** | **o3 at arbitration only** | kept | **0.981** | buy capability exactly where the measurement points |
+| **1** | **[failure classification + anti-truncation](#eval-1--measure-before-fixing--the-first-big-jump-077--087)** | kept | 0.865 | 96.7% of errors broke a checkable rule; one sentence was worth +0.09 |
+| 2 | [extra context & instructions (3 ideas)](#interlude--the-instruction-family-and-the-exception-evals-2-8-9-14-15) | reverted | 0.798–0.854 | more context ≠ more constraint |
+| **3** | **[model swap (mini → gpt-5.4)](#eval-3--the-number-that-wouldnt-move--the-biggest-jump-087--094)** | kept | 0.939 | a frozen pre-repair number diagnosed a capability ceiling |
+| **4** | **[candidate pools (2×2)](#eval-4--candidate-pools--model-size--one-clean-22)** | kept | 0.952 | structure substitutes for capability; fixed:broken 116:5 |
+| **5** | **[candidates-first solve](#eval-5--candidates-first-solve--built-measured-once-removed)** | removed | 0.939 | per-slot recall cannot certify a board-level property |
+| 6 | [best-ranked pair commits](#interlude--mechanical-tuning-evals-6-7-10-11-13) | kept | 0.955 | the machine commits what arbitration would have chosen anyway |
+| 7 | [mechanical inflections](#interlude--mechanical-tuning-evals-6-7-10-11-13) | reverted | 0.952 | cheap candidates are worth what they cost |
+| 8 | [specificity instruction](#interlude--the-instruction-family-and-the-exception-evals-2-8-9-14-15) | reverted | 0.949 | a well-aimed instruction measured flat, twice |
+| 9 | [theme in every prompt (alone)](#interlude--the-instruction-family-and-the-exception-evals-2-8-9-14-15) | reverted | 0.952 | context the model can infer is noise |
+| 10 | [lexicon pattern offers](#interlude--mechanical-tuning-evals-6-7-10-11-13) | kept | 0.960 | real words as material: record-low breakage and off-pool rates |
+| 11 | [relaxed offers (cap 10)](#interlude--mechanical-tuning-evals-6-7-10-11-13) | kept | 0.959 | cost down — and it exposed "offered and ignored" |
+| **12** | **[seed offers into pools](#eval-12--seed-offers-into-the-pools--reverted-and-the-constraint-located)** | reverted | 0.955 | THYME sat in the pool; BASIL got picked — the pick is the bottleneck |
+| 13 | [reopen wrong pins](#interlude--mechanical-tuning-evals-6-7-10-11-13) | reverted | 0.953 | 23 reopens, 0 fixes: the pick does not change its mind |
+| 14 | [near-miss warning (arbitrate)](#interlude--the-instruction-family-and-the-exception-evals-2-8-9-14-15) | kept | 0.957 | at the line; the real win was the no-leakage rule |
+| 15 | [worked examples + theme (arbitrate)](#interlude--the-instruction-family-and-the-exception-evals-2-8-9-14-15) | kept | 0.959 | demonstrations moved the pick; instructions never did |
+| **16** | **[prompt unification](#eval-16--prompt-unification--kept-the-programs-best-pair)** | kept | 0.968 | theme compounds with examples — best pair, tightest spread |
+| **17** | **[volume demand (8–10 candidates)](#eval-17--demand-810-candidates--reverted-volume-drowned-the-pick)** | reverted | 0.954 | a fuller tail of same-quality guesses is pure decoy load |
+| **18** | **[o3 at arbitration only](#eval-18--a-reasoning-model-behind-arbitration-only--kept-the-largest-gain-recorded)** | kept | **0.981** | buy capability exactly where the measurement points |
 
 ---
 
@@ -132,13 +133,22 @@ gain. Demonstrations, never dictation; and never leak.
 
 ## Interlude · Mechanical tuning (Evals 6, 7, 10, 11, 13)
 
-The machine side was tuned by the same protocol. Kept: committing the best-ranked agreeing
-pair (6 — same answers as arbitration, ~10% fewer calls), offering pattern-fitting dictionary
-words in the propose prompt (10 — record-low breakage and off-pool rates), and relaxing the
-offer cap (11 — cost down, nothing worse). Reverted: auto-derived inflections (7 — plausible
-plurals committed mechanically and broke entries) and reopening validated crossers at dead
-ends (13 — 23 reopens, 22 incumbent re-wins, 0 fixes). The keeps hand the model better
-material or save calls; the reverts inject cheap certainty the pick then trusts too much.
+The machine side was tuned by the same protocol.
+
+Kept:
+
+- **committing the best-ranked agreeing pair** (6) — same answers as arbitration, ~10% fewer calls
+- **offering pattern-fitting dictionary words in the propose prompt** (10) — record-low breakage
+  and off-pool rates
+- **relaxing the offer cap** (11) — cost down, nothing worse
+
+Reverted:
+
+- **auto-derived inflections** (7) — plausible plurals committed mechanically and broke entries
+- **reopening validated crossers at dead ends** (13) — 23 reopens, 22 incumbent re-wins, 0 fixes
+
+The keeps hand the model better material or save calls; the reverts inject cheap certainty the
+pick then trusts too much.
 
 ## Eval 12 · Seed offers into the pools — reverted, and the constraint located
 

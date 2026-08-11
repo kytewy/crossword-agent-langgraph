@@ -6,11 +6,11 @@
 
 | node                  | LLM call | what it does                                                                                                                                                                                                                                  |
 | --------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `solve`               | yes      | loads the puzzle and renders the masked grid (a test asserts no letters leak), then one structured call answers every clue at once so the model can reason about crossings                                                                    |
-| `check_answers`       | no       | the hub every path returns to — proves only what the grid can prove (charset, exact length, crossing agreement) and bans provably-wrong answers in code; violations with rounds left route to repair, clean or capped boards route to `grade` |
-| `propose_candidates`  | yes      | one batched call proposes up to 10 candidates per failing slot, with fitting dictionary words offered as material; code then deletes the provably wrong, ranks survivors, and commits the certain cases (lone survivor, best agreeing pair)   |
-| `arbitrate_conflicts` | yes      | the model settles only the slots the machine could not, seeing the ranked survivors and every rejection reason — `--arbitrate-model` can put a reasoning model behind this one call                                                           |
-| `grade`               | no       | the only node that reads the answer key, strictly after the loop ends — scores every per-round snapshot so the report can attribute what each round fixed and broke                                                                           |
+| `solve`               | yes      | loads the puzzle and renders the masked grid (a test asserts no letters leak), then **one structured call answers every clue at once** so the model can reason about crossings                                                                    |
+| `check_answers`       | no       | **the hub every path returns to** — proves only what the grid can prove (charset, exact length, crossing agreement) and bans provably-wrong answers in code; violations with rounds left route to repair, clean or capped boards route to `grade` |
+| `propose_candidates`  | yes      | **one batched call proposes up to 10 candidates per failing slot**, with fitting dictionary words offered as material; code then deletes the provably wrong, ranks survivors, and commits the certain cases (lone survivor, best agreeing pair)   |
+| `arbitrate_conflicts` | yes      | **the model settles only the slots the machine could not**, seeing the ranked survivors and every rejection reason — `--arbitrate-model` can put a reasoning model behind this one call                                                           |
+| `grade`               | no       | **the only node that reads the answer key**, strictly after the loop ends — scores every per-round snapshot so the report can attribute what each round fixed and broke                                                                           |
 
 ## Project layout
 

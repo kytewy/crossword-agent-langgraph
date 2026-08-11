@@ -31,18 +31,22 @@ uv run python scripts/run_eval.py               # full 40-puzzle sweep
 
 Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables + an LLM-written
 findings section), `results.json` (per-entry detail, candidate-pool traces), and `failures.json`
-(classified wrong answers). Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`,
-`--concurrency`, `--no-reflect`, `--max-repair-rounds`, `--arbitrate-model` (a reasoning model
-for the arbitration call only — the headline configuration).
+(classified wrong answers).
 
-Representative runs are committed as the story's evidence — baseline
-([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
-model swap ([`20260809T015711Z`](eval_results/20260809T015711Z/report.md), gpt-5.4 + plain
-repair, 0.936), candidate pools
-([`20260809T221708Z`](eval_results/20260809T221708Z/report.md), 0.954), the unified default
-configuration ([`20260811T163803Z`](eval_results/20260811T163803Z/report.md), 0.971), and the
-o3-arbitration pair ([`20260811T171726Z`](eval_results/20260811T171726Z/report.md), 0.983;
-[`20260811T171814Z`](eval_results/20260811T171814Z/report.md), 0.980). New runs stay untracked.
+Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`, `--concurrency`,
+`--no-reflect`, `--max-repair-rounds`, and `--arbitrate-model` (a reasoning model for the
+arbitration call only — the headline configuration).
+
+Representative runs are committed as the story's evidence; new runs stay untracked:
+
+| run                                                           | configuration                          | exact match |
+| ------------------------------------------------------------- | -------------------------------------- | ----------: |
+| [`20260809T003742Z`](eval_results/20260809T003742Z/report.md) | baseline: gpt-5.4-mini + plain repair  |       0.876 |
+| [`20260809T015711Z`](eval_results/20260809T015711Z/report.md) | model swap: gpt-5.4 + plain repair     |       0.936 |
+| [`20260809T221708Z`](eval_results/20260809T221708Z/report.md) | + candidate pools                      |       0.954 |
+| [`20260811T163803Z`](eval_results/20260811T163803Z/report.md) | unified default configuration          |       0.971 |
+| [`20260811T171726Z`](eval_results/20260811T171726Z/report.md) | + o3 arbitration, sweep 1              |       0.983 |
+| [`20260811T171814Z`](eval_results/20260811T171814Z/report.md) | + o3 arbitration, sweep 2              |       0.980 |
 
 Run the agent interactively in LangGraph Studio:
 
@@ -79,27 +83,35 @@ number is in [docs/JOURNEY.md](docs/JOURNEY.md):
 
 ## Evaluation methodology
 
-- **Primary metrics** — per-entry exact match against gold answers (normalized to bare A–Z, since
-  the corpus stores `GUINEA PIG` as `GUINEAPIG`), and full-puzzle solve rate (every entry correct;
-  one wrong crossing letter fails the board).
-- **Failure taxonomy** — every wrong answer is classified deterministically into exactly one of:
-  `wrong_length`, `crossing_conflict`, `undetectable` (plausible, fits, still wrong), or
-  `missing`. Counts are code, not model judgment, so they are exact and diffable across runs.
-- **Repair attribution** — every report shows pre-repair vs post-repair exact-match, per-round
-  gain, and `fixed` vs `broken` counts, so the loop is credited only for what it net-improves.
+- **Primary metrics** — per-entry exact match and full-puzzle solve rate (every entry correct;
+  one wrong crossing letter fails the board). Matching normalizes answers to bare A–Z, since
+  the corpus stores `GUINEA PIG` as `GUINEAPIG`.
+- **Failure taxonomy** — every wrong answer lands in exactly one class, assigned by code, not
+  model judgment, so counts are exact and diffable across runs:
+  - `wrong_length` — doesn't fit its slot
+  - `crossing_conflict` — fights a crossing entry
+  - `undetectable` — plausible, fits, still wrong
+  - `missing` — no answer given
+- **Repair attribution** — every report shows pre- vs post-repair exact match, per-round gain,
+  and `fixed` vs `broken` counts, so the loop is credited only for what it net-improves.
 - **Truth tracking** — every wrong entry is additionally classified by how close the pipeline
-  came to the right answer: _in hand, lost at the pick_ · _deleted by the filter_ · _asked,
-  never generated_ · _never entered repair_ (grid-legal, invisible to validation), with
-  lexicon-membership tags separating offer-reachable misses from model-only ones. This split is
-  what located the discrimination constraint that the final experiments attacked;
+  came to the right answer:
+  - _in hand, lost at the pick_ — the right answer sat in the pool; the pick went elsewhere
+  - _deleted by the filter_ — proposed, then removed by the mechanical filter
+  - _asked, never generated_ — the slot entered repair, but no pool ever contained it
+  - _never entered repair_ — grid-legal, so invisible to validation
+
+  Lexicon-membership tags separate offer-reachable misses from model-only ones. This split
+  located the discrimination constraint that the final experiments attacked;
   `scripts/missed_picks.py` replays the analysis over any recorded run.
-- **Noise protocol** — identical configs scored 0.854 and 0.876 in back-to-back sweeps. Every
-  change therefore runs twice and is judged on the mean against a ±0.02 band; eight changes that
+- **Noise protocol** — identical configs scored 0.854 and 0.876 in back-to-back sweeps, so
+  every change runs twice and is judged on the mean against a ±0.02 band. Eight changes that
   looked plausible were rejected this way.
-- **Leak guards, enforced by tests** — the corpus ships grids pre-solved, so the solver receives
-  a masked grid (a test asserts no letters in it); validation never reads answers (a test asserts
-  ground truth validates clean on all 40 puzzles); the post-sweep LLM analyst runs strictly after
-  scoring and its output never reaches the solver.
+- **Leak guards, enforced by tests** — the corpus ships grids pre-solved, so three guards keep
+  ground truth out of the solve path:
+  - the solver receives a masked grid — a test asserts no letters leak into it
+  - validation never reads answers — a test asserts ground truth validates clean on all 40 puzzles
+  - the post-sweep LLM analyst runs strictly after scoring; its output never reaches the solver
 
 ## Docs
 
