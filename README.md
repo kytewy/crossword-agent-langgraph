@@ -58,8 +58,10 @@ Node by node:
   remaining → `propose_candidates`; clean, or the round cap hit (2 by default,
   `--max-repair-rounds`) → `grade`.
 - **`propose_candidates`** — the machine-heavy node. One batched LLM call proposes up to 10
-  candidates per failing slot, with the violation reason, known crossing letters, and
-  already-ruled-out answers spelled out per slot. The filter deletes with recorded reasons — already
+  candidates per failing slot, with the violation reason, known crossing letters, explicit
+  crossing-equality facts, and already-ruled-out answers spelled out per slot; real dictionary
+  words fitting the pinned letters are *offered* as material (never as a closed list — 17.6% of
+  true answers are outside the lexicon). The filter deletes with recorded reasons — already
   invalidated, wrong length, contradicts a letter pinned by a validated crosser — and *ranks*
   the survivors (confidence, then in-lexicon, then word frequency; the lexicon never vetoes).
   Two cases commit with no further call: a single surviving candidate, and a pair of crossing
@@ -68,8 +70,11 @@ Node by node:
 - **`arbitrate_conflicts`** — reached only when a pool stays ambiguous: several survivors with
   no unique agreement, or none at all. The model sees the clue, the known crossing letters,
   the surviving candidates in rank order, and everything ruled out *with the reason*; crossers
-  being decided in the same call are flagged so the pair is chosen jointly. Answers for slots
-  it wasn't asked about are discarded, then control returns to `check_answers`.
+  being decided in the same call are flagged so the pair is chosen jointly. The prompt teaches
+  the measured failure patterns with worked examples (near-miss inflections, spelling ties
+  decided only by crossings), and `--arbitrate-model` can put a reasoning model behind this one
+  call — the headline configuration. Answers for slots it wasn't asked about are discarded,
+  then control returns to `check_answers`.
 - **`grade`** — the only node that reads ground truth, and it runs strictly after the loop
   ends. It scores the final answers, the pre-repair snapshot, and every per-round snapshot, so
   the report can attribute gain to each round and count what repair fixed against what it
@@ -88,23 +93,30 @@ full autopsy is in [docs/JOURNEY.md](docs/JOURNEY.md).
 
 ## Results
 
-40 puzzles / 781 entries, **2–4 full sweeps per cell** (run-to-run noise on identical config was
-measured first, so single runs are never trusted). Exact-match means, with fully-solved counts:
+40 puzzles / 781 entries, two full sweeps per configuration (run-to-run noise on identical
+config was measured first, so single runs are never trusted). Exact-match, with fully-solved
+counts:
 
-| | plain repair | candidate pools |
+| configuration | exact-match | solved |
 |---|---:|---:|
-| gpt-5.4-mini | 0.867 · solved 5–6/40 | **0.916** · solved 8–12/40 |
-| **gpt-5.4** (default) | 0.939 · solved 13–16/40 | **0.952** · solved 16–19/40 |
+| gpt-5.4-mini + candidate pools (budget) | 0.916 | 8–12/40 |
+| gpt-5.4, default configuration | 0.965 · 0.971 (mean **0.968**) | 21–23/40 |
+| gpt-5.4 + `--arbitrate-model o3` | 0.983 · 0.980 (mean **0.981**) | 28–29/40 |
 
-The matrix is the finding: **structure substitutes for capability.** On the small model the
-candidate-pool architecture repairs +0.14 with a fixed:broken ratio of 116:5, recovering most of
-the strong model's quality at small-model prices; on the strong model it is a within-noise
-nudge. The default is gpt-5.4 + candidate pools; `--model gpt-5.4-mini` runs the budget
-configuration.
+Two findings carry the story. **Structure substitutes for capability**: on the small model the
+candidate-pool architecture repairs +0.14 with a fixed:broken ratio of 116:5, recovering most
+of the strong model's quality at small-model prices. And **capability bought precisely beats
+capability bought broadly**: three experiments located the binding constraint at the
+arbitration pick — truth placed in the prompt was ignored, truth placed in the pool lost the
+pick, extra candidates only added decoys — so a reasoning model was paid for at that one call
+site (~38 small calls per sweep), producing the largest single gain in the project's history.
+The default stays gpt-5.4 everywhere; `--arbitrate-model o3` buys the top line.
 
-The full experiment history — including three ideas that measured flat and were reverted, an
-architecture killed by a coverage measurement before any API spend, and a candidates-first
-solve removed by one decisive sweep — is in **[docs/JOURNEY.md](docs/JOURNEY.md)**.
+The full experiment history — eighteen numbered experiments, eight of them measured and
+reverted, an architecture killed by a coverage measurement before any API spend, and a
+candidates-first solve removed by one decisive sweep — is in
+**[docs/JOURNEY.md](docs/JOURNEY.md)**. A plain-language tour of the architecture and its
+evolution is in **[docs/OVERVIEW.md](docs/OVERVIEW.md)**.
 
 ## Quickstart
 
@@ -125,14 +137,17 @@ uv run python scripts/run_eval.py               # full 40-puzzle sweep
 Each run writes `eval_results/<timestamp>/` with `report.md` (summary tables + an LLM-written
 findings section), `results.json` (per-entry detail, candidate-pool traces), and `failures.json`
 (classified wrong answers). Useful flags: `--model`, `--difficulty easy|medium|hard`, `--theme`,
-`--concurrency`, `--no-reflect`, `--max-repair-rounds`.
+`--concurrency`, `--no-reflect`, `--max-repair-rounds`, `--arbitrate-model` (a reasoning model
+for the arbitration call only — the headline configuration).
 
-Three representative runs are committed as the story's evidence — baseline
+Representative runs are committed as the story's evidence — baseline
 ([`20260809T003742Z`](eval_results/20260809T003742Z/report.md), mini + plain repair, 0.876),
 model swap ([`20260809T015711Z`](eval_results/20260809T015711Z/report.md), gpt-5.4 + plain
-repair, 0.936), and the final architecture
-([`20260809T221708Z`](eval_results/20260809T221708Z/report.md), gpt-5.4 + candidate pools,
-0.954). New runs stay untracked.
+repair, 0.936), candidate pools
+([`20260809T221708Z`](eval_results/20260809T221708Z/report.md), 0.954), the unified default
+configuration ([`20260811T163803Z`](eval_results/20260811T163803Z/report.md), 0.971), and the
+o3-arbitration pair ([`20260811T171726Z`](eval_results/20260811T171726Z/report.md), 0.983;
+[`20260811T171814Z`](eval_results/20260811T171814Z/report.md), 0.980). New runs stay untracked.
 
 Run the agent interactively in LangGraph Studio:
 
@@ -165,7 +180,10 @@ Every one of these was decided by a measurement, not an argument — the full st
 | Only provably-wrong answers get banned | a crossing conflict condemns the *pair*, not either word | a test caught the alternative permanently banning the correct side of every conflict |
 | The lexicon ranks candidates, never vetoes them | 17.6% of true answers are not in the dictionary | a choose-from-list architecture was killed for $0 by `check_lexicon.py` (82.4% coverage) |
 | Prompt text is frozen against its measurements | prompts earned their numbers as written | the anti-truncation paragraph is worth +0.09 and is pinned by a test |
-| Two-run noise protocol, per-model bands | single runs lie | identical configs differ by up to 0.022 (mini) / ~0.006 (gpt-5.4); three plausible ideas were rejected by the band |
+| Dictionary words are *offered* as material, never enforced | the model uses material but ignores advice | pattern-fitting offers kept (record-low breakage and off-pool rates); force-seeding them into pools measured worse and was reverted |
+| Worked examples over instructions | showing a failure beats describing it | five instruction-family prompt changes measured flat; two worked examples halved *in hand, lost at the pick* |
+| A reasoning model at arbitration only | truth-tracking located the constraint at the pick | 0.968 → 0.981 mean exact-match, solved 21–23 → 28–29, for ~38 small o3 calls per sweep |
+| Two-run noise protocol, per-model bands | single runs lie | identical configs differ by up to 0.022 (mini) / ~0.006 (gpt-5.4); eight plausible ideas were rejected by the band |
 | Complexity is gated by the test suite | the bar survives without discipline | every function ≤ lizard CCN 8, enforced by `tests/unit_tests/test_complexity.py` |
 
 ## Evaluation methodology
@@ -178,8 +196,14 @@ Every one of these was decided by a measurement, not an argument — the full st
   `missing`. Counts are code, not model judgment, so they are exact and diffable across runs.
 - **Repair attribution** — every report shows pre-repair vs post-repair exact-match, per-round
   gain, and `fixed` vs `broken` counts, so the loop is credited only for what it net-improves.
+- **Truth tracking** — every wrong entry is additionally classified by how close the pipeline
+  came to the right answer: *in hand, lost at the pick* · *deleted by the filter* · *asked,
+  never generated* · *never entered repair* (grid-legal, invisible to validation), with
+  lexicon-membership tags separating offer-reachable misses from model-only ones. This split is
+  what located the discrimination constraint that the final experiments attacked;
+  `scripts/missed_picks.py` replays the analysis over any recorded run.
 - **Noise protocol** — identical configs scored 0.854 and 0.876 in back-to-back sweeps. Every
-  change therefore runs twice and is judged on the mean against a ±0.02 band; three changes that
+  change therefore runs twice and is judged on the mean against a ±0.02 band; eight changes that
   looked plausible were rejected this way.
 - **Leak guards, enforced by tests** — the corpus ships grids pre-solved, so the solver receives
   a masked grid (a test asserts no letters in it); validation never reads answers (a test asserts
@@ -209,13 +233,16 @@ src/agent/
 scripts/
   run_eval.py          the sweep runner (the only script an eval needs)
   check_lexicon.py     lexicon coverage gate (the tool that killed a rebuild)
+  missed_picks.py      retroactive truth-tracking analysis over recorded runs
   common.py            shared script scaffolding (paths, .env, usage, run dirs)
 tests/
-  unit_tests/          168 offline tests, no API key — incl. the complexity gate
+  unit_tests/          183 offline tests, no API key — incl. the complexity gate
   integration_tests/   live graph run, uploads a LangSmith experiment; run deliberately
-eval_results/          committed: three evidence runs quoted in Results; new runs untracked
+eval_results/          committed: the evidence runs quoted in Results; new runs untracked
 docs/
   JOURNEY.md           the experiment log: what was tried, measured, kept, reverted
+  OVERVIEW.md          the plain-language one-pager: how it works, how it got here
+  VIDEO_SCRIPT.md      the 60-second demo script + shot list
   graph.png            the compiled graph, generated from graph.py (see Architecture)
 langgraph.json         Studio/deploy entry point → src/agent/graph.py:graph
 CLAUDE.md              agent onboarding: commands, map, the non-negotiables
@@ -233,6 +260,24 @@ so the diagram, the code, and the traces all use one vocabulary. Read
 filter/commit rules that make repair legal inside an eval. [`domain/`](src/agent/domain/)
 is pure deterministic logic; [`evals/`](src/agent/evals/) runs after scoring
 and may see ground truth; the solver path never does.
+
+## Next steps
+
+Each item is motivated by a measurement, not a hunch:
+
+- **A whole-board reviewer on the reasoning model.** The one failure class no repair mechanism
+  can reach is grid-legal wrong answers (`never entered repair`, 2–4 per sweep): they trip no
+  grid rule, so repair never fires. The designed-but-unbuilt fix is a single post-repair
+  reasoning-model pass over the filled board, with a mechanical acceptance guard (a correction
+  batch may never increase the violation count).
+- **A crossword-specific lexicon tier.** 17.6% of true answers are missing from web2 — the
+  measured ceiling on what pattern offers can surface. `Lexicon(extra_words=...)` already
+  exists as the extension point.
+- **A second corpus source.** All 40 puzzles come from one generator (15×15, one clue style);
+  generalization claims need grids it didn't make.
+- **Cost tiering.** o3 arbitration spends ~8.6k reasoning tokens per contested slot and buys
+  +0.013 exact-match here, partly offset by repair converging earlier. Whether that trade holds
+  depends on the deployment's price for a wrong entry.
 
 ## License
 

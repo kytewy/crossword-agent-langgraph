@@ -7,10 +7,12 @@ past ideas were kept/reverted: docs/JOURNEY.md.
 ## Commands
 
 ```bash
-uv run pytest                                # 168 offline tests incl. the complexity gate, no API key
+uv run pytest                                # 183 offline tests incl. the complexity gate, no API key
 uv run ruff check .                          # lint (pydocstyle + isort enabled)
 uv run xenon --max-absolute B src scripts    # radon backstop; the real gate lives in pytest
 uv run python scripts/run_eval.py --limit 3  # live smoke, ~9 API calls, needs OPENAI_API_KEY
+uv run python scripts/run_eval.py --arbitrate-model o3   # headline config (reasoning judge)
+uv run python scripts/missed_picks.py        # truth-tracking analysis over recorded runs
 uv run langgraph dev                         # Studio; invoke with {"puzzle_id": "easy__animals__000"}
 ```
 
@@ -35,8 +37,9 @@ spinner crashes; it also requires a clean working tree).
 - Post-hoc (`src/agent/evals/`): `report`, `failures`, `reflect`. Runs in the
   batch runner after scoring.
 - `scripts/`: `run_eval.py` (sweeps), `check_lexicon.py` (coverage),
-  `common.py` (shared scaffolding; import it before any `agent.*` import in
-  a script).
+  `missed_picks.py` (retroactive truth tracking), `common.py` (shared
+  scaffolding; import it before any `agent.*` import in a script).
+- Plain-language architecture + evolution one-pager: docs/OVERVIEW.md.
 
 ## Reading a LangSmith trace
 
