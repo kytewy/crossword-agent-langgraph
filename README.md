@@ -9,7 +9,7 @@ that decided every design choice along the way.
 
 ## The graph
 
-![Crossword agent architecture](docs/graph.png)
+<img src="docs/graph.png" alt="Crossword agent architecture" width="800">
 
 The per-node table and how-to-read guide live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
