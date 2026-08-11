@@ -264,6 +264,30 @@ is pool seeding — offered words entering the pools as machine-provenance
 candidates (barred from lone-survivor auto-commit, per the cheap-candidates
 law) so an offered truth cannot be skipped.
 
+## Eval 12 · Seed offers into the pools — reverted, and the law sharpened
+
+Eval 11 left offered truths ignored in the prompt, so this made them pool
+candidates: `Candidate.source` provenance, seeded words judged and ranked
+like proposals but barred from the mechanical commit rules (the
+cheap-candidates law applied by type), reachable only through arbitration.
+
+| | cap-10 offers (Eval 11) | seeded pools (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.958 · 0.960 (mean 0.959) | 0.956 · 0.954 (mean **0.955**) |
+| solved | 18 · 18 /40 | 21 · 18 /40 |
+| fixed : broken | 46:8 · 45:7 | 48:8 · 46:10 |
+| arbitration off-pool | 30% · 39% | **19% · 24%** |
+| crossing conflicts | 18 · 17 | 23 · 22 |
+
+Reverted: mean below the 0.957 line, conflicts up, breakage up. The
+off-pool rate halving proves delivery worked perfectly -- and that delivery
+was never the constraint. THYME sat viable in the pool and the pick took
+BASIL; DISK sat in the pool and the pick took DISC. The truth has now been
+placed in the prompt (Eval 11) and in the pool (Eval 12) and the pick still
+goes to the model's plausible favorite. The constraint is **discrimination
+at the pick**, not generation, not material. Whatever comes next must change
+how the choice is made, not what the chooser is handed.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
