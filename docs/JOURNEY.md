@@ -309,6 +309,28 @@ sweep sufficed because the internal counter is deterministic evidence about
 the mechanism, not a noisy headline: a thing that fired 23 times and fixed
 nothing cannot be rescued by run-to-run variance.
 
+## Eval 14 · Near-miss warning in the arbitrate prompt — kept, at the line
+
+A hand-written prompt block (pasted eval telemetry plus a real clue-answer
+pair) measured 0.958/0.950 and contained answer-key leakage -- the corpus
+clue "Small, red, sweet-tart berries" paired with RASPBERRIES hands the model
+that slot's answer. The leakage had to go regardless; the block's one sound
+idea (near-miss permutations: RESPIRATORY where the clue wants RESPIRATION)
+was distilled to four lines with no telemetry and no corpus text.
+
+| | user block (2 sweeps) | concise version (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.958 · 0.950 (mean 0.954) | 0.951 · 0.963 (mean **0.957**) |
+| solved | 21 · 18 /40 | 17 · 18 /40 |
+| fixed : broken | — · 13 broken | 38:9 · 49:3 |
+
+Kept: the mean lands exactly on the registered 0.957 line, so the rule keeps
+it -- recorded honestly as at-the-line, with a wide spread (0.951 is below
+the floor) and a family record of 0-for-5 that says treat this as variance
+until a third measurement says otherwise. What is *not* negotiable is the
+lesson that came with it: never pair a real clue with its real answer in any
+prompt -- that is the answer key, and a gain bought that way is not a gain.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is

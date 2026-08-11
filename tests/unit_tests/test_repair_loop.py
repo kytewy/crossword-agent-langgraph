@@ -19,7 +19,7 @@ from agent.llm import (  # noqa: E402
     build_arbitrate_messages,
     build_propose_messages,
 )
-from agent.prompts import PROPOSE_PROMPT  # noqa: E402
+from agent.prompts import ARBITRATE_PROMPT, PROPOSE_PROMPT  # noqa: E402
 
 pytestmark = pytest.mark.anyio
 
@@ -268,6 +268,13 @@ def test_propose_prompt_keeps_anti_truncation_text():
     """Load-bearing: took a probe from +0.000 to +0.032; must survive edits."""
     assert "JALAPEN is not a word" in PROPOSE_PROMPT
     assert "Truncating or padding" in PROPOSE_PROMPT
+
+
+def test_arbitrate_prompt_keeps_near_miss_warning():
+    """Eval 14: kept at the registered line (mean 0.957); pinned like the
+    anti-truncation text. RESPIRATORY/RESPIRATION is a failure-class example,
+    never a clue-answer pair -- pairing real clues with answers is leakage."""
+    assert "Near-misses are the trap" in ARBITRATE_PROMPT
 
 
 def test_propose_message_shows_pattern_from_passing_crossers_only():

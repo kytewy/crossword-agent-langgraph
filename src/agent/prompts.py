@@ -55,6 +55,11 @@ yet, so choose the two answers jointly to agree at the shared cell.
 
 Prefer a listed candidate; if none of them can be right, give a better answer
 of exactly the stated length. Never repeat a ruled-out answer.
+
+Near-misses are the trap: a wrong answer is usually a real word one step from
+the right one -- an inflection (RESPIRATORY where the clue wants RESPIRATION),
+a spelling variant, or a category neighbour. Re-read the clue's exact wording
+and pick the candidate whose form and meaning both match it.
 """
 
 ANALYST_PROMPT = """You analyze evaluation results for a crossword-solving model.
