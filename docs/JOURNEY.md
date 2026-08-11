@@ -382,6 +382,31 @@ with the variants block pointing at it. The lesson joins the law book in
 refined form: instructions do not move the number; *demonstrations
 embedded where the decision happens* do.
 
+## Eval 17 · Demand 8–10 candidates + variety demo — reverted, volume drowned the pick
+
+Pool analysis showed "up to 10" earned a median of 2 candidates per slot
+(98% of pools below the cap) -- clear satisficing, so the wording became a
+floor ("propose 8 to 10") with a variety demonstration (obvious first,
+then MUKLUKS-class tail words).
+
+| | Eval 16 state | volume demand (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.965 · 0.971 (mean 0.968) | 0.946 · 0.962 (mean **0.954**) |
+| candidates generated | ~550 | 1698 · 1625 |
+| arbitration off-pool | 29–42% | **19% · 14%** (records) |
+| in hand, lost at the pick | 6 · 2 | **15 · 9** |
+| asked, never generated | 20 · 17 | 21 · 20 |
+| fixed : broken | 52:5 · 49:4 | 44:14 · 49:9 |
+
+Reverted at the floor. The demand worked perfectly -- pools tripled, picks
+stayed in-pool at record rates -- and the number fell anyway, because the
+extra candidates did not contain more truth (never-generated unmoved) while
+tripling the plausible decoys the pick must beat (lost-at-pick 2-6 → 15/9,
+breakage up). Generation volume is not the bottleneck; the *quality of the
+tail* is, and a fuller tail of same-quality guesses is pure decoy load.
+Corollary for the road map: any future volume increase must ship WITH a
+stronger judge, never alone.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
