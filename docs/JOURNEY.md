@@ -288,6 +288,27 @@ goes to the model's plausible favorite. The constraint is **discrimination
 at the pick**, not generation, not material. Whatever comes next must change
 how the choice is made, not what the chooser is handed.
 
+## Eval 13 · Reopen wrong pins (bounded backtracking) — reverted after one sweep
+
+The 31%-empty-pool finding said wrong pins (grid-legal wrong crossers whose
+letters delete every correct candidate) leave slots unfillable. The mechanism:
+a slot with zero viable candidates that still fails next round reopens up to
+2 of its validated crossers as synthetic violations -- pins dissolve, the
+region re-decides jointly, and the reopened incumbent competes for its own
+slot at high confidence so an innocent crosser re-wins free.
+
+One sweep: 0.953, 19/40, broken 15, round 2 net +0.000. The mechanism-level
+count ended it without a second sweep: **23 reopen events -- 22 re-committed
+the incumbent unchanged, 0 produced a fix, 1 made an entry worse.** The
+self-guard neutralized the mechanism: the model, told "you gave BOW ...
+reconsider", re-proposes its own answer, and the high-confidence incumbent
+re-wins the reopened slot essentially every time. Reopening gave the pick a
+chance to change its mind, and the pick does not change its mind -- the same
+discrimination constraint Eval 12 measured, seen from the other side. One
+sweep sufficed because the internal counter is deterministic evidence about
+the mechanism, not a noisy headline: a thing that fired 23 times and fixed
+nothing cannot be rescued by run-to-run variance.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
