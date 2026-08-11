@@ -191,6 +191,29 @@ Two identical 0.949s, conflicts unmoved. Reverted. That makes the pattern a
 three-time law: Eval 2's extra context, Eval 5's cheap candidates, and now a
 well-aimed instruction — none of them moved the number. Mechanisms move it.
 
+## Eval 9 · Theme line in every prompt — reverted, below the floor
+
+The corpus tags every puzzle with a theme the solver never saw. A
+`Theme: animals` line was added to `render_prompt`, reaching all three call
+sites (solve, propose, arbitrate — verified per message). Target: grid-legal
+wrong answers (PEN vs KEY) that never enter repair, plus themed vocabulary
+(the berry traps). Measured with the new truth instrumentation in place.
+
+| | baseline (141508Z) | theme (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.964 | 0.949 · 0.954 |
+| solved | 20 /40 | 16 · 16 /40 |
+| never entered repair | 5 | 4 · 3 |
+| never generated | 16 of 28 wrong | 27 of 40 · 27 of 36 |
+
+Reverted: both sweeps at or below the 0.954 floor with the lowest solved
+counts of any kept configuration, and the berry traps multiplied instead of
+shrinking (RASPBERRIES→CRANBERRIES ×4 in sweep one). A food puzzle's clues
+already say food — the line told the model nothing it could not infer, while
+nudging fills toward theme-typical (wrong) neighbors. The never-entered-repair
+target moved within noise. Fourth instance of the law: context the model can
+already infer does not move the number.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
