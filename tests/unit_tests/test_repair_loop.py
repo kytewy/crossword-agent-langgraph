@@ -51,10 +51,10 @@ def stub(monkeypatch):
         calls["solve"] += 1
         return dict(scripted["solve"])
 
-    async def fake_propose(puzzle, invalid, letters, ruled_out, model="stub"):
+    async def fake_propose(puzzle, invalid, letters, ruled_out, offered=None, model="stub"):
         calls["propose"] += 1
         calls["propose_prompts"].append(
-            build_propose_messages(puzzle, invalid, letters, ruled_out)[-1]["content"]
+            build_propose_messages(puzzle, invalid, letters, ruled_out, offered)[-1]["content"]
         )
         step = scripted["propose"]
         return dict(step[min(calls["propose"] - 1, len(step) - 1)]) if step else {}
@@ -302,6 +302,60 @@ def test_arbitrate_block_flags_crossers_decided_in_the_same_call():
     body = build_arbitrate_messages(puzzle, ["A1", "D1"], pools, {})[-1]["content"]
     assert "your letter 1 = D1 letter 1 (also being decided)" in body
     assert "your letter 1 = A1 letter 1 (also being decided)" in body
+
+
+# --- lexicon offers in the propose prompt (Eval 9) ---------------------------
+
+
+def test_offered_words_render_with_the_open_set_caveat():
+    puzzle = parse_puzzle(TINY)
+    preds = {"A1": "CATS", "D1": "COW"}
+    result = validate(puzzle, preds)
+    letters = known_letters(puzzle, preds, result)
+    body = build_propose_messages(
+        puzzle, result.invalid, letters, {}, {"A1": ["CAT", "COT"]}
+    )[-1]["content"]
+    assert "real words that fit the pattern (the answer may not be among them): CAT, COT" in body
+
+
+def test_lexicon_suggestions_fit_the_pattern_and_skip_ruled_out():
+    """A1 has C pinned by COW -> real C-words of length 3; banned words drop out."""
+    puzzle = parse_puzzle(TINY)
+    preds = {"A1": "CATS", "D1": "COW"}
+    result = validate(puzzle, preds)
+    letters = known_letters(puzzle, preds, result)
+
+    offers = graph_module._lexicon_suggestions(puzzle, result.invalid, {}, letters)
+    words = offers["A1"]
+    assert 0 < len(words) <= graph_module.MAX_SUGGESTIONS_PER_SLOT
+    assert all(len(w) == 3 and w.startswith("C") for w in words)
+
+    banned = graph_module._lexicon_suggestions(
+        puzzle, result.invalid, {"A1": [words[0]]}, letters
+    )
+    assert words[0] not in banned["A1"]
+
+
+def test_slots_without_pinned_letters_get_no_offer():
+    """DAB/PUP conflict at (0,0) -> both failing -> no validated letters anywhere."""
+    puzzle = parse_puzzle(TINY)
+    preds = {"A1": "DAB", "D1": "PUP"}
+    result = validate(puzzle, preds)
+    letters = known_letters(puzzle, preds, result)
+    assert graph_module._lexicon_suggestions(puzzle, result.invalid, {}, letters) == {}
+
+
+async def test_offered_words_are_logged_per_round(stub):
+    """The trace records what material the prompt handed the model."""
+    calls, scripted = stub
+    scripted["solve"] = {"A1": "CATS", "D1": "COW"}
+    scripted["propose"] = [{"A1": [("CAT", "high")]}]
+
+    res = await graph_module.graph.ainvoke({"puzzle_id": "tiny"})
+
+    offered = res["repair_log"][0]["offered"]
+    assert set(offered) == {"A1"}
+    assert all(w.startswith("C") for w in offered["A1"])
 
 
 # --- arbitration ------------------------------------------------------------

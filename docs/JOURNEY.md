@@ -214,6 +214,33 @@ nudging fills toward theme-typical (wrong) neighbors. The never-entered-repair
 target moved within noise. Fourth instance of the law: context the model can
 already infer does not move the number.
 
+## Eval 10 · Lexicon pattern offers in the propose prompt — kept
+
+`Lexicon.candidates(length, pattern)` existed for exactly this and was never
+wired in. The propose node now computes up to 6 frequency-ranked real words
+fitting each failing slot's pinned letters (ruled-out answers excluded,
+slots with no pinned letters skipped) and the slot block offers them as
+material with the open-set caveat — 17.6% of truth is absent from web2, so
+the list must never read as closed. Offers are logged per round in the trace.
+
+| | baseline (141508Z) | offers (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.964 | 0.956 · 0.964 (mean **0.960**) |
+| solved | 20 /40 | 18 · 18 /40 |
+| fixed : broken | 56:7 | 44:6 · 51:3 |
+| non-word wrong | 11 | 13 · 9 |
+| arbitration off-pool | 45/93 (48%) | 29/85 (34%) · 38/106 (36%) |
+
+Kept under the registered rule (mean em ≥ 0.957): 0.960, with the two lowest
+breakage counts and the two lowest off-pool rates ever recorded — handed real
+words, the pick stays in the pool. The direct target moved differently than
+predicted: never-generated stayed ~20 absolute but the *other* buckets
+drained (lost-at-pick 6→4, deleted 1→0), i.e. offers convert would-be
+selection losses rather than generation losses. Of the remaining
+never-generated slots, 14/41 had no pinned letters to offer from and 27/41
+got an offer the truth wasn't in — the tuning knobs (offer count, the
+pinned-letter gate) and the coverage ceiling, in that order.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is

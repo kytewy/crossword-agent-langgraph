@@ -167,6 +167,21 @@ def _crossing_lines(puzzle: Puzzle, entry: Entry, unsettled: Set[str]) -> List[s
     return ["    crossings: " + "; ".join(f for _, f in facts)]
 
 
+def _offer_line(offered: Mapping[str, Sequence[str]], key: str) -> List[str]:
+    """Render the advisory lexicon-words line, when the slot has an offer.
+
+    The parenthetical is load-bearing: 17.6% of true answers are not in the
+    lexicon, so the offer must read as material, never as a closed set.
+    """
+    words = offered.get(key) or []
+    if not words:
+        return []
+    return [
+        "    real words that fit the pattern (the answer may not be among them): "
+        + ", ".join(words)
+    ]
+
+
 def _slot_block(
     puzzle: Puzzle,
     entry: Entry,
@@ -174,6 +189,7 @@ def _slot_block(
     letters: Mapping[Cell, str],
     ruled_out: Mapping[str, Sequence[str]],
     unsettled: Set[str],
+    offered: Mapping[str, Sequence[str]],
 ) -> str:
     """Render one failing slot for the propose prompt."""
     lines = [f"{item.key} (len {entry.length}): {item.reason}."]
@@ -184,6 +200,7 @@ def _slot_block(
     banned = ruled_out.get(item.key) or []
     if banned:
         lines.append(f"    already ruled out: {', '.join(banned)}")
+    lines += _offer_line(offered, item.key)
     lines += [f"    clue: {clue}" for clue in entry.clues]
     return "\n".join(lines)
 
@@ -193,11 +210,12 @@ def build_propose_messages(
     invalid: Sequence[Violation],
     letters: Mapping[Cell, str],
     ruled_out: Mapping[str, Sequence[str]],
+    offered: Mapping[str, Sequence[str]] | None = None,
 ) -> List[Dict[str, str]]:
     """Build the batched candidate-expansion request for every failing slot."""
     unsettled = {i.key for i in invalid}
     blocks = [
-        _slot_block(puzzle, entry, item, letters, ruled_out, unsettled)
+        _slot_block(puzzle, entry, item, letters, ruled_out, unsettled, offered or {})
         for item in invalid
         if (entry := puzzle.entry(item.key)) is not None
     ]
@@ -217,13 +235,14 @@ async def propose_candidates(
     invalid: Sequence[Violation],
     letters: Mapping[Cell, str],
     ruled_out: Mapping[str, Sequence[str]],
+    offered: Mapping[str, Sequence[str]] | None = None,
     model: str = DEFAULT_MODEL,
 ) -> Dict[str, List[Tuple[str, str]]]:
     """Return raw `(answer, confidence)` proposals per failing slot key."""
     result = await ask_structured(
         model,
         CandidateSet,
-        build_propose_messages(puzzle, invalid, letters, ruled_out),
+        build_propose_messages(puzzle, invalid, letters, ruled_out, offered),
         "propose",
     )
     asked = {i.key for i in invalid}

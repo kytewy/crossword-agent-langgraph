@@ -38,8 +38,8 @@ from agent.domain.candidates import Candidate, Pool, build_pool, mechanical_comm
 from agent.domain.failures import classify_failures
 from agent.domain.lexicon import get_lexicon
 from agent.domain.puzzle import load_puzzle
-from agent.domain.score import count_flips, score_puzzle
-from agent.domain.validate import known_letters, validate
+from agent.domain.score import count_flips, normalize, score_puzzle
+from agent.domain.validate import entry_pattern, known_letters, validate
 from agent.tracing import annotate_current_run, span
 
 MAX_REPAIR_ROUNDS = 2
@@ -225,6 +225,42 @@ def _build_pools(puzzle, violations, proposals, ruled_out, letters):
     return pools
 
 
+MAX_SUGGESTIONS_PER_SLOT = 6
+
+
+def _pattern_words(lexicon, entry, pattern: str, ruled_out) -> List[str]:
+    """Frequency-ranked lexicon words fitting the pattern, minus banned answers."""
+    banned = {normalize(b) for b in ruled_out}
+    words = [
+        w for w in lexicon.candidates(entry.length, pattern, limit=12) if w not in banned
+    ]
+    return words[:MAX_SUGGESTIONS_PER_SLOT]
+
+
+def _lexicon_suggestions(puzzle, violations, ruled_out, letters) -> Dict[str, List[str]]:
+    """Real pattern-fitting words to offer in the propose prompt, per slot.
+
+    Only slots with at least one pinned crossing letter get a list -- a
+    length-only list is thousands of words of noise. The offer is material,
+    not a gate: 17.6% of true answers are missing from the lexicon, so the
+    prompt wording must never read as a closed set. Runs via asyncio.to_thread
+    for the same lexicon disk load that threads _build_pools.
+    """
+    lexicon = get_lexicon()
+    offers: Dict[str, List[str]] = {}
+    for violation in violations:
+        entry = puzzle.entry(violation.key)
+        if entry is None:
+            continue
+        pattern = "".join(entry_pattern(entry, letters, unknown="_"))
+        if pattern == "_" * len(pattern):
+            continue
+        words = _pattern_words(lexicon, entry, pattern, ruled_out.get(violation.key, []))
+        if words:
+            offers[violation.key] = words
+    return offers
+
+
 def _pool_table(pool: Pool) -> List[Dict[str, Any]]:
     """List a pool's candidates with verdicts and rank signals, for trace spans."""
     return [
@@ -240,17 +276,20 @@ def _pool_table(pool: Pool) -> List[Dict[str, Any]]:
     ]
 
 
-def _round_log(state, pools, commits, contested) -> Dict[str, Any]:
+def _round_log(state, pools, commits, contested, offered) -> Dict[str, Any]:
     """Record one repair round: pools, filter verdicts, commits, contested slots.
 
     `committed` holds the machine's commits as a plain `{slot: answer}` map;
-    model-chosen answers are logged separately under `arbitrated`.
+    model-chosen answers are logged separately under `arbitrated`. `offered`
+    keeps the lexicon words shown in the propose prompt, so the trace shows
+    what material the model was handed.
     """
     return {
         "round": state.repair_rounds + 1,
         "pools": {k: [c.to_log() for c in p.candidates] for k, p in pools.items()},
         "committed": dict(commits),
         "contested": list(contested),
+        "offered": dict(offered),
     }
 
 
@@ -295,11 +334,22 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     # Cells locked by validated answers; failing slots must fit around them.
     known = known_letters(puzzle, state.answers, result)
 
+    # Real words fitting each slot's pinned letters, offered in the prompt as
+    # material for the model's generation -- never enforced as a closed set.
+    offered = await asyncio.to_thread(
+        _lexicon_suggestions, puzzle, result.invalid, state.ruled_out, known
+    )
+
     # Both sides of a crossing conflict get proposals -- the grid cannot tell
     # which is wrong, and the innocent answer is not banned, so it can win.
     # (Traced as the named "propose" LLM span; ask_structured sets run_name.)
     proposals = await llm.propose_candidates(
-        puzzle, result.invalid, known, state.ruled_out, model=_model_for(runtime, state)
+        puzzle,
+        result.invalid,
+        known,
+        state.ruled_out,
+        offered=offered,
+        model=_model_for(runtime, state),
     )
     # One Pool per failing slot: each proposal gets a verdict, survivors are
     # ranked -- rules in domain/candidates.py.
@@ -326,7 +376,10 @@ async def propose_candidates(state: State, runtime: Runtime[Context]) -> Dict[st
     return {
         "answers": answers,
         "contested": contested,
-        "repair_log": [*state.repair_log, _round_log(state, pools, commits, contested)],
+        "repair_log": [
+            *state.repair_log,
+            _round_log(state, pools, commits, contested, offered),
+        ],
         "repair_rounds": state.repair_rounds + 1,
         "answers_by_round": [*state.answers_by_round, dict(answers)],
     }
