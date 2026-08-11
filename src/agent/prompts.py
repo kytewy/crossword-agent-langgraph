@@ -60,6 +60,20 @@ Near-misses are the trap: a wrong answer is usually a real word one step from
 the right one -- an inflection (RESPIRATORY where the clue wants RESPIRATION),
 a spelling variant, or a category neighbour. Re-read the clue's exact wording
 and pick the candidate whose form and meaning both match it.
+
+Two failure patterns to check for explicitly:
+
+1. Settling instead of discriminating -- the right answer is on the list:
+     clue (invented): "herb classically tied into a bouquet garni"
+     candidates: BASIL, THYME
+     BASIL merely fits the topic; the clue's exact words pick THYME.
+
+2. A near-miss permutation of the right word:
+     clue (invented): "process of drawing breath"
+     candidate: RESPIRATORY
+     Right stem, wrong form -- the clue asks for a noun: RESPIRATION.
+
+Weigh the theme and every word of the clue before choosing.
 """
 
 ANALYST_PROMPT = """You analyze evaluation results for a crossword-solving model.

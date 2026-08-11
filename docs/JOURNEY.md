@@ -331,6 +331,29 @@ until a third measurement says otherwise. What is *not* negotiable is the
 lesson that came with it: never pair a real clue with its real answer in any
 prompt -- that is the answer key, and a gain bought that way is not a gain.
 
+## Eval 15 · Arbitrate few-shots + theme — kept, widest spread on record
+
+Two worked examples of the measured failure behaviors (settling instead of
+discriminating: BASIL vs THYME; permutation near-miss: RESPIRATORY for
+RESPIRATION), both with invented clues per the leakage rule, plus a
+`Theme:` line in the arbitrate message only (the solve stays theme-blind
+per Eval 9).
+
+| | before (Eval 14 state) | few-shots + theme (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.951 · 0.963 | 0.971 · 0.948 (mean **0.959**) |
+| solved | 17 · 18 /40 | 22 · 17 /40 |
+| fixed : broken | 38:9 · 49:3 | 47:3 · 46:12 |
+| in hand, lost at the pick | ~9 | **3 · 6** |
+
+Kept by the rule (mean ≥ 0.957) with the widest pair spread of the program
+(0.023; sweep two below the floor). The credible part is the target metric:
+lost-at-pick fell in both sweeps -- showing the behavior, not instructing
+it, is the first prompt-side change to move the pick. Sweep one is also the
+program's record (0.971). Treat the headline as noisy, the mechanism as
+real, and re-read this entry before adding more examples: each one is paid
+for on every arbitrate call.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is

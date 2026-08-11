@@ -277,6 +277,13 @@ def test_arbitrate_prompt_keeps_near_miss_warning():
     assert "Near-misses are the trap" in ARBITRATE_PROMPT
 
 
+def test_arbitrate_prompt_keeps_failure_pattern_examples():
+    """Eval 15: worked examples use INVENTED clues only -- a real corpus clue
+    paired with its answer is answer-key leakage (JOURNEY, Eval 14)."""
+    assert "Two failure patterns" in ARBITRATE_PROMPT
+    assert "clue (invented)" in ARBITRATE_PROMPT
+
+
 def test_propose_message_shows_pattern_from_passing_crossers_only():
     puzzle = parse_puzzle(TINY)
     preds = {"A1": "CATS", "D1": "COW"}
@@ -386,6 +393,8 @@ def test_arbitrate_message_shows_pool_rulings_and_clue():
     assert "surviving candidates (ranked): CAT" in body
     assert "ruled out: CATS (4 letters, need 3)" in body
     assert "feline" in body
+    # Eval 15: theme is arbitrate-only signal; the solve stays theme-blind.
+    assert body.startswith("Theme: animals")
 
 
 async def test_arbitrate_cells_filters_to_contested(monkeypatch):
