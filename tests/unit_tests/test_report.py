@@ -83,6 +83,7 @@ def test_annotate_row_stamps_where_the_truth_got_lost():
             "A1": {"correct": False, "predicted": "CUB", "expected": "CAT"},
             "D1": {"correct": False, "predicted": "CVX", "expected": "COW"},
             "A2": {"correct": False, "predicted": "PEA", "expected": "POD"},
+            "D2": {"correct": False, "predicted": "CXX", "expected": "COW"},
         },
     }
     result = {
@@ -100,6 +101,10 @@ def test_annotate_row_stamps_where_the_truth_got_lost():
                         {"answer": "COW", "confidence": "low", "verdict": "deleted_pattern",
                          "reason": "position 0 must be C"},
                     ],
+                    # Repaired, but the truth never appeared among the candidates.
+                    "D2": [
+                        {"answer": "CYY", "confidence": "low", "verdict": "kept"},
+                    ],
                 },
                 "committed": {},
                 "contested": [],
@@ -112,10 +117,32 @@ def test_annotate_row_stamps_where_the_truth_got_lost():
     assert row["per_entry"]["A1"]["truth_seen"] == "lost_at_pick"
     assert row["per_entry"]["D1"]["truth_seen"] == "deleted_by_filter"
     assert row["per_entry"]["A2"]["truth_seen"] == "not_repaired"
+    assert row["per_entry"]["D2"]["truth_seen"] == "never_generated"
     assert row["truth_lost_at_pick"] == 1
     assert row["truth_deleted"] == 1
-    assert row["truth_never_generated"] == 0
+    assert row["truth_never_generated"] == 1
     assert row["truth_not_repaired"] == 1
+    # COW is in the stub lexicon (reachable by offers); POD is not.
+    assert row["per_entry"]["D2"]["expected_in_lexicon"] is True
+    assert row["per_entry"]["A2"]["expected_in_lexicon"] is False
+    assert row["truth_never_generated_in_lexicon"] == 1
+
+
+def test_never_generated_list_carries_lexicon_tags():
+    from agent.evals.failures import render_never_generated
+
+    rows = [
+        {"puzzle": "p1", "key": "A1", "expected": "COW", "predicted": "CXX",
+         "truth_seen": "never_generated", "expected_in_lexicon": True},
+        {"puzzle": "p1", "key": "A2", "expected": "POD", "predicted": "PEA",
+         "truth_seen": "never_generated", "expected_in_lexicon": False},
+        {"puzzle": "p1", "key": "A3", "expected": "CAT", "predicted": "CUB",
+         "truth_seen": "lost_at_pick", "expected_in_lexicon": True},
+    ]
+    text = render_never_generated(rows)
+    assert "A1: expected COW, got CXX [lexicon]" in text
+    assert "A2: expected POD, got PEA [not in lexicon]" in text
+    assert "A3" not in text  # lost-at-pick rows belong to the other list
 
 
 def test_annotate_row_tolerates_missing_repair_fields():

@@ -22,7 +22,12 @@ from agent.domain.failures import (
     truth_in_trace,
 )
 from agent.domain.score import count_flips
-from agent.evals.failures import cross_tab, render_missed_picks, render_table
+from agent.evals.failures import (
+    cross_tab,
+    render_missed_picks,
+    render_never_generated,
+    render_table,
+)
 
 
 def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
@@ -111,7 +116,7 @@ def _pool_telemetry_fields(
     score["deleted_pattern"] = deleted[DELETED_PATTERN]
     score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in repair_log)
     _arbitration_fields(score, result, repair_log)
-    _truth_fields(score, repair_log)
+    _truth_fields(score, repair_log, lexicon)
 
 
 # truth_seen outcome -> the summed row counter it lands in.
@@ -123,22 +128,32 @@ _TRUTH_COUNTERS = {
 }
 
 
-def _truth_fields(score: Dict[str, Any], repair_log: List[Dict[str, Any]]) -> None:
+def _truth_fields(
+    score: Dict[str, Any], repair_log: List[Dict[str, Any]], lexicon: Any
+) -> None:
     """Stamp each wrong entry with how close repair came to the correct answer.
 
     Splits the wrong entries into generation failures (truth never among the
     candidates) and selection failures (truth in hand, pick went elsewhere) --
-    the split that decides where the next improvement belongs.
+    the split that decides where the next improvement belongs. Each wrong
+    entry also records whether its truth is in the lexicon: an in-lexicon
+    never-generated answer is reachable by pattern offers, an absent one only
+    by the model.
     """
     counts = Counter()
+    reachable = 0
     for key, info in (score.get("per_entry") or {}).items():
         if info.get("correct"):
             continue
         outcome = truth_in_trace(repair_log, key, info.get("expected", ""))
         info["truth_seen"] = outcome
+        info["expected_in_lexicon"] = bool(lexicon.is_word(info.get("expected", "")))
         counts[outcome] += 1
+        if outcome == NEVER_GENERATED and info["expected_in_lexicon"]:
+            reachable += 1
     for outcome, field in _TRUTH_COUNTERS.items():
         score[field] = counts[outcome]
+    score["truth_never_generated_in_lexicon"] = reachable
 
 
 def annotate_row(
@@ -174,6 +189,7 @@ _SUMMED_KEYS = (
     "truth_lost_at_pick",
     "truth_deleted",
     "truth_never_generated",
+    "truth_never_generated_in_lexicon",
     "truth_not_repaired",
 )
 
@@ -312,20 +328,23 @@ def _truth_section(o: Dict[str, Any], failures: List[Dict[str, Any]]) -> List[st
     counters = {field: o.get(field, 0) for field in _TRUTH_COUNTERS.values()}
     if not any(counters.values()):
         return []
+    never = f"asked, never generated    : {counters['truth_never_generated']}"
+    if counters["truth_never_generated"]:
+        never += f" ({o.get('truth_never_generated_in_lexicon', 0)} in lexicon)"
     lines = [
         "### was the right answer ever in hand?",
         "",
         "```",
         f"in hand, lost at the pick : {counters['truth_lost_at_pick']}",
         f"deleted by the filter     : {counters['truth_deleted']}",
-        f"asked, never generated    : {counters['truth_never_generated']}",
+        never,
         f"never entered repair      : {counters['truth_not_repaired']}",
         "```",
         "",
     ]
-    picks = render_missed_picks(failures)
-    if picks:
-        lines += [picks, ""]
+    for block in (render_missed_picks(failures), render_never_generated(failures)):
+        if block:
+            lines += [block, ""]
     return lines
 
 

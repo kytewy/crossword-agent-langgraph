@@ -134,6 +134,13 @@ def classify_failures(
                     if trace is not None
                     else {}
                 ),
+                # Stamped by annotate_row before classification; absent when
+                # replaying rows that predate the lexicon tagging.
+                **(
+                    {"expected_in_lexicon": info["expected_in_lexicon"]}
+                    if "expected_in_lexicon" in info
+                    else {}
+                ),
             }
         )
     return rows

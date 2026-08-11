@@ -15,6 +15,7 @@ from agent.domain.failures import (
     CROSSING_CONFLICT,
     LOST_AT_PICK,
     MISSING,
+    NEVER_GENERATED,
     UNDETECTABLE,
     WRONG_LENGTH,
 )
@@ -84,6 +85,33 @@ def render_missed_picks(rows: Iterable[Dict[str, Any]], limit: int = 12) -> str:
         )
     if len(picks) > limit:
         lines.append(f"- ... and {len(picks) - limit} more")
+    return "\n".join(lines)
+
+
+def _lexicon_tag(row: Dict[str, Any]) -> str:
+    """Tag a failure row by its truth's lexicon membership, when known."""
+    if "expected_in_lexicon" not in row:
+        return ""
+    return " [lexicon]" if row["expected_in_lexicon"] else " [not in lexicon]"
+
+
+def render_never_generated(rows: Iterable[Dict[str, Any]], limit: int = 12) -> str:
+    """List the slots whose correct answer never appeared among the candidates.
+
+    The lexicon tag says which are reachable by pattern offers ([lexicon]) and
+    which only the model can produce ([not in lexicon]).
+    """
+    missed = [r for r in rows if r.get("truth_seen") == NEVER_GENERATED]
+    if not missed:
+        return ""
+    lines = ["never generated, slot by slot:"]
+    for r in missed[:limit]:
+        lines.append(
+            f"- {r['puzzle']} {r['key']}: expected {r['expected']}, "
+            f"got {r['predicted'] or '(blank)'}{_lexicon_tag(r)}"
+        )
+    if len(missed) > limit:
+        lines.append(f"- ... and {len(missed) - limit} more")
     return "\n".join(lines)
 
 
