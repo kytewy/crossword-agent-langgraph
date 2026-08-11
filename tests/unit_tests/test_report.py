@@ -73,6 +73,51 @@ def test_annotate_row_counts_deleted_candidates_by_verdict():
     assert row["pre_repair_exact_match"] == 0.0
 
 
+def test_annotate_row_stamps_where_the_truth_got_lost():
+    """Wrong entries carry `truth_seen`; the row counts each outcome."""
+    score = {
+        "exact_match": 0.0,
+        "correct": 0,
+        "solved": False,
+        "per_entry": {
+            "A1": {"correct": False, "predicted": "CUB", "expected": "CAT"},
+            "D1": {"correct": False, "predicted": "CVX", "expected": "COW"},
+            "A2": {"correct": False, "predicted": "PEA", "expected": "POD"},
+        },
+    }
+    result = {
+        "repair_log": [
+            {
+                "round": 1,
+                "pools": {
+                    # Truth survived the filter here and still lost the pick.
+                    "A1": [
+                        {"answer": "CAT", "confidence": "high", "verdict": "kept"},
+                        {"answer": "CUB", "confidence": "high", "verdict": "kept"},
+                    ],
+                    # Truth was proposed but a mechanical rule deleted it.
+                    "D1": [
+                        {"answer": "COW", "confidence": "low", "verdict": "deleted_pattern",
+                         "reason": "position 0 must be C"},
+                    ],
+                },
+                "committed": {},
+                "contested": [],
+            }
+        ],
+    }
+
+    row = annotate_row(score, result, StubLexicon())
+
+    assert row["per_entry"]["A1"]["truth_seen"] == "lost_at_pick"
+    assert row["per_entry"]["D1"]["truth_seen"] == "deleted_by_filter"
+    assert row["per_entry"]["A2"]["truth_seen"] == "not_repaired"
+    assert row["truth_lost_at_pick"] == 1
+    assert row["truth_deleted"] == 1
+    assert row["truth_never_generated"] == 0
+    assert row["truth_not_repaired"] == 1
+
+
 def test_annotate_row_tolerates_missing_repair_fields():
     """A puzzle solved on the first attempt has no repair log at all."""
     score = {"exact_match": 1.0, "correct": 2, "solved": True, "per_entry": {}}

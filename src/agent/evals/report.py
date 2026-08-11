@@ -14,8 +14,15 @@ from datetime import UTC, datetime
 from typing import Any, Dict, List
 
 from agent.domain.candidates import DELETED_LENGTH, DELETED_PATTERN, DELETED_TRIED, KEPT
+from agent.domain.failures import (
+    DELETED_BY_FILTER,
+    LOST_AT_PICK,
+    NEVER_GENERATED,
+    NOT_REPAIRED,
+    truth_in_trace,
+)
 from agent.domain.score import count_flips
-from agent.evals.failures import cross_tab, render_table
+from agent.evals.failures import cross_tab, render_missed_picks, render_table
 
 
 def _pre_repair_fields(score: Dict[str, Any], result: Dict[str, Any]) -> None:
@@ -104,6 +111,34 @@ def _pool_telemetry_fields(
     score["deleted_pattern"] = deleted[DELETED_PATTERN]
     score["committed_mechanical"] = sum(len(t.get("committed") or {}) for t in repair_log)
     _arbitration_fields(score, result, repair_log)
+    _truth_fields(score, repair_log)
+
+
+# truth_seen outcome -> the summed row counter it lands in.
+_TRUTH_COUNTERS = {
+    LOST_AT_PICK: "truth_lost_at_pick",
+    DELETED_BY_FILTER: "truth_deleted",
+    NEVER_GENERATED: "truth_never_generated",
+    NOT_REPAIRED: "truth_not_repaired",
+}
+
+
+def _truth_fields(score: Dict[str, Any], repair_log: List[Dict[str, Any]]) -> None:
+    """Stamp each wrong entry with how close repair came to the correct answer.
+
+    Splits the wrong entries into generation failures (truth never among the
+    candidates) and selection failures (truth in hand, pick went elsewhere) --
+    the split that decides where the next improvement belongs.
+    """
+    counts = Counter()
+    for key, info in (score.get("per_entry") or {}).items():
+        if info.get("correct"):
+            continue
+        outcome = truth_in_trace(repair_log, key, info.get("expected", ""))
+        info["truth_seen"] = outcome
+        counts[outcome] += 1
+    for outcome, field in _TRUTH_COUNTERS.items():
+        score[field] = counts[outcome]
 
 
 def annotate_row(
@@ -136,6 +171,10 @@ _SUMMED_KEYS = (
     "committed_arbitrated",
     "outside_pool_answers",
     "arbitration_calls",
+    "truth_lost_at_pick",
+    "truth_deleted",
+    "truth_never_generated",
+    "truth_not_repaired",
 )
 
 
@@ -264,6 +303,32 @@ def _candidate_pool_section(o: Dict[str, Any]) -> List[str]:
     ]
 
 
+def _truth_section(o: Dict[str, Any], failures: List[Dict[str, Any]]) -> List[str]:
+    """Render where the correct answers got lost, when the run recorded traces.
+
+    The lost-at-pick list is the actionable part: every line is a slot where
+    the right answer was generated, survived the filter, and lost anyway.
+    """
+    counters = {field: o.get(field, 0) for field in _TRUTH_COUNTERS.values()}
+    if not any(counters.values()):
+        return []
+    lines = [
+        "### was the right answer ever in hand?",
+        "",
+        "```",
+        f"in hand, lost at the pick : {counters['truth_lost_at_pick']}",
+        f"deleted by the filter     : {counters['truth_deleted']}",
+        f"asked, never generated    : {counters['truth_never_generated']}",
+        f"never entered repair      : {counters['truth_not_repaired']}",
+        "```",
+        "",
+    ]
+    picks = render_missed_picks(failures)
+    if picks:
+        lines += [picks, ""]
+    return lines
+
+
 def _call_summary_line(o: Dict[str, Any]) -> str:
     """Render the repair-call headline: propose (+ arbitrate) over the solves."""
     line = f"- repair calls: {o.get('propose_calls', o['repair_calls'])} propose"
@@ -352,6 +417,7 @@ def render_report(
         "",
         render_table(failures),
         "",
+        *_truth_section(o, failures),
         "### by difficulty",
         "",
         cross_tab(failures, "difficulty"),

@@ -111,7 +111,7 @@ def _classified_failures(
     for s in scores:
         puzzle = by_id.get(s["puzzle_id"])
         if puzzle is not None and s.get("per_entry"):
-            failures += classify_failures(puzzle, s["per_entry"])
+            failures += classify_failures(puzzle, s["per_entry"], s.get("trace"))
     return failures
 
 

@@ -4,10 +4,15 @@ import pytest
 
 from agent.domain.failures import (
     CROSSING_CONFLICT,
+    DELETED_BY_FILTER,
+    LOST_AT_PICK,
     MISSING,
+    NEVER_GENERATED,
+    NOT_REPAIRED,
     UNDETECTABLE,
     WRONG_LENGTH,
     classify_failures,
+    truth_in_trace,
 )
 from agent.domain.puzzle import list_puzzle_ids, load_puzzle, parse_puzzle
 from agent.domain.score import score_puzzle
@@ -138,6 +143,49 @@ def test_correct_entries_are_not_classified():
     puzzle = tiny()
     scored = score_puzzle(puzzle, {"A1": "CAT", "D1": "COW"})
     assert classify_failures(puzzle, scored["per_entry"]) == []
+
+
+# --- truth tracking: was the right answer ever in hand? ----------------------
+
+
+# One repaired slot (A1) whose pool held the truth (kept) plus a deleted
+# candidate; D1 was repaired without the truth ever appearing.
+TRACE = [
+    {
+        "pools": {
+            "A1": [
+                {"answer": "CAT", "confidence": "high", "verdict": "kept"},
+                {"answer": "CATS", "confidence": "low", "verdict": "deleted_length"},
+            ],
+            "D1": [{"answer": "CUP", "confidence": "low", "verdict": "kept"}],
+        }
+    }
+]
+
+
+def test_truth_in_trace_covers_all_four_outcomes():
+    assert truth_in_trace(TRACE, "A1", "CAT") == LOST_AT_PICK
+    assert truth_in_trace(TRACE, "A1", "CATS") == DELETED_BY_FILTER
+    assert truth_in_trace(TRACE, "D1", "COW") == NEVER_GENERATED
+    assert truth_in_trace(TRACE, "D9", "OX") == NOT_REPAIRED
+    assert truth_in_trace(None, "A1", "CAT") == NOT_REPAIRED
+
+
+def test_truth_in_trace_normalizes_the_expected_answer():
+    """Corpus answers like GUINEA PIG must match the pool's normalized form."""
+    trace = [{"pools": {"A1": [{"answer": "CAT", "verdict": "kept"}]}}]
+    assert truth_in_trace(trace, "A1", "c-a t") == LOST_AT_PICK
+
+
+def test_classify_failures_stamps_truth_seen_only_with_a_trace():
+    puzzle = tiny()
+    scored = score_puzzle(puzzle, {"A1": "COT", "D1": "COW"})
+
+    without = classify_failures(puzzle, scored["per_entry"])
+    assert "truth_seen" not in without[0]
+
+    with_trace = classify_failures(puzzle, scored["per_entry"], TRACE)
+    assert {r["key"]: r["truth_seen"] for r in with_trace} == {"A1": LOST_AT_PICK}
 
 
 def test_classifier_reproduces_committed_baseline():

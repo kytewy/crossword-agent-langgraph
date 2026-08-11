@@ -13,6 +13,7 @@ from typing import Any, Dict, Iterable, List
 from agent.domain.failures import (
     CATEGORIES,
     CROSSING_CONFLICT,
+    LOST_AT_PICK,
     MISSING,
     UNDETECTABLE,
     WRONG_LENGTH,
@@ -64,6 +65,25 @@ def cross_tab(rows: Iterable[Dict[str, Any]], dimension: str = "difficulty") -> 
     for name in names:
         cells = " | ".join(str(counts[(name, c)]) for c in CATEGORIES)
         lines.append(f"| {name} | {cells} |")
+    return "\n".join(lines)
+
+
+def render_missed_picks(rows: Iterable[Dict[str, Any]], limit: int = 12) -> str:
+    """List the slots where the correct answer was in hand and lost anyway.
+
+    Empty when the run recorded no such case (or predates truth tracking).
+    """
+    picks = [r for r in rows if r.get("truth_seen") == LOST_AT_PICK]
+    if not picks:
+        return ""
+    lines = ["in hand but lost, slot by slot:"]
+    for r in picks[:limit]:
+        lines.append(
+            f"- {r['puzzle']} {r['key']}: expected {r['expected']}, "
+            f"kept {r['predicted'] or '(blank)'}"
+        )
+    if len(picks) > limit:
+        lines.append(f"- ... and {len(picks) - limit} more")
     return "\n".join(lines)
 
 
