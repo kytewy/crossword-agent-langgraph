@@ -45,6 +45,11 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="repair round cap (default: the graph's own cap of 2)",
     )
+    p.add_argument(
+        "--arbitrate-model",
+        default=None,
+        help="model id for the arbitration call only (default: same as --model)",
+    )
     p.add_argument("--out", type=Path, default=common.REPO_ROOT / "eval_results")
     p.add_argument(
         "--no-reflect", action="store_true", help="skip the post-sweep analyst LLM call"
@@ -65,7 +70,7 @@ def select_puzzles(args: argparse.Namespace) -> List[Any]:
 
 
 async def run_one(
-    puzzle: Any, model: str, rounds: int | None, sem: asyncio.Semaphore
+    puzzle: Any, model: str, context: Dict[str, Any] | None, sem: asyncio.Semaphore
 ) -> Dict[str, Any]:
     """Run the graph for one puzzle, converting failures into a recorded error."""
     async with sem:
@@ -73,7 +78,7 @@ async def run_one(
             result = await graph.ainvoke(
                 {"puzzle_id": puzzle.id, "model": model},
                 config=trace_config(puzzle, model),
-                context={"max_repair_rounds": rounds} if rounds is not None else None,
+                context=context,
             )
             score = annotate_row(result.get("score") or {}, result, get_lexicon())
             delta = score["exact_match"] - score["pre_repair_exact_match"]
@@ -145,6 +150,7 @@ def _write_outputs(
             {
                 "model": args.model,
                 "max_repair_rounds": args.max_repair_rounds,
+                "arbitrate_model": args.arbitrate_model,
                 "usage": usage,
                 "aggregate": agg,
                 "puzzles": scores,
@@ -169,12 +175,20 @@ async def main() -> None:
 
     print(f"running {len(puzzles)} puzzle(s) on {args.model} (concurrency {args.concurrency})")
     sem = asyncio.Semaphore(args.concurrency)
+    context = {
+        key: value
+        for key, value in (
+            ("max_repair_rounds", args.max_repair_rounds),
+            ("arbitrate_model", args.arbitrate_model),
+        )
+        if value is not None
+    }
     # Token totals for the whole sweep, so model comparisons can be judged on
     # cost per point, not headline alone. Tokens only -- pricing changes and is
     # the reader's multiplication to do.
     with get_usage_metadata_callback() as usage_cb:
         scores = await asyncio.gather(
-            *(run_one(p, args.model, args.max_repair_rounds, sem) for p in puzzles)
+            *(run_one(p, args.model, context or None, sem) for p in puzzles)
         )
     usage = common.usage_totals(usage_cb)
 

@@ -50,6 +50,8 @@ class Context(TypedDict, total=False):
 
     model: str
     max_repair_rounds: int
+    # Model for the arbitration call only; falls back to `model`.
+    arbitrate_model: str
 
 
 @dataclass
@@ -85,6 +87,16 @@ class State:
 def _model_for(runtime: Runtime[Context], state: State) -> str:
     """Resolve the model id from state, then runtime context, then the default."""
     return state.model or (runtime.context or {}).get("model") or llm.DEFAULT_MODEL
+
+
+def _arbitrate_model_for(runtime: Runtime[Context], state: State) -> str:
+    """Resolve the arbitration model: its own knob, else the run model.
+
+    Arbitration is a small, self-contained judgment over few candidates --
+    the one call site where a reasoning-tier model can be paid for without
+    repricing the whole sweep (~45 calls, compact prompts).
+    """
+    return (runtime.context or {}).get("arbitrate_model") or _model_for(runtime, state)
 
 
 def _max_rounds(runtime: Runtime[Context]) -> int:
@@ -433,7 +445,7 @@ async def arbitrate_conflicts(state: State, runtime: Runtime[Context]) -> Dict[s
     # The model chooses among the survivors (or overrides with a better fit)
     # for slots the machine could not settle; unasked slots are dropped.
     decided = await llm.arbitrate_cells(
-        puzzle, state.contested, pools, known, model=_model_for(runtime, state)
+        puzzle, state.contested, pools, known, model=_arbitrate_model_for(runtime, state)
     )
     answers = {**state.answers, **decided}
     repair_log = _log_arbitration(state.repair_log, decided, pools)

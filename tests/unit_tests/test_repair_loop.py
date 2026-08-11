@@ -61,6 +61,7 @@ def stub(monkeypatch):
 
     async def fake_arbitrate(puzzle, contested, pools, letters, model="stub"):
         calls["arbitrate"] += 1
+        calls.setdefault("arbitrate_models", []).append(model)
         step = scripted["arbitrate"]
         answers = dict(step[min(calls["arbitrate"] - 1, len(step) - 1)]) if step else {}
         return {k: v for k, v in answers.items() if k in set(contested)}
@@ -177,6 +178,20 @@ async def test_round_cap_holds(stub):
     assert res["repair_rounds"] == graph_module.MAX_REPAIR_ROUNDS
     assert res["score"]["solved"] is False
     assert res["repair_summary"]["failure_modes"] == {"wrong_length": 1}
+
+
+async def test_arbitrate_model_context_reaches_the_arbitration_call(stub):
+    """`arbitrate_model` overrides the model for arbitration only."""
+    calls, scripted = stub
+    scripted["solve"] = {"A1": "CATS", "D1": "COW"}
+    scripted["propose"] = [{"A1": [("CAT", "high"), ("CUB", "high")]}]
+    scripted["arbitrate"] = [{"A1": "CAT"}]
+
+    await graph_module.graph.ainvoke(
+        {"puzzle_id": "tiny"}, context={"arbitrate_model": "o3-stub"}
+    )
+
+    assert calls["arbitrate_models"] == ["o3-stub"]
 
 
 async def test_round_cap_is_configurable_via_context(stub):

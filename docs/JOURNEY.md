@@ -407,6 +407,36 @@ tail* is, and a fuller tail of same-quality guesses is pure decoy load.
 Corollary for the road map: any future volume increase must ship WITH a
 stronger judge, never alone.
 
+## Eval 18 · A reasoning model behind arbitration only — kept, the largest gain recorded
+
+Three evals diagnosed the same constraint from different sides: truth in the
+prompt was ignored (11), truth in the pool lost the pick (12), volume drowned
+the pick (17). The conclusion — discrimination at the pick is the bottleneck
+— pointed at one lever never pulled: a stronger judge, paid for only where
+judging happens. `--arbitrate-model o3` swaps the model for the arbitration
+call alone (~38 small calls per sweep); solve and propose stay on gpt-5.4.
+
+| | Eval 16 state | o3 arbitration (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.965 · 0.971 (mean 0.968) | 0.983 · 0.980 (mean **0.981**) |
+| solved | 21 · 23 /40 | **29 · 28** /40 |
+| fixed : broken | 52:5 · 49:4 | 47:2 · 46:6 |
+| in hand, lost at the pick | 6 · 2 | 1 · 5 |
+| asked, never generated | 20 · 17 | **8 · 9** |
+| o3 output tokens | — | 327k · 319k (~8.6k/call) |
+
+Kept, decisively: +0.013 mean over the previous best pair, +6 puzzles
+solved, every truth bucket at or near record lows. Two mechanism notes:
+the not-in-lexicon generation misses (RASPBERRIES-class) largely vanished
+-- a reasoning judge derives them from pattern plus clue, which no word
+list could offer; and off-pool arbitration ROSE (42-47%) while accuracy
+soared -- a strong judge's off-pool picks are corrections, where a weak
+judge's were churn. The cost is honest: ~8.6k reasoning tokens per
+contested slot, the dominant cost line of the sweep, partly offset by
+repair converging earlier. The project's oldest law, confirmed at the end
+as at the start: capability moves the number -- the craft is buying it
+only where the measurement says it is needed.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is
