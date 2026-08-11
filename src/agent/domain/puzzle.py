@@ -275,8 +275,14 @@ def render_entry(entry: Entry) -> List[str]:
 
 
 def render_prompt(puzzle: Puzzle) -> str:
-    """Render the solver-facing description of the puzzle."""
+    """Render the solver-facing description of the puzzle.
+
+    The theme line reaches every call site (Eval 16, prompt unification).
+    An earlier theme-everywhere attempt (Eval 9) measured below the floor on
+    its own; this one ships as part of the unified prompt set, re-measured.
+    """
     lines = [
+        f"Theme: {puzzle.theme}",
         f"Grid ({puzzle.size}x{puzzle.size}, {FILL_CHAR} = fill, {BLOCK_CHAR} = block):",
         render_masked_grid(puzzle),
         "",

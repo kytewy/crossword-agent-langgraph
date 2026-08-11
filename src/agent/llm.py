@@ -300,10 +300,9 @@ def build_arbitrate_messages(
         {"role": "user", "content": render_prompt(puzzle)},
         {
             "role": "user",
-            # Theme is arbitrate-only signal (Eval 15): the solve stays
-            # theme-blind (Eval 9 measured theme-everywhere below the floor).
-            "content": f"Theme: {puzzle.theme}\n\n{ARBITRATE_PROMPT}\n"
-            f"Decide these {len(blocks)} slots.\n\n" + "\n\n".join(blocks),
+            # Theme arrives via render_prompt (message 2) since Eval 16.
+            "content": f"{ARBITRATE_PROMPT}\nDecide these {len(blocks)} slots.\n\n"
+            + "\n\n".join(blocks),
         },
     ]
 

@@ -280,8 +280,15 @@ def test_arbitrate_prompt_keeps_near_miss_warning():
 def test_arbitrate_prompt_keeps_failure_pattern_examples():
     """Eval 15: worked examples use INVENTED clues only -- a real corpus clue
     paired with its answer is answer-key leakage (JOURNEY, Eval 14)."""
-    assert "Two failure patterns" in ARBITRATE_PROMPT
+    assert "failure patterns" in ARBITRATE_PROMPT
     assert "clue (invented)" in ARBITRATE_PROMPT
+
+
+def test_propose_prompt_keeps_variant_generation_guidance():
+    """Eval 16: variants are generation targets -- propose both forms, let
+    the crossings decide."""
+    assert "propose the variants as" in PROPOSE_PROMPT
+    assert "DISC and DISK" in PROPOSE_PROMPT
 
 
 def test_propose_message_shows_pattern_from_passing_crossers_only():
@@ -389,12 +396,13 @@ def test_arbitrate_message_shows_pool_rulings_and_clue():
             ),
         ],
     )
-    body = build_arbitrate_messages(puzzle, ["A1"], {"A1": pool}, {})[-1]["content"]
+    msgs = build_arbitrate_messages(puzzle, ["A1"], {"A1": pool}, {})
+    body = msgs[-1]["content"]
     assert "surviving candidates (ranked): CAT" in body
     assert "ruled out: CATS (4 letters, need 3)" in body
     assert "feline" in body
-    # Eval 15: theme is arbitrate-only signal; the solve stays theme-blind.
-    assert body.startswith("Theme: animals")
+    # Eval 16: theme arrives via the puzzle rendering, once per call.
+    assert msgs[1]["content"].startswith("Theme: animals")
 
 
 async def test_arbitrate_cells_filters_to_contested(monkeypatch):

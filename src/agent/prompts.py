@@ -40,6 +40,13 @@ is always wrong -- JALAPEN is not a word, and PICKLE is not the answer merely
 because PICKLES was one letter too long. A wrong-size synonym means the correct
 answer is a different word for the same idea, not a mangled version of yours.
 
+When the right word could take several forms, propose the variants as
+separate candidates and let the crossings decide:
+- inflections are different candidates: RESPIRATION and RESPIRATORY
+- spellings are different candidates: DISC and DISK
+Best ideas first means the candidate matching the clue's exact words
+outranks one that merely fits the topic.
+
 Answers listed as already ruled out have failed before; they will be discarded
 automatically, so proposing them again only wastes one of your 10 slots.
 """
@@ -61,7 +68,7 @@ the right one -- an inflection (RESPIRATORY where the clue wants RESPIRATION),
 a spelling variant, or a category neighbour. Re-read the clue's exact wording
 and pick the candidate whose form and meaning both match it.
 
-Two failure patterns to check for explicitly:
+Three failure patterns to check for explicitly:
 
 1. Settling instead of discriminating -- the right answer is on the list:
      clue (invented): "herb classically tied into a bouquet garni"
@@ -72,6 +79,12 @@ Two failure patterns to check for explicitly:
      clue (invented): "process of drawing breath"
      candidate: RESPIRATORY
      Right stem, wrong form -- the clue asks for a noun: RESPIRATION.
+
+3. Two spellings of the same word, both fitting the clue:
+     candidates: DISC, DISK
+     The clue cannot decide this and preference will be wrong half the
+     time -- only the pinned crossing letters can. Pick the spelling the
+     crossings force.
 
 Weigh the theme and every word of the clue before choosing.
 """

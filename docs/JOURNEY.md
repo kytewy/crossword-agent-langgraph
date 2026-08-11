@@ -354,6 +354,34 @@ program's record (0.971). Treat the headline as noisy, the mechanism as
 real, and re-read this entry before adding more examples: each one is paid
 for on every arbitrate call.
 
+## Eval 16 · Prompt unification — kept, the program's best pair
+
+User-directed bundle, three deltas at once (attribution limited by design):
+theme restored to `render_prompt` so every call sees it; the failure
+patterns adapted into PROPOSE_PROMPT as *generation* guidance (propose the
+variants -- RESPIRATION and RESPIRATORY, DISC and DISK -- and let the
+crossings decide); a third arbitrate example (spelling ties are decided by
+pinned letters, never preference).
+
+| | Eval 15 state | unified (2 sweeps) |
+|---|---:|---:|
+| exact-match | 0.971 · 0.948 (mean 0.959) | 0.965 · 0.971 (mean **0.968**) |
+| solved | 22 · 17 /40 | 21 · **23** /40 |
+| fixed : broken | 47:3 · 46:12 | 52:5 · 49:4 |
+| in hand, lost at the pick | 3 · 6 | 6 · **2** |
+| asked, never generated | 18 · 31 | 20 · **17** |
+| pre-repair exact-match | 0.914 · 0.904 | 0.913 · 0.913 |
+
+Kept, decisively: mean 0.968 with a 0.006 spread -- the highest pair mean
+and the tightest consistency recorded, both sweeps at or above the old
+single-run record, solved 23/40 a new record. Notable reversal: the theme
+line that measured below the floor alone (Eval 9) earns its place inside
+the unified set -- context and worked examples appear to compound where
+each alone was noise. Never-generated finally moved (17 is the record low)
+with the variants block pointing at it. The lesson joins the law book in
+refined form: instructions do not move the number; *demonstrations
+embedded where the decision happens* do.
+
 ## What I'd do next
 
 1. **A crossword-specific lexicon tier** (`Lexicon(extra_words=...)`) — coverage, at 82.4%, is

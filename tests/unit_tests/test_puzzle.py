@@ -43,6 +43,12 @@ def test_masked_grid_leaks_no_letters(puzzle_id):
     assert not re.search(r"[A-Za-z]", masked), f"{puzzle_id} mask leaked letters"
 
 
+def test_prompt_leads_with_the_theme():
+    """Eval 16: the theme line reaches every call site via render_prompt."""
+    prompt = render_prompt(load_puzzle(ALL_IDS[0]))
+    assert prompt.splitlines()[0].startswith("Theme: ")
+
+
 def test_prompt_grid_block_leaks_no_answers():
     """The grid section of the prompt must carry no letters at all.
 
